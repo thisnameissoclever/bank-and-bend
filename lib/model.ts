@@ -62,18 +62,131 @@ export const REGION_CENTER:[number,number]=[45.86,-122.65];
 // The research date lives in lib/corpus-date.ts so a refresh does not touch this file.
 export {CORPUS_DATE} from './corpus-date.ts';
 // Current-season prospects come from seasonAssessment. The stored scores.seasonalProspects is read only for a spot without a monthly profile.
-export function scoresFor(spot:Spot):ScoreValues{return scoresForDay(spot);}
+const SCORE_KEYS=Object.keys(SCORE_LABELS) as ScoreKey[];
+const NON_SEASONAL_KEYS=SCORE_KEYS.filter(k=>k!=='seasonalProspects');
+type SpotCache={
+ searchRef:{name:string;region:string;state:string;description:string;species:readonly string[]};
+ searchText:string;
+ scoresRef:Spot['scores'];
+ baseScores:ScoreValues;
+ fitRef:{
+  scores:Spot['scores'];
+  privacyReview:Spot['privacyReview'];
+  seasonality:Spot['seasonality'];
+  seasonalOverride:Spot['seasonalOverride'];
+  waterQuality:Spot['waterQuality'];
+  sources:Spot['sources'];
+  seasonalCheckedAt:Spot['seasonalCheckedAt'];
+  legacyReason:string|undefined;
+ };
+ fitCache:Map<string,ReturnType<typeof computeFitAssessment>>;
+ visualRef:{visualVerification:Spot['visualVerification'];sources:Spot['sources']};
+ visuallyInspected:boolean;
+ parkingRef:{accessAudit:Spot['accessAudit'];parking:Spot['parking']};
+ supportedParking:Pin|null;
+ fishingRef:{accessAudit:Spot['accessAudit'];fishing:Spot['fishing']};
+ supportedFishing:Pin|null;
+};
+const spotCache=new WeakMap<Spot,Partial<SpotCache>>();
+function getSpotCache(spot:Spot):Partial<SpotCache>{
+ let entry=spotCache.get(spot);
+ if(!entry){entry={};spotCache.set(spot,entry);}
+ return entry;
+}
+function validBaseScores(spot:Spot):ScoreValues{
+ const entry=getSpotCache(spot);
+ if(entry.baseScores&&entry.scoresRef===spot.scores)return entry.baseScores;
+ const base={} as ScoreValues;
+ for(const key of SCORE_KEYS){
+  const value=spot.scores[key];
+  base[key]=typeof value==='number'&&Number.isFinite(value)&&value>=1&&value<=10?value:null;
+ }
+ entry.scoresRef=spot.scores;
+ entry.baseScores=base;
+ return base;
+}
+function searchTextFor(spot:Spot):string{
+ const entry=getSpotCache(spot);
+ const r=entry.searchRef;
+ if(entry.searchText!==undefined&&r&&r.name===spot.name&&r.region===spot.region&&r.state===spot.state&&r.description===spot.description&&r.species===spot.species){
+  return entry.searchText;
+ }
+ const text=[spot.name,spot.region,spot.state,spot.description,...spot.species].join(' ').toLowerCase();
+ entry.searchRef={name:spot.name,region:spot.region,state:spot.state,description:spot.description,species:spot.species};
+ entry.searchText=text;
+ return text;
+}
+function resolvedDay(day?:string):string{
+ return day!==undefined?day:pacificDate();
+}
+function weightsKey(weights:ScoreWeights):string{
+ return `${weights.seclusion},${weights.bankQuantity},${weights.bankQuality},${weights.accessEase},${weights.waterManageability},${weights.scenery},${weights.evidence},${weights.seasonalProspects}`;
+}
+function computeFitAssessment(spot:Spot,weights:ScoreWeights,day:string){
+ const s=scoresForDay(spot,day);
+ let sum=0,w=0;
+ for(const k of FIT_KEYS){
+  const v=s[k];
+  if(v!==null&&Number.isFinite(v)){sum+=v*weights[k];w+=weights[k];}
+ }
+ let cap=10;let limitingFactor='';
+ for(const k of ['seclusion','waterManageability'] as ScoreKey[]){
+  const v=k==='seclusion'&&spot.privacyReview?spot.privacyReview.physicalSpaceScore:s[k];
+  const c=v===null?10:v<=2?4:v===3?5:v===4?6:10;
+  if(c<cap){cap=c;limitingFactor=k==='seclusion'?'Physical separation':SCORE_LABELS[k];}
+ }
+ const raw=w?sum/w:null;
+ return {raw,cap,limitingFactor,value:raw===null?null:Math.min(cap,raw),score:raw===null?null:Math.round(Math.min(cap,raw)*10)/10};
+}
+export function scoresFor(spot:Spot,day?:string):ScoreValues{return scoresForDay(spot,day);}
 export function scoresForDay(spot:Spot,day?:string):ScoreValues{
- const assessed=Object.fromEntries(Object.keys(SCORE_LABELS).map(key=>{const value=spot.scores[key as ScoreKey];return [key,typeof value==='number'&&Number.isFinite(value)&&value>=1&&value<=10?value:null]})) as ScoreValues;
- return {...assessed,seasonalProspects:seasonAssessment(spot,day).score};
+ const base=validBaseScores(spot);
+ const assessed={} as ScoreValues;
+ for(const key of NON_SEASONAL_KEYS)assessed[key]=base[key];
+ assessed.seasonalProspects=seasonAssessment(spot,resolvedDay(day)).score;
+ return assessed;
 }
 // Weighted mean of the rated factors, limited by the lower cap from physical separation and manageable water. See docs/SCORING.md#calculations.
-export function fitAssessment(spot:Spot,weights:ScoreWeights=WEIGHTS){return fitAssessmentForDay(spot,weights);}
-export function fitAssessmentForDay(spot:Spot,weights:ScoreWeights=WEIGHTS,day?:string){const s=scoresForDay(spot,day);let sum=0,w=0;for(const k of FIT_KEYS){if(s[k]!==null&&Number.isFinite(s[k])){sum+=s[k]!*weights[k];w+=weights[k]}}let cap=10;let limitingFactor='';for(const k of ['seclusion','waterManageability'] as ScoreKey[]){const v=k==='seclusion'&&spot.privacyReview?spot.privacyReview.physicalSpaceScore:s[k];const c=v===null?10:v<=2?4:v===3?5:v===4?6:10;if(c<cap){cap=c;limitingFactor=k==='seclusion'?'Physical separation':SCORE_LABELS[k]}}const raw=w?sum/w:null;return {raw,cap,limitingFactor,value:raw===null?null:Math.min(cap,raw),score:raw===null?null:Math.round(Math.min(cap,raw)*10)/10};}
-export function overall(spot:Spot,weights:ScoreWeights=WEIGHTS){return fitAssessment(spot,weights).score;}
+export function fitAssessment(spot:Spot,weights:ScoreWeights=WEIGHTS,day?:string){return fitAssessmentForDay(spot,weights,day);}
+export function fitAssessmentForDay(spot:Spot,weights:ScoreWeights=WEIGHTS,day?:string){
+ const asOf=resolvedDay(day);
+ const entry=getSpotCache(spot);
+ const f=entry.fitRef;
+ const valid=entry.fitCache&&f&&f.scores===spot.scores&&f.privacyReview===spot.privacyReview
+  &&f.seasonality===spot.seasonality&&f.seasonalOverride===spot.seasonalOverride
+  &&f.waterQuality===spot.waterQuality&&f.sources===spot.sources
+  &&f.seasonalCheckedAt===spot.seasonalCheckedAt&&f.legacyReason===spot.scoreReasons?.seasonalProspects;
+ if(!valid){
+  entry.fitRef={
+   scores:spot.scores,privacyReview:spot.privacyReview,seasonality:spot.seasonality,
+   seasonalOverride:spot.seasonalOverride,waterQuality:spot.waterQuality,sources:spot.sources,
+   seasonalCheckedAt:spot.seasonalCheckedAt,legacyReason:spot.scoreReasons?.seasonalProspects,
+  };
+  entry.fitCache=new Map();
+ }
+ const key=asOf+'|'+weightsKey(weights);
+ const hit=entry.fitCache!.get(key);
+ if(hit)return hit;
+ const result=computeFitAssessment(spot,weights,asOf);
+ if(entry.fitCache!.size>=8)entry.fitCache!.clear();
+ entry.fitCache!.set(key,result);
+ return result;
+}
+export function overall(spot:Spot,weights:ScoreWeights=WEIGHTS,day?:string){return fitAssessment(spot,weights,day).score;}
 export function scoreInk(score:number|null){return score!==null&&score>=3.5&&score<7.5?'#122d21':'#ffffff';}
 export function coverage(spot:Spot,weights:ScoreWeights=WEIGHTS){const scores=scoresFor(spot);return FIT_KEYS.filter(k=>weights[k]>0&&scores[k]!==null).length;}
-export function color(score:number|null){if(score===null)return '#64736c';const colors=['#bd493d','#c25337','#c66032','#bc7426','#a68520','#8f922b','#679444','#3b8b55','#208260','#087b59'];const position=Math.max(0,Math.min(9,score-1)),lo=Math.floor(position),hi=Math.ceil(position),fraction=position-lo;const rgb=[1,3,5].map(i=>Math.round(parseInt(colors[lo].slice(i,i+2),16)*(1-fraction)+parseInt(colors[hi].slice(i,i+2),16)*fraction));return '#'+rgb.map(v=>v.toString(16).padStart(2,'0')).join('')}
+const colorCache=new Map<number,string>();
+const SCORE_PALETTE=['#bd493d','#c25337','#c66032','#bc7426','#a68520','#8f922b','#679444','#3b8b55','#208260','#087b59'];
+export function color(score:number|null){
+ if(score===null)return '#64736c';
+ const cached=colorCache.get(score);
+ if(cached!==undefined)return cached;
+ const position=Math.max(0,Math.min(9,score-1)),lo=Math.floor(position),hi=Math.ceil(position),fraction=position-lo;
+ const rgb=[1,3,5].map(i=>Math.round(parseInt(SCORE_PALETTE[lo].slice(i,i+2),16)*(1-fraction)+parseInt(SCORE_PALETTE[hi].slice(i,i+2),16)*fraction));
+ const hex='#'+rgb.map(v=>v.toString(16).padStart(2,'0')).join('');
+ if(colorCache.size<256)colorCache.set(score,hex);
+ return hex;
+}
 export type AvailabilitySpot={availability?:Availability;accessAudit?:AccessAudit;scheduledClosures?:ScheduledClosure[];recurringClosures?:RecurringClosure[];sources:ReadonlyArray<Pick<Source,'id'|'url'>>;currentStatus:Pick<Spot['currentStatus'],'checkedAt'>};
 export function accessIsSupported(s:Pick<AvailabilitySpot,'accessAudit'>):boolean{return s.accessAudit?.status==='supported'&&s.accessAudit.routeVerified===true;}
 export type AvailabilityTime=Date|string|number;
@@ -256,39 +369,76 @@ export function activeRecurringClosureFor(s:AvailabilitySpot,at:AvailabilityTime
   ??(s.recurringClosures??[]).find(period=>matchesRecurringClosure(period,today))
   ??null;
 }
+const reactivateMsCache=new Map<string,number|null>();
+function cachedReactivateAtMs(value:string|null|undefined):number|null{
+ if(typeof value!=='string')return null;
+ if(reactivateMsCache.has(value))return reactivateMsCache.get(value)!;
+ const parsed=parseReactivateAtMs(value);
+ if(reactivateMsCache.size<256)reactivateMsCache.set(value,parsed);
+ return parsed;
+}
+type AvailabilityCacheEntry={
+ pacificDay:string;
+ reactivateState:number;
+ availabilityRef:AvailabilitySpot['availability'];
+ auditRef:AvailabilitySpot['accessAudit'];
+ scheduledRef:AvailabilitySpot['scheduledClosures'];
+ recurringRef:AvailabilitySpot['recurringClosures'];
+ sourcesRef:AvailabilitySpot['sources'];
+ checkedAt:string;
+ result:Availability;
+};
+const availabilityCache=new WeakMap<AvailabilitySpot,AvailabilityCacheEntry>();
 export function availabilityFor(s:AvailabilitySpot,at:AvailabilityTime=new Date()):Availability{
- const a=editableAvailabilityFor(s);
  const {instantMs,pacificDay:today}=resolveAvailabilityTime(at);
+ const rawAvail=s.availability;
+ const reactivateMs=cachedReactivateAtMs(rawAvail?.reactivateAt);
+ const reactivateState=reactivateMs===null?0:instantMs<reactivateMs?1:2;
+ const cached=availabilityCache.get(s);
+ if(cached&&cached.pacificDay===today&&cached.reactivateState===reactivateState
+  &&cached.availabilityRef===rawAvail&&cached.auditRef===s.accessAudit
+  &&cached.scheduledRef===s.scheduledClosures&&cached.recurringRef===s.recurringClosures
+  &&cached.sourcesRef===s.sources&&cached.checkedAt===s.currentStatus.checkedAt){
+  return cached.result;
+ }
+ const save=(result:Availability):Availability=>{
+  availabilityCache.set(s,{
+   pacificDay:today,reactivateState,availabilityRef:rawAvail,auditRef:s.accessAudit,
+   scheduledRef:s.scheduledClosures,recurringRef:s.recurringClosures,sourcesRef:s.sources,
+   checkedAt:s.currentStatus.checkedAt,result,
+  });
+  return result;
+ };
+ const a=editableAvailabilityFor(s);
  const closure=s.scheduledClosures?.find(period=>period.from<=today&&today<=period.through);
  if(closure){
   const sourceUrls=s.sources.filter(source=>closure.sourceIds.includes(source.id)).map(source=>source.url);
-  return {active:false,reason:closure.reason,checkedAt:closure.checkedAt,...(closure.internalNote?{internalNote:closure.internalNote}:{}),sourceUrls,revision:a.revision};
+  return save({active:false,reason:closure.reason,checkedAt:closure.checkedAt,...(closure.internalNote?{internalNote:closure.internalNote}:{}),sourceUrls,revision:a.revision});
  }
- if(!accessIsSupported(s))return a;
- const reactivateMs=parseReactivateAtMs(a.reactivateAt);
+ if(!accessIsSupported(s))return save(a);
  const beforeInactiveStart=Boolean(a.inactiveFrom&&today<a.inactiveFrom);
  const timedDeactivated=reactivateMs!==null&&!beforeInactiveStart&&instantMs<reactivateMs;
  const timedExpired=reactivateMs!==null&&instantMs>=reactivateMs;
- if(timedDeactivated)return {...a,active:false};
+ if(timedDeactivated)return save({...a,active:false});
  const recurring=(a.closureSchedules??[]).find(period=>matchesRecurringClosure(period,today))
   ??(s.recurringClosures??[]).find(period=>matchesRecurringClosure(period,today));
  if(recurring){
-  return {active:false,reason:recurring.reason,checkedAt:recurring.checkedAt,...(recurring.internalNote?{internalNote:recurring.internalNote}:{}),sourceUrls:recurringSourceUrls(s,recurring,a.sourceUrls),revision:a.revision};
+  return save({active:false,reason:recurring.reason,checkedAt:recurring.checkedAt,...(recurring.internalNote?{internalNote:recurring.internalNote}:{}),sourceUrls:recurringSourceUrls(s,recurring,a.sourceUrls),revision:a.revision});
  }
  if(timedExpired){
   const reactivateDay=pacificDate(new Date(reactivateMs));
-  if(a.inactiveFrom&&a.inactiveFrom>reactivateDay&&today>=a.inactiveFrom)return {...a,active:false};
+  if(a.inactiveFrom&&a.inactiveFrom>reactivateDay&&today>=a.inactiveFrom)return save({...a,active:false});
   const {reactivateAt:_expiredAt,...rest}=a;
   void _expiredAt;
   // Keep any upcoming inactiveFrom so callers still surface scheduled future closure dates.
   if(rest.inactiveFrom&&rest.inactiveFrom<=today)delete rest.inactiveFrom;
   const reopenedReason=a.activeReason?.trim()||(a.active?a.reason:(s.accessAudit?.summary||'Scheduled closure ended. Check the access and fishing notes below before you go.'));
-  return {...rest,active:true,reason:reopenedReason};
+  return save({...rest,active:true,reason:reopenedReason});
  }
  if(a.inactiveFrom&&today<a.inactiveFrom&&a.active){
-  return a.activeReason?.trim()?{...a,reason:a.activeReason.trim()}:a;
+  return save(a.activeReason?.trim()?{...a,reason:a.activeReason.trim()}:a);
  }
- return a.inactiveFrom&&today>=a.inactiveFrom?{...a,active:false}:a;
+ return save(a.inactiveFrom&&today>=a.inactiveFrom?{...a,active:false}:a);
 }
 /** Earliest UTC timestamp after nowMs when any spot's timed reactivation or Pacific day-boundary closure could change state. */
 export function nextAvailabilityTransitionMs(spots:readonly AvailabilitySpot[],nowMs=Date.now()):number|null{
@@ -311,12 +461,31 @@ export function nextAvailabilityTransitionMs(spots:readonly AvailabilitySpot[],n
  return earliest;
 }
 export function supportedPin(s:Spot,kind:'parking'|'fishing'):Pin|null{
+ const entry=getSpotCache(s);
  const audit=s.accessAudit,pin=s[kind];
- return audit?.status==='supported'&&audit.routeVerified&&audit[kind==='parking'?'parkingVerified':'fishingVerified']&&pin&&Number.isFinite(pin.lat)&&Number.isFinite(pin.lng)?pin:null;
+ if(kind==='parking'){
+  if(entry.parkingRef&&entry.parkingRef.accessAudit===audit&&entry.parkingRef.parking===pin)return entry.supportedParking??null;
+  const value=audit?.status==='supported'&&audit.routeVerified&&audit.parkingVerified&&pin&&Number.isFinite(pin.lat)&&Number.isFinite(pin.lng)?pin:null;
+  entry.parkingRef={accessAudit:audit,parking:pin};
+  entry.supportedParking=value;
+  return value;
+ }
+ if(entry.fishingRef&&entry.fishingRef.accessAudit===audit&&entry.fishingRef.fishing===pin)return entry.supportedFishing??null;
+ const value=audit?.status==='supported'&&audit.routeVerified&&audit.fishingVerified&&pin&&Number.isFinite(pin.lat)&&Number.isFinite(pin.lng)?pin:null;
+ entry.fishingRef={accessAudit:audit,fishing:pin};
+ entry.supportedFishing=value;
+ return value;
 }
 // The words in a pin's confidence text decide the "Approx. point" label.
 export function pinIsApproximate(pin:Pin):boolean{return /approx|area|entry|entrance/i.test(pin.confidence);}
-export function visuallyInspected(s:Spot):boolean{return ['checked','partial'].includes(s.visualVerification.status)&&s.visualVerification.sourceIds.some(id=>s.sources.some(source=>source.id===id));}
+export function visuallyInspected(s:Spot):boolean{
+ const entry=getSpotCache(s);
+ if(entry.visualRef&&entry.visualRef.visualVerification===s.visualVerification&&entry.visualRef.sources===s.sources)return entry.visuallyInspected!;
+ const value=['checked','partial'].includes(s.visualVerification.status)&&s.visualVerification.sourceIds.some(id=>s.sources.some(source=>source.id===id));
+ entry.visualRef={visualVerification:s.visualVerification,sources:s.sources};
+ entry.visuallyInspected=value;
+ return value;
+}
 // Short source-link labels: each URL's hostname without www, numbered in order when a hostname repeats.
 export function availabilitySourceLabels(urls:string[]):string[]{
  const labels=urls.map(url=>{try{return new URL(url).hostname.replace(/^www\./i,'')||'Source'}catch{return 'Source'}});
@@ -365,12 +534,81 @@ export function statesFishingLicense(s:Pick<Spot,'fishingBackground'|'seasonNote
  return /licen[sc]e/i.test(text)&&(!/salmon|steelhead|sturgeon|chinook|coho/i.test(s.species.join(' ')+' '+text)||/\bendorsements?\b/i.test(text));
 }
 
-export function recordFor(s:Spot,j:Journal):JournalRecord{return j[s.id]??{visited:s.history.visited,rating:null,notes:'',lastVisited:'',favorite:false,revision:0}}
+const defaultRecordCache=new WeakMap<Spot,JournalRecord>();
+export function recordFor(s:Spot,j:Journal):JournalRecord{const entry=j[s.id];if(entry)return entry;let fallback=defaultRecordCache.get(s);if(!fallback){fallback=Object.freeze({visited:s.history.visited,rating:null,notes:'',lastVisited:'',favorite:false,revision:0});defaultRecordCache.set(s,fallback);}return fallback;}
 export function scorePass(value:number|null,min:number,includeUnknown:boolean){return min<=1||value!==null&&value>=min||value===null&&includeUnknown;}
 export function estimatedDriveMinutes(s:Pick<Spot,'driveMinutes'>){return s.driveMinutes?Math.round((s.driveMinutes[0]+s.driveMinutes[1])/2):null;}
 export type DriveLookup=(spot:Spot)=>number|null;
-export function filterSpots(spots:Spot[],f:Filters,j:Journal,weights:ScoreWeights=WEIGHTS,drive:DriveLookup=estimatedDriveMinutes,at?:AvailabilityTime){return spots.filter(s=>{const r=recordFor(s,j),scores=scoresFor(s);return (f.payment==='all'||(f.payment==='paid'?!!s.paidFishing:!s.paidFishing))&&(!f.availability.length||f.availability.includes(availabilityFor(s,at).active?'active':'inactive'))&&(!f.query||[s.name,s.region,s.state,s.description,...s.species].join(' ').toLowerCase().includes(f.query.toLowerCase()))&&(!f.states.length||f.states.includes(s.state))&&(!f.species.length||f.species.some(x=>s.species.includes(x)))&&(!f.waterType.length||f.waterType.includes(s.waterType))&&(!f.waterSpeed.length||f.waterSpeed.some(x=>s.waterSpeed.includes(x)))&&(!f.visited.length||f.visited.includes(r.visited?'visited':'unvisited'))&&(drive(s)===null||drive(s)!<=f.drive)&&(s.walk.minutes===null||s.walk.minutes[1]<=f.walk)&&scorePass(overall(s,weights),f.minOverall,f.includeUnknown)&&(!f.minRating||(r.rating!==null&&r.rating>=f.minRating))&&Object.entries(f.minScores).filter(([k])=>k in SCORE_LABELS).every(([k,v])=>scorePass(scores[k as ScoreKey],v??1,f.includeUnknown))&&(!f.favorites||r.favorite)&&(!f.pinQuality.length||f.pinQuality.some(x=>x==='visual'?visuallyInspected(s):x==='fishing'?!!supportedPin(s,'fishing'):x==='parking'?!!supportedPin(s,'parking'):!!supportedPin(s,'parking')&&!!supportedPin(s,'fishing')))});}
-export function sortSpots(spots:Spot[],sort:string,j:Journal,weights:ScoreWeights=WEIGHTS,drive:DriveLookup=estimatedDriveMinutes){sort=normalizeSort(sort);return [...spots].sort((a,b)=>{let d=0;if(sort==='name')return a.name.localeCompare(b.name);if(sort==='drive')d=(drive(a)??Infinity)-(drive(b)??Infinity);else if(sort==='rating')d=(recordFor(b,j).rating??-1)-(recordFor(a,j).rating??-1);else if(sort.startsWith('score:')){const k=sort.slice(6) as ScoreKey;d=(scoresFor(b)[k]??-1)-(scoresFor(a)[k]??-1)}else d=(fitAssessment(b,weights).value??-1)-(fitAssessment(a,weights).value??-1);return d||(drive(a)??Infinity)-(drive(b)??Infinity)||a.name.localeCompare(b.name)});}
+export function filterSpots(spots:Spot[],f:Filters,j:Journal,weights:ScoreWeights=WEIGHTS,drive:DriveLookup=estimatedDriveMinutes,at?:AvailabilityTime){
+ const resolvedAt=at===undefined?Date.now():at;
+ const day=typeof resolvedAt==='number'?pacificDate(new Date(resolvedAt)):resolvedAt instanceof Date?pacificDate(resolvedAt):validSeasonDate(resolvedAt)?resolvedAt:undefined;
+ const queryLower=f.query?f.query.toLowerCase():'';
+ const checkPayment=f.payment!=='all';
+ const wantPaid=f.payment==='paid';
+ const checkAvail=f.availability.length>0;
+ const checkStates=f.states.length>0;
+ const checkSpecies=f.species.length>0;
+ const checkWaterType=f.waterType.length>0;
+ const checkWaterSpeed=f.waterSpeed.length>0;
+ const checkVisited=f.visited.length>0;
+ const checkOverall=f.minOverall>1;
+ const checkRating=f.minRating>0;
+ const checkPin=f.pinQuality.length>0;
+ const minScoreEntries:Array<[ScoreKey,number]>=[];
+ for(const key of SCORE_KEYS){
+  const min=f.minScores[key]??1;
+  if(min>1)minScoreEntries.push([key,min]);
+ }
+ const checkScores=minScoreEntries.length>0;
+ return spots.filter(s=>{
+  if(checkStates&&!f.states.includes(s.state))return false;
+  if(checkPayment&&Boolean(s.paidFishing)!==wantPaid)return false;
+  if(checkWaterType&&!f.waterType.includes(s.waterType))return false;
+  if(s.walk.minutes!==null&&s.walk.minutes[1]>f.walk)return false;
+  if(checkSpecies&&!f.species.some(x=>s.species.includes(x)))return false;
+  if(checkWaterSpeed&&!f.waterSpeed.some(x=>s.waterSpeed.includes(x)))return false;
+  if(queryLower&&!searchTextFor(s).includes(queryLower))return false;
+  const r=checkVisited||checkRating||f.favorites?recordFor(s,j):undefined;
+  if(f.favorites&&!r!.favorite)return false;
+  if(checkVisited&&!f.visited.includes(r!.visited?'visited':'unvisited'))return false;
+  if(checkRating&&(r!.rating===null||r!.rating<f.minRating))return false;
+  if(checkPin&&!f.pinQuality.some(x=>x==='visual'?visuallyInspected(s):x==='fishing'?!!supportedPin(s,'fishing'):x==='parking'?!!supportedPin(s,'parking'):!!supportedPin(s,'parking')&&!!supportedPin(s,'fishing')))return false;
+  if(checkAvail&&!f.availability.includes(availabilityFor(s,resolvedAt).active?'active':'inactive'))return false;
+  const d=drive(s);
+  if(d!==null&&d>f.drive)return false;
+  if(checkOverall&&!scorePass(fitAssessmentForDay(s,weights,day).score,f.minOverall,f.includeUnknown))return false;
+  if(checkScores){
+   const scores=scoresForDay(s,day);
+   for(let i=0;i<minScoreEntries.length;i++){
+    const [k,v]=minScoreEntries[i];
+    if(!scorePass(scores[k],v,f.includeUnknown))return false;
+   }
+  }
+  return true;
+ });
+}
+export function sortSpots(spots:Spot[],sort:string,j:Journal,weights:ScoreWeights=WEIGHTS,drive:DriveLookup=estimatedDriveMinutes){
+ sort=normalizeSort(sort);
+ if(spots.length<=1)return [...spots];
+ if(sort==='name')return [...spots].sort((a,b)=>a.name.localeCompare(b.name));
+ const day=pacificDate();
+ if(sort==='drive'){
+  const keyed=spots.map(spot=>({spot,driveVal:drive(spot)??Infinity}));
+  keyed.sort((a,b)=>(a.driveVal-b.driveVal)||a.spot.name.localeCompare(b.spot.name));
+  return keyed.map(entry=>entry.spot);
+ }
+ let scoreKey:ScoreKey|null=null;
+ if(sort.startsWith('score:'))scoreKey=sort.slice(6) as ScoreKey;
+ const keyed=spots.map(spot=>{
+  let primary:number;
+  if(sort==='rating')primary=recordFor(spot,j).rating??-1;
+  else if(scoreKey)primary=scoresForDay(spot,day)[scoreKey]??-1;
+  else primary=fitAssessmentForDay(spot,weights,day).value??-1;
+  return {spot,primary,driveVal:drive(spot)??Infinity};
+ });
+ keyed.sort((a,b)=>(b.primary-a.primary)||(a.driveVal-b.driveVal)||a.spot.name.localeCompare(b.spot.name));
+ return keyed.map(entry=>entry.spot);
+}
 export function mapsPin(p:Pin){return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.lat+','+p.lng)}`}
 export function mapsArea(s:Spot){return `https://www.google.com/maps/@?api=1&map_action=map&center=${s.lat},${s.lng}&zoom=16`}
 export function isStale(date:string,now=Date.now()){return (now-new Date(date+'T12:00:00Z').getTime())/86400000>14}

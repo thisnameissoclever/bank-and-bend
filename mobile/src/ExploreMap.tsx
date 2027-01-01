@@ -1,4 +1,4 @@
-import React, {useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
+import React, {memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
 import {AppState, PanResponder, Platform, Pressable, Text, View} from 'react-native';
 import * as Location from 'expo-location';
 import type {StockingOptions} from '@bank-and-bend/core/stocking-view';
@@ -9,19 +9,20 @@ import type {ScoreWeights, Spot} from '@bank-and-bend/core/model';
 import {
   mapGesture,
   type MapGesture,
+  type MarkerAppearance,
   mapLayers,
-  markerAppearances,
   markerGeometry,
   pointInViewport,
+  project,
+  projectMarkers,
   regionForResults,
   INITIAL_REGION,
-  project,
   zoomRegion,
   shouldSaveMapRegion,
   searchViewportKey,
   type Region,
 } from './map-layout';
-import {MapPin, mapPinLabel} from './MapPin';
+import {MapPin, preparePinData, type PreparedPinData} from './MapPin';
 import {m} from './map-styles';
 import {LocationDot} from './LocationDot';
 import {createLocationDotWatch, type DotPosition} from './location-dot';
@@ -40,12 +41,66 @@ function validRegion(value: unknown): value is Region {
     r.longitudeDelta <= 60
   );
 }
-export function ExploreMap({
+
+const NativeSpotMarker = memo(function NativeSpotMarker({
+  spot,
+  appearance,
+  weights,
+  stocking,
+  pinData,
+  onSelect,
+}: {
+  spot: Spot;
+  appearance: MarkerAppearance;
+  weights: ScoreWeights;
+  stocking?: {options: StockingOptions; day: string};
+  pinData: PreparedPinData;
+  onSelect: (spot: Spot) => void;
+}) {
+  const markerRef = useRef<React.ComponentRef<typeof Marker>>(null);
+  const visualKey = `${appearance}|${pinData.scoreText}|${pinData.bg}|${pinData.flag ?? ''}|${pinData.assumed ? 1 : 0}|${pinData.label}`;
+  const [tracksViewChanges, setTracksViewChanges] = useState(true);
+  useEffect(() => {
+    setTracksViewChanges(true);
+    let innerFrame = 0;
+    const outerFrame = requestAnimationFrame(() => {
+      markerRef.current?.redraw();
+      innerFrame = requestAnimationFrame(() => {
+        setTracksViewChanges(false);
+      });
+    });
+    return () => {
+      cancelAnimationFrame(outerFrame);
+      if (innerFrame) cancelAnimationFrame(innerFrame);
+    };
+  }, [visualKey]);
+  const coordinate = useMemo(() => ({latitude: spot.lat, longitude: spot.lng}), [spot.lat, spot.lng]);
+  const geometry = markerGeometry(appearance, Boolean(stocking));
+  const anchor = useMemo(() => ({x: 0.5, y: geometry.anchorY / geometry.height}), [geometry.anchorY, geometry.height]);
+  const handlePress = useCallback(() => onSelect(spot), [onSelect, spot]);
+  return (
+    <Marker
+      ref={markerRef}
+      coordinate={coordinate}
+      anchor={anchor}
+      tracksViewChanges={tracksViewChanges}
+      accessible
+      accessibilityRole="button"
+      accessibilityLabel={pinData.label}
+      onPress={handlePress}
+    >
+      <MapPin spot={spot} appearance={appearance} weights={weights} stocking={stocking} pinData={pinData} />
+    </Marker>
+  );
+});
+
+export const ExploreMap = memo(function ExploreMap({
   spots,
   weights,
   onSpot,
   offline,
   stocking,
+  day,
   onLocation,
   searchQuery = '',
   locationRoute,
@@ -58,6 +113,7 @@ export function ExploreMap({
   onSpot: (spot: Spot) => void;
   offline: boolean;
   stocking?: {options: StockingOptions; day: string};
+  day?: string;
   onLocation: () => Promise<{lat: number; lng: number} | null>;
   searchQuery?: string;
   locationRoute: string;
@@ -114,7 +170,9 @@ export function ExploreMap({
     touched = useRef(false),
     restored = useRef(false),
     dragging = useRef(false),
-    privateRegion = useRef(false);
+    privateRegion = useRef(false),
+    pendingRegion = useRef<Region | null>(null),
+    gestureRaf = useRef(0);
   const update = (r: Region, save = false) => {
     current.current = r;
     setRegion(r);
@@ -123,6 +181,9 @@ export function ExploreMap({
         console.warn('Could not save map position'),
       );
   };
+  useEffect(() => () => {
+    if (gestureRaf.current) cancelAnimationFrame(gestureRaf.current);
+  }, []);
   useEffect(() => {
     let alive = true;
     Storage.getItem(KEY)
@@ -154,6 +215,15 @@ export function ExploreMap({
     handoff.current = current.current;
     map.current?.animateToRegion(current.current, 0);
   }, [nativeLoaded]);
+  const flushGesture = (save = false) => {
+    if (gestureRaf.current) {
+      cancelAnimationFrame(gestureRaf.current);
+      gestureRaf.current = 0;
+    }
+    const next = pendingRegion.current;
+    pendingRegion.current = null;
+    update(next ?? current.current, save);
+  };
   const pan = useRef(
     PanResponder.create({
       onMoveShouldSetPanResponder: (e, g) => e.nativeEvent.touches.length >= 2 || Math.abs(g.dx) + Math.abs(g.dy) > 5,
@@ -166,8 +236,8 @@ export function ExploreMap({
       onPanResponderStart: (e) => applyTouches(e.nativeEvent.touches),
       onPanResponderMove: (e) => applyTouches(e.nativeEvent.touches),
       onPanResponderEnd: (e) => applyTouches(e.nativeEvent.touches),
-      onPanResponderRelease: () => { gesture.current = null; update(current.current, true); },
-      onPanResponderTerminate: () => { gesture.current = null; update(current.current, true); },
+      onPanResponderRelease: () => { gesture.current = null; flushGesture(true); },
+      onPanResponderTerminate: () => { gesture.current = null; flushGesture(true); },
     }),
   ).current;
   function applyTouches(touches: readonly {identifier: number; pageX: number; pageY: number}[]) {
@@ -175,7 +245,17 @@ export function ExploreMap({
     if (!origin) return;
     const next = mapGesture(gesture.current, current.current, touches.map(t => ({id: t.identifier, x: t.pageX - origin.x, y: t.pageY - origin.y})), sizeRef.current.width, sizeRef.current.height);
     gesture.current = next;
-    if (next) update(next.region);
+    if (!next) return;
+    current.current = next.region;
+    pendingRegion.current = next.region;
+    if (!gestureRaf.current) {
+      gestureRaf.current = requestAnimationFrame(() => {
+        gestureRaf.current = 0;
+        const r = pendingRegion.current;
+        pendingRegion.current = null;
+        if (r) setRegion(r);
+      });
+    }
   }
   const sizeRef = useRef(size);
   sizeRef.current = size;
@@ -205,10 +285,24 @@ export function ExploreMap({
     privateRegion.current = false;
     move(regionForResults(spots));
   }, [searchKey]);
-  const appearances = useMemo(
-    () => markerAppearances(spots, region, size.width, size.height, Boolean(stocking)),
-    [spots, region, size.width, size.height, Boolean(stocking)],
+
+  const pinDataList = useMemo(
+    () => spots.map((spot) => preparePinData(spot, weights, stocking, day)),
+    [spots, weights, stocking, day],
   );
+  const lastLayoutRef = useRef<{positions: {x: number; y: number}[]; appearances: MarkerAppearance[]}>({positions: [], appearances: []});
+  const isStocking = Boolean(stocking);
+  const projectedLayout = useMemo(() => {
+    if (!visible && size.width > 0 && lastLayoutRef.current.appearances.length === spots.length) {
+      return lastLayoutRef.current;
+    }
+    const next = projectMarkers(spots, region, size.width, size.height, isStocking);
+    lastLayoutRef.current = next;
+    return next;
+  }, [spots, region, size.width, size.height, isStocking, visible]);
+  const {positions, appearances} = projectedLayout;
+  const pressHandlers = useMemo(() => spots.map((spot) => () => onSpot(spot)), [spots, onSpot]);
+
   return (
     <View style={m.surface} onLayout={(e) => setSize(e.nativeEvent.layout)}>
       {layers.mountNative && (
@@ -249,34 +343,31 @@ export function ExploreMap({
             update(r, save);
           }}
         >
-          {layers.native && spots.map((spot, index) => {
-            const geometry = markerGeometry(appearances[index], Boolean(stocking));
-            return <Marker
+          {layers.native && spots.map((spot, index) => (
+            <NativeSpotMarker
               key={spot.id}
-              coordinate={{latitude: spot.lat, longitude: spot.lng}}
-              anchor={{x: 0.5, y: geometry.anchorY / geometry.height}}
-              accessible
-              accessibilityRole="button"
-              accessibilityLabel={mapPinLabel(spot, stocking)}
-              onPress={() => onSpot(spot)}
-            >
-              <MapPin spot={spot} appearance={appearances[index]} weights={weights} stocking={stocking} />
-            </Marker>;
-          })}
+              spot={spot}
+              appearance={appearances[index]}
+              weights={weights}
+              stocking={stocking}
+              pinData={pinDataList[index]}
+              onSelect={onSpot}
+            />
+          ))}
         </MapView>
         </View>
       )}
       {layers.local && (
         <View ref={canvas} onLayout={() => canvas.current?.measureInWindow((x, y) => { canvasOrigin.current = {x, y}; })} style={{flex: 1, backgroundColor: '#091713'}} {...pan.panHandlers}>
           {spots.map((spot, index) => {
-            const p = project(spot, region, size.width, size.height);
-            if (!pointInViewport(p, size.width, size.height)) return null;
+            const p = positions[index];
+            if (!p || !pointInViewport(p, size.width, size.height)) return null;
             const appearance = appearances[index];
-            const geometry = markerGeometry(appearance, Boolean(stocking));
+            const geometry = markerGeometry(appearance, isStocking);
             const padding = appearance === 'dot' ? 10 : 0;
             return (
               <View key={spot.id} pointerEvents="box-none" style={{position: 'absolute', left: p.x - geometry.width / 2 - padding, top: p.y - geometry.anchorY - padding, padding}}>
-                <MapPin spot={spot} appearance={appearance} weights={weights} stocking={stocking} onPress={() => onSpot(spot)} />
+                <MapPin spot={spot} appearance={appearance} weights={weights} stocking={stocking} pinData={pinDataList[index]} onPress={pressHandlers[index]} />
               </View>
             );
           })}
@@ -322,4 +413,4 @@ export function ExploreMap({
       </View>
     </View>
   );
-}
+});

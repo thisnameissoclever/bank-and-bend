@@ -364,3 +364,86 @@ test('a same-revision recheck gets its own transfer deadline', async t => {
  assert.equal(JSON.parse(row!.body).list.tag, intermediate.list.tag);
  db.close();
 });
+
+test('metadata sequence skips reading body when unchanged and triggers detect out-of-band mutations', async () => {
+ const db = new DatabaseSync(':memory:');
+ let bodyReads = 0;
+ const database: CatalogDatabase = {
+  execAsync: async sql => db.exec(sql),
+  runAsync: async (sql, ...params) => db.prepare(sql).run(...params),
+  getFirstAsync: async <T>(sql: string) => {
+   if (sql.includes('SELECT body') || sql.includes('AS body')) bodyReads++;
+   return (db.prepare(sql).get() as T | undefined) ?? null;
+  },
+ };
+ await database.execAsync('CREATE TABLE catalog_snapshot (id INTEGER PRIMARY KEY, body TEXT NOT NULL)');
+ await database.runAsync('INSERT INTO catalog_snapshot VALUES (1, ?)', JSON.stringify(seed));
+ const cache = await createStoredCatalogCache({database, seed, hash: sha256, fetch: async () => new Response(null, {status: 304})});
+ assert.equal(bodyReads, 1);
+ bodyReads = 0;
+ await cache.reconcile();
+ await cache.refresh();
+ assert.equal(bodyReads, 0);
+ assert.equal(cache.status, 'unchanged');
+
+ const seq = () => (db.prepare('SELECT seq FROM catalog_snapshot_meta WHERE id = 1').get() as {seq: number} | undefined)?.seq ?? null;
+ const initialSeq = seq();
+ assert.equal(initialSeq, 1);
+
+ // Out-of-band UPDATE bumps seq and is adopted by reconcile.
+ await database.runAsync('UPDATE catalog_snapshot SET body = ? WHERE id = 1', JSON.stringify(later));
+ assert.equal(seq(), 2);
+ await cache.reconcile();
+ assert.equal(cache.snapshot.list.availabilityRevision, 1);
+ assert.equal(bodyReads, 1);
+
+ // Out-of-band DELETE bumps seq and is detected on reconcile.
+ bodyReads = 0;
+ await database.runAsync('DELETE FROM catalog_snapshot WHERE id = 1');
+ assert.equal(seq(), 3);
+ await cache.reconcile();
+ assert.equal(cache.status, 'storage-error');
+ assert.equal(bodyReads, 1);
+
+ // Out-of-band INSERT bumps seq and is adopted on reconcile.
+ bodyReads = 0;
+ await database.runAsync('INSERT INTO catalog_snapshot (id, body) VALUES (1, ?)', JSON.stringify(latest));
+ assert.equal(seq(), 4);
+ await cache.reconcile();
+ assert.equal(cache.snapshot.list.availabilityRevision, 2);
+ assert.equal(bodyReads, 1);
+
+ // Subsequent unchanged checks skip body reads again.
+ bodyReads = 0;
+ await cache.reconcile();
+ await cache.refresh();
+ assert.equal(bodyReads, 0);
+ db.close();
+});
+
+test('a competing UPDATE immediately after initial INSERT is detected on reconcile instead of masked', async () => {
+ const db = new DatabaseSync(':memory:');
+ let interceptInsert = true;
+ const database: CatalogDatabase = {
+  execAsync: async sql => db.exec(sql),
+  runAsync: async (sql, ...params) => {
+   const res = db.prepare(sql).run(...params);
+   if (interceptInsert && sql.startsWith('INSERT INTO catalog_snapshot')) {
+    interceptInsert = false;
+    db.prepare('UPDATE catalog_snapshot SET body = ? WHERE id = 1').run(JSON.stringify(latest));
+   }
+   return res;
+  },
+  getFirstAsync: async <T>(sql: string) => (db.prepare(sql).get() as T | undefined) ?? null,
+ };
+ const first = await createStoredCatalogCache({database, seed, hash: sha256, fetch: async () => response(later)});
+ await first.refresh();
+ assert.equal(first.snapshot.list.availabilityRevision, 1);
+ assert.equal(interceptInsert, false);
+ // Because first recorded seq=1 deterministically instead of re-reading seq=2, reconcile must detect the newer snapshot.
+ await first.reconcile();
+ assert.equal(first.snapshot.list.availabilityRevision, 2);
+ const row = await database.getFirstAsync<{body: string}>('SELECT body FROM catalog_snapshot WHERE id = 1');
+ assert.equal(JSON.parse(row!.body).list.tag, latest.list.tag);
+ db.close();
+});

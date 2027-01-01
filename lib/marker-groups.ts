@@ -111,9 +111,41 @@ export function footprint(item:MarkerItem,members:number):Box[]{
 const balancedFootprint=(item:MarkerItem,members:number)=>{const boxes=footprint(item,members);boxes[0]={left:item.x-21,top:item.y-21,right:item.x+21,bottom:item.y+21};return boxes};
 const overlaps=(a:Box[],b:Box[],gap:number)=>a.some(r=>b.some(s=>r.left<s.right+gap&&s.left<r.right+gap&&r.top<s.bottom+gap&&s.top<r.bottom+gap));
 
-function balancedGroups(items:MarkerItem[],{gap=3,selectedId=null,zoom=0}:{gap?:number;selectedId?:string|null;zoom?:number}={}):MarkerGroup[]{
- const ordered=[...items].sort((a,b)=>Number(b.id===selectedId)-Number(a.id===selectedId));
- if(zoom>=SPLIT_ZOOM)return ordered.map(item=>({id:item.id,memberIds:[]}));
+const GROUP_GRID_THRESHOLD=48;
+const GROUP_CELL=96;
+const GRID_SHIFT=33554432;
+const GRID_STRIDE=67108864;
+
+function groupKey(cx:number,cy:number,ox:number,oy:number):number|string{
+ const dx=cx-ox,dy=cy-oy;
+ if(dx>-GRID_SHIFT&&dx<GRID_SHIFT&&dy>-GRID_SHIFT&&dy<GRID_SHIFT){
+  return (dx+GRID_SHIFT)*GRID_STRIDE+(dy+GRID_SHIFT);
+ }
+ return `${cx},${cy}`;
+}
+
+function registerLeaderCells(grid:Map<number|string,number[]>,leaderIndex:number,boxes:Box[],ox:number,oy:number,added?:Set<number|string>){
+ for(let bi=0;bi<boxes.length;bi++){
+  const b=boxes[bi];
+  const minX=Math.floor(b.left/GROUP_CELL),maxX=Math.floor(b.right/GROUP_CELL);
+  const minY=Math.floor(b.top/GROUP_CELL),maxY=Math.floor(b.bottom/GROUP_CELL);
+  for(let cx=minX;cx<=maxX;cx++){
+   for(let cy=minY;cy<=maxY;cy++){
+    const key=groupKey(cx,cy,ox,oy);
+    if(added){
+     if(added.has(key))continue;
+     added.add(key);
+    }
+    let bucket=grid.get(key);
+    if(!bucket){bucket=[];grid.set(key,bucket);}
+    if(!added&&bucket.length&&bucket[bucket.length-1]===leaderIndex)continue;
+    bucket.push(leaderIndex);
+   }
+  }
+ }
+}
+
+function groupMarkersDirect(ordered:MarkerItem[],gap:number):MarkerGroup[]{
  const leaders:{item:MarkerItem;members:string[];boxes:Box[]}[]=[];
  for(const item of ordered){
   const boxes=balancedFootprint(item,0),leader=leaders.find(l=>overlaps(l.boxes,boxes,gap));
@@ -128,6 +160,90 @@ function balancedGroups(items:MarkerItem[],{gap=3,selectedId=null,zoom=0}:{gap?:
    leaders[i].members.push(leaders[j].item.id,...leaders[j].members);
    leaders[i].boxes=balancedFootprint(leaders[i].item,leaders[i].members.length);
    leaders.splice(j--,1);changed=true;
+  }
+ }
+ return leaders.map(l=>({id:l.item.id,memberIds:l.members}));
+}
+
+function balancedGroups(items:MarkerItem[],{gap=3,selectedId=null,zoom=0}:{gap?:number;selectedId?:string|null;zoom?:number}={}):MarkerGroup[]{
+ const ordered=[...items].sort((a,b)=>Number(b.id===selectedId)-Number(a.id===selectedId));
+ if(zoom>=SPLIT_ZOOM)return ordered.map(item=>({id:item.id,memberIds:[]}));
+ if(ordered.length<=GROUP_GRID_THRESHOLD)return groupMarkersDirect(ordered,gap);
+ const ox=Math.floor(ordered[0].x/GROUP_CELL),oy=Math.floor(ordered[0].y/GROUP_CELL);
+ const phase1Grid=new Map<number|string,number[]>();
+ let leaders:{item:MarkerItem;members:string[];boxes:Box[]}[]=[];
+ for(const item of ordered){
+  const boxes=balancedFootprint(item,0);
+  let best=Infinity;
+  for(let bi=0;bi<boxes.length;bi++){
+   const b=boxes[bi];
+   const minX=Math.floor((b.left-gap)/GROUP_CELL),maxX=Math.floor((b.right+gap)/GROUP_CELL);
+   const minY=Math.floor((b.top-gap)/GROUP_CELL),maxY=Math.floor((b.bottom+gap)/GROUP_CELL);
+   for(let cx=minX;cx<=maxX;cx++){
+    for(let cy=minY;cy<=maxY;cy++){
+     const bucket=phase1Grid.get(groupKey(cx,cy,ox,oy));
+     if(!bucket)continue;
+     for(let k=0;k<bucket.length;k++){
+      const idx=bucket[k];
+      if(idx<best&&overlaps(leaders[idx].boxes,boxes,gap))best=idx;
+     }
+    }
+   }
+  }
+  if(best<Infinity)leaders[best].members.push(item.id);
+  else{
+   const idx=leaders.length;
+   leaders.push({item,members:[],boxes});
+   registerLeaderCells(phase1Grid,idx,boxes,ox,oy,new Set());
+  }
+ }
+ // A new +N tab can cover a later leader, so merge until nothing changes while preserving exact pass order.
+ for(let changed=true;changed;){
+  changed=false;
+  const grid=new Map<number|string,number[]>();
+  const addedSets:Set<number|string>[]=new Array(leaders.length);
+  const alive=new Uint8Array(leaders.length);
+  for(let i=0;i<leaders.length;i++){
+   leaders[i].boxes=balancedFootprint(leaders[i].item,leaders[i].members.length);
+   alive[i]=1;
+   const added=new Set<number|string>();
+   addedSets[i]=added;
+   registerLeaderCells(grid,i,leaders[i].boxes,ox,oy,added);
+  }
+  for(let i=0;i<leaders.length;i++){
+   if(!alive[i])continue;
+   let scanFrom=i+1;
+   while(true){
+    const boxes=leaders[i].boxes;
+    let nextJ=Infinity;
+    for(let bi=0;bi<boxes.length;bi++){
+     const b=boxes[bi];
+     const minX=Math.floor((b.left-gap)/GROUP_CELL),maxX=Math.floor((b.right+gap)/GROUP_CELL);
+     const minY=Math.floor((b.top-gap)/GROUP_CELL),maxY=Math.floor((b.bottom+gap)/GROUP_CELL);
+     for(let cx=minX;cx<=maxX;cx++){
+      for(let cy=minY;cy<=maxY;cy++){
+       const bucket=grid.get(groupKey(cx,cy,ox,oy));
+       if(!bucket)continue;
+       for(let k=0;k<bucket.length;k++){
+        const j=bucket[k];
+        if(j>=scanFrom&&j<nextJ&&alive[j]&&overlaps(boxes,leaders[j].boxes,gap))nextJ=j;
+       }
+      }
+     }
+    }
+    if(nextJ===Infinity)break;
+    leaders[i].members.push(leaders[nextJ].item.id,...leaders[nextJ].members);
+    leaders[i].boxes=balancedFootprint(leaders[i].item,leaders[i].members.length);
+    registerLeaderCells(grid,i,leaders[i].boxes,ox,oy,addedSets[i]);
+    alive[nextJ]=0;
+    changed=true;
+    scanFrom=nextJ+1;
+   }
+  }
+  if(changed){
+   const nextLeaders:{item:MarkerItem;members:string[];boxes:Box[]}[]=[];
+   for(let i=0;i<leaders.length;i++)if(alive[i])nextLeaders.push(leaders[i]);
+   leaders=nextLeaders;
   }
  }
  return leaders.map(l=>({id:l.item.id,memberIds:l.members}));
@@ -166,13 +282,31 @@ export function groupMarkers(items:MarkerItem[],options:GroupOptions={}):MarkerG
  return (options.zoom??0)>=SPLIT_ZOOM?baseline:densityGroups(items,baseline,options.density??'balanced',[...items].sort((a,b)=>Number(b.id===options.selectedId)-Number(a.id===options.selectedId)).map(item=>item.id));
 }
 export type GroupContext={zoom:number;selectedId:string|null;sort:string;weights:string;filters:string;density?:DisplayDensity};
-/** Keep the baseline through a pan, road-time reorder, and density changes. */
+/** Keep each density through a pan or road-time reorder until grouping inputs change. */
 export function createGrouper(){
- let last='',baseline:MarkerGroup[]=[],order:string[]=[];
+ let lastContext='',lastItems=new Map<string,string>(),baseline:MarkerGroup[]=[],order:string[]=[],source:MarkerItem[]=[];
+ let cached:Partial<Record<DisplayDensity,MarkerGroup[]>>={};
+ const itemSig=(i:MarkerItem)=>`${i.flag??''}:${i.flagWidth}:${Number(i.paid)}:${i.ring??0}`;
  return (items:MarkerItem[],context:GroupContext):MarkerGroup[]=>{
-  const next=JSON.stringify([context.zoom,context.selectedId,context.sort,context.weights,context.filters,items.map(i=>`${i.id}:${i.flag??''}:${i.flagWidth}:${Number(i.paid)}:${i.ring??0}`).sort()]);
-  if(next!==last){last=next;baseline=balancedGroups(items,{selectedId:context.selectedId,zoom:context.zoom});order=[...items].sort((a,b)=>Number(b.id===context.selectedId)-Number(a.id===context.selectedId)).map(item=>item.id);}
-  return context.zoom>=SPLIT_ZOOM?baseline:densityGroups(items,baseline,context.density??'balanced',order);
+  const nextContext=`${context.zoom}\0${context.selectedId??''}\0${context.sort}\0${context.weights}\0${context.filters}`;
+  let same=nextContext===lastContext&&items.length===lastItems.size;
+  if(same){
+   for(let i=0;i<items.length;i++){
+    const item=items[i];
+    if(lastItems.get(item.id)!==itemSig(item)){same=false;break;}
+   }
+  }
+  if(!same){
+   lastContext=nextContext;
+   lastItems=new Map(items.map(i=>[i.id,itemSig(i)]));
+   source=items.map(i=>({...i}));
+   baseline=balancedGroups(source,{selectedId:context.selectedId,zoom:context.zoom});
+   order=[...source].sort((a,b)=>Number(b.id===context.selectedId)-Number(a.id===context.selectedId)).map(item=>item.id);
+   cached={balanced:baseline};
+  }
+  if(context.zoom>=SPLIT_ZOOM)return baseline;
+  const density=context.density??'balanced';
+  return cached[density]??(cached[density]=densityGroups(source,baseline,density,order));
  };
 }
 
@@ -278,7 +412,8 @@ export function fitAccess(items:MarkerItem[],spot:{id:string}&Point,points:Point
   const scale=2**(next-zoom),scaled=items.map(i=>({...i,x:i.x*scale,y:i.y*scale}));
   const byId=new Map(scaled.map(i=>[i.id,i])),marker=byId.get(spot.id);
   const groups=groupMarkers(scaled,{selectedId:spot.id,zoom:next,density});
-  const drawn=(id:string)=>footprint(byId.get(id)!,groups.find(g=>g.id===id)!.memberIds.length);
+  const memberCount=new Map(groups.map(g=>[g.id,g.memberIds.length]));
+  const drawn=(id:string)=>footprint(byId.get(id)!,memberCount.get(id)!);
   const own=marker?drawn(spot.id):[],others=groups.flatMap(g=>g.id===spot.id?[]:drawn(g.id));
   const scaledPoints=targets.map(p=>({x:p.x*scale,y:p.y*scale}));
   const places=points.length?placePins(marker??null,own,scaledPoints,others):[];

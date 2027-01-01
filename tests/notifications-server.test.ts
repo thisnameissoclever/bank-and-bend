@@ -753,7 +753,22 @@ test('notification projection preserves dated advisory decisions and legacy snap
   assert.equal(pair.before[base.id].waterQualityAdvisoryId, pair.after[base.id].waterQualityAdvisoryId);
   const settings = {accountId: USER_A, favoriteIds: [base.id]};
   assert.equal(decideFavoriteNotifications({snapshot: pair.before, settings}, {snapshot: pair.after, settings}), null);
-  assert.equal(notificationSnapshot(published, '2026-03-11', WEIGHTS)[base.id].waterQualityAdvisoryId, null);
+  const expired = notificationSnapshot(published, '2026-03-11', WEIGHTS);
+  assert.equal(expired[base.id].waterQualityAdvisoryId, pair.after[base.id].waterQualityAdvisoryId);
+  assert.equal(expired[base.id].waterQualityAdvisoryExpired, true);
+  const renewed = {...base, waterQuality: {...water, advisoryEnd: {...water.advisoryEnd!, through: '2026-04-10'}}};
+  const renewedSnapshot = notificationSnapshot([renewed], '2026-03-11', WEIGHTS);
+  const advisorySettings = {...settings, stocked: false, prospects: false, reopened: false};
+  const decide = (before: typeof expired, after: typeof expired) => decideFavoriteNotifications({snapshot: before, settings: advisorySettings}, {snapshot: after, settings: advisorySettings});
+  assert.equal(decide(expired, renewedSnapshot), null);
+  const newAlert = {...renewed, waterQuality: {...renewed.waterQuality, advisoryId: 'new-advisory'}};
+  const newSnapshot = notificationSnapshot([newAlert], '2026-03-11', WEIGHTS);
+  assert.deepEqual(decide(expired, newSnapshot)?.reasons, [{type: 'advisory', spotIds: [base.id]}]);
+  const newExpired = notificationSnapshot([{...base, waterQuality: {...water, advisoryId: 'new-expired'}}], '2026-03-11', WEIGHTS);
+  assert.equal(decide(expired, newExpired), null);
+  const legacySnapshot = notificationSnapshot([{...base, waterQuality: {...water, status: 'none-found'}}], '2026-03-11', WEIGHTS);
+  assert.equal(legacySnapshot[base.id].waterQualityAdvisoryExpired, undefined);
+  assert.deepEqual(decide(legacySnapshot, newSnapshot)?.reasons, [{type: 'advisory', spotIds: [base.id]}]);
 });
 
 test('notification job lease prevents overlapping runs, preserves catch-and-release advisories across all real spots, and isolates bad Web Push keys', async () => {

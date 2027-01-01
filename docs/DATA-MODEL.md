@@ -305,7 +305,7 @@ Give every access on one water the same events. Quantities describe the waterbod
 | `lastSampleDate`, `sourceUpdatedAt` | Optional. Neither may be later than `checkedAt` (tested). |
 | `sourceIds` | At least one, each resolving to a source with a URL (tested). |
 
-For an edit to the same advisory, keep its ID or leave it absent if it had none. The [notification comparison](../lib/notification-snapshot.ts) identifies a current `caution` or `active` advisory by its category, status, meal advice, and ID. Edits to the summary, dates, or sources alone leave that identity unchanged while the advisory stays current. A past display end date removes the advisory from current notifications.
+For an edit to the same advisory, keep its ID or leave it absent if it had none. The [notification comparison](../lib/notification-snapshot.ts) identifies a `caution` or `active` advisory by its category, status, meal advice, and ID. After the display end date, the app stops sending alerts and keeps that identity. Extending the same notice or editing its summary or sources cannot trigger a duplicate alert.
 
 ## Adding a spot
 

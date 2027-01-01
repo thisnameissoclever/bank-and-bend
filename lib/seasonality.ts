@@ -31,6 +31,30 @@ export const LEGACY_SEASONAL_MAX_AGE_DAYS=14;
 const DAY_MS=86400000;
 const pacificFormatter=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'});
 const pacificDateTimeFormatter=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+const pacificDayCache:{day:string;startMs:number;endMs:number}[]=[];
+let pacificDayCacheIndex=0;
+type SeasonCacheEntry={
+ asOf:string;
+ wqRef:SeasonalSpotLike['waterQuality'];
+ wqStatus:string|undefined;
+ wqMealAdvice:string|undefined;
+ wqCheckedAt:string|undefined;
+ wqSourceIds:readonly string[]|undefined;
+ ovRef:SeasonalSpotLike['seasonalOverride'];
+ ovScore:number|null|undefined;
+ ovFrom:string|undefined;
+ ovThrough:string|undefined;
+ ovCheckedAt:string|undefined;
+ ovMealAdviceOnly:true|undefined;
+ seasRef:SeasonalSpotLike['seasonality'];
+ seasReviewedAt:string|undefined;
+ sourcesRef:SeasonalSpotLike['sources'];
+ seasonalCheckedAt:string|undefined;
+ legacyScore:number|null|undefined;
+ legacyReason:string|undefined;
+ result:SeasonAssessment;
+};
+const seasonAssessmentCache=new WeakMap<SeasonalSpotLike,SeasonCacheEntry>();
 const MONTH_MAX_DAYS=[31,29,31,30,31,30,31,31,30,31,30,31] as const;
 const OFFSET_TIMESTAMP_RE=/^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})(?::(\d{2})(?:\.\d{1,9})?)?(Z|([+-])(\d{2}):(\d{2}))$/i;
 const LOCAL_TIME_RE=/^(\d{2}):(\d{2})(?::(\d{2}))?$/;
@@ -212,11 +236,23 @@ export function shortDate(value:SeasonDate|null|undefined,reference:SeasonDate):
  return new Date(value+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',...(sameYear?{}:{year:'numeric' as const}),timeZone:'UTC'});
 }
 export function pacificDate(instant:Date=new Date()):string{
- if(!(instant instanceof Date)||!Number.isFinite(instant.getTime()))return '';
+ if(!(instant instanceof Date))return '';
+ const ms=instant.getTime();
+ if(!Number.isFinite(ms))return '';
+ for(let i=0;i<pacificDayCache.length;i++){
+  const entry=pacificDayCache[i];
+  if(ms>=entry.startMs&&ms<entry.endMs)return entry.day;
+ }
  const parts=pacificFormatter.formatToParts(instant);
  const part=(type:string)=>parts.find(value=>value.type===type)?.value??'';
  const value=`${part('year')}-${part('month')}-${part('day')}`;
- return validSeasonDate(value)?value:'';
+ if(!validSeasonDate(value))return '';
+ const startMs=pacificStartOfDayMs(value);
+ const nextDay=new Date(Date.parse(value+'T12:00:00Z')+DAY_MS).toISOString().slice(0,10);
+ const endMs=pacificStartOfDayMs(nextDay);
+ pacificDayCache[pacificDayCacheIndex]={day:value,startMs,endMs};
+ pacificDayCacheIndex=(pacificDayCacheIndex+1)&3;
+ return value;
 }
 function assessmentDate(value:SeasonDate):string{
  return value instanceof Date?pacificDate(value):validSeasonDate(value)?value:'';
@@ -252,33 +288,55 @@ function unknown(asOf:string,reason:string,reviewedAt:string|null=null):SeasonAs
 export function seasonAssessment(spot:SeasonalSpotLike,date:SeasonDate=new Date()):SeasonAssessment{
  const asOf=assessmentDate(date);
  if(!asOf)return unknown('','The assessment date is invalid.');
- const advisory=spot.waterQuality;
+ const wq=spot.waterQuality;
+ const ov=spot.seasonalOverride;
+ const seas=spot.seasonality;
+ const cached=seasonAssessmentCache.get(spot);
+ if(cached&&cached.asOf===asOf&&cached.wqRef===wq&&cached.wqStatus===wq?.status&&cached.wqMealAdvice===wq?.mealAdvice
+  &&cached.wqCheckedAt===wq?.checkedAt&&cached.wqSourceIds===wq?.sourceIds
+  &&cached.ovRef===ov&&cached.ovScore===ov?.score&&cached.ovFrom===ov?.from&&cached.ovThrough===ov?.through
+  &&cached.ovCheckedAt===ov?.checkedAt&&cached.ovMealAdviceOnly===ov?.mealAdviceOnly
+  &&cached.seasRef===seas&&cached.seasReviewedAt===seas?.reviewedAt
+  &&cached.sourcesRef===spot.sources&&cached.seasonalCheckedAt===spot.seasonalCheckedAt
+  &&cached.legacyScore===spot.scores?.seasonalProspects&&cached.legacyReason===spot.scoreReasons?.seasonalProspects){
+  return cached.result;
+ }
+ const save=(result:SeasonAssessment):SeasonAssessment=>{
+  seasonAssessmentCache.set(spot,{
+   asOf,wqRef:wq,wqStatus:wq?.status,wqMealAdvice:wq?.mealAdvice,wqCheckedAt:wq?.checkedAt,wqSourceIds:wq?.sourceIds,
+   ovRef:ov,ovScore:ov?.score,ovFrom:ov?.from,ovThrough:ov?.through,ovCheckedAt:ov?.checkedAt,ovMealAdviceOnly:ov?.mealAdviceOnly,
+   seasRef:seas,seasReviewedAt:seas?.reviewedAt,sourcesRef:spot.sources,seasonalCheckedAt:spot.seasonalCheckedAt,
+   legacyScore:spot.scores?.seasonalProspects,legacyReason:spot.scoreReasons?.seasonalProspects,result,
+  });
+  return result;
+ };
+ const advisory=wq;
  if(advisory?.status==='active'&&advisory.mealAdvice==='catch-and-release'
   &&!mealAdviceExpired(advisory,asOf)
   &&validSeasonDate(advisory.checkedAt)&&advisory.checkedAt<=asOf
   &&validSources(advisory.sourceIds)&&advisory.sourceIds.length>0
   &&advisory.sourceIds.every(id=>spot.sources?.some(source=>source.id===id))){
-  return {
+  return save({
    score:null,basis:'advisory',asOf,reviewedAt:advisory.checkedAt,sourceIds:[...advisory.sourceIds],
    reason:'The active water advisory recommends catch and release. Defer fishing for dinner until the issuing authority lifts that advice.',
-  };
+  });
  }
- const override=spot.seasonalOverride;
+ const override=ov;
  if(validSeasonalOverride(override)&&override.mealAdviceOnly!==true&&override.checkedAt<=asOf&&override.from<=asOf&&asOf<=override.through){
-  return {score:override.score,basis:'recent',reason:override.reason,asOf,reviewedAt:override.checkedAt,sourceIds:[...override.sourceIds],from:override.from,through:override.through};
+  return save({score:override.score,basis:'recent',reason:override.reason,asOf,reviewedAt:override.checkedAt,sourceIds:[...override.sourceIds],from:override.from,through:override.through});
  }
- if(spot.seasonality!==undefined&&spot.seasonality!==null){
-  const profile=spot.seasonality;
-  if(!validSeasonality(profile))return unknown(asOf,'The monthly profile needs valid ratings and a review date.');
-  if(profile.reviewedAt>asOf)return unknown(asOf,'The monthly profile was reviewed after the selected date.',profile.reviewedAt);
-  return {score:profile.monthlyScores[Number(asOf.slice(5,7))-1],basis:'calendar',reason:profile.rationale,asOf,reviewedAt:profile.reviewedAt,sourceIds:[...profile.sourceIds]};
+ if(seas!==undefined&&seas!==null){
+  const profile=seas;
+  if(!validSeasonality(profile))return save(unknown(asOf,'The monthly profile needs valid ratings and a review date.'));
+  if(profile.reviewedAt>asOf)return save(unknown(asOf,'The monthly profile was reviewed after the selected date.',profile.reviewedAt));
+  return save({score:profile.monthlyScores[Number(asOf.slice(5,7))-1],basis:'calendar',reason:profile.rationale,asOf,reviewedAt:profile.reviewedAt,sourceIds:[...profile.sourceIds]});
  }
  const checkedAt=spot.seasonalCheckedAt;
  const score=spot.scores?.seasonalProspects;
- if(!validSeasonDate(checkedAt))return unknown(asOf,'A monthly profile or dated seasonal assessment is needed.');
+ if(!validSeasonDate(checkedAt))return save(unknown(asOf,'A monthly profile or dated seasonal assessment is needed.'));
  const age=dayNumber(asOf)-dayNumber(checkedAt);
- if(age<0)return unknown(asOf,'The seasonal assessment was checked after the selected date.',checkedAt);
- if(age>LEGACY_SEASONAL_MAX_AGE_DAYS)return unknown(asOf,'The dated seasonal assessment has expired. A monthly profile or fresh assessment is needed.',checkedAt);
- if(!validScore(score))return unknown(asOf,'The dated seasonal assessment has no valid rating.',checkedAt);
- return {score,basis:'recent',reason:spot.scoreReasons?.seasonalProspects?.trim()||'A dated seasonal assessment is available for this period.',asOf,reviewedAt:checkedAt,sourceIds:[],from:checkedAt,through:dateAfter(checkedAt,LEGACY_SEASONAL_MAX_AGE_DAYS)};
+ if(age<0)return save(unknown(asOf,'The seasonal assessment was checked after the selected date.',checkedAt));
+ if(age>LEGACY_SEASONAL_MAX_AGE_DAYS)return save(unknown(asOf,'The dated seasonal assessment has expired. A monthly profile or fresh assessment is needed.',checkedAt));
+ if(!validScore(score))return save(unknown(asOf,'The dated seasonal assessment has no valid rating.',checkedAt));
+ return save({score,basis:'recent',reason:spot.scoreReasons?.seasonalProspects?.trim()||'A dated seasonal assessment is available for this period.',asOf,reviewedAt:checkedAt,sourceIds:[],from:checkedAt,through:dateAfter(checkedAt,LEGACY_SEASONAL_MAX_AGE_DAYS)});
 }

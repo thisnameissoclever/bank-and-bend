@@ -26,7 +26,8 @@ export function notificationSnapshot(spots: readonly Spot[], day: string, weight
     const water = spot.waterQuality;
     result[spot.id] = {
       stocking: [...ids].sort().map(id => ({ id, status: 'confirmed' as const })),
-      waterQualityAdvisoryId: water && (water.status === 'caution' || water.status === 'active') && !advisoryExpired(water, day) ? JSON.stringify([water.category ?? null, water.status, water.mealAdvice ?? null, water.advisoryId ?? null]) : null,
+      waterQualityAdvisoryId: water && (water.status === 'caution' || water.status === 'active') ? JSON.stringify([water.category ?? null, water.status, water.mealAdvice ?? null, water.advisoryId ?? null]) : null,
+      ...(water && (water.status === 'caution' || water.status === 'active') && advisoryExpired(water, day) ? {waterQualityAdvisoryExpired: true} : {}),
       active: availabilityFor(spot, availabilityAt).active,
       seasonalScore: scoresForDay(spot, day).seasonalProspects,
       overallScore: fitAssessmentForDay(spot, weights, day).score,

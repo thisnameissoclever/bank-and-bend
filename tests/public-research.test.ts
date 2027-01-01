@@ -83,3 +83,18 @@ test('publicVisitorAvailability and publicVisitorSpot strip internalNote while p
   if(prevName===undefined)delete process.env.RESEARCH_PRIVATE_NAME;else process.env.RESEARCH_PRIVATE_NAME=prevName;
  }
 });
+
+test('publicSpot removes driveTimeBasis without mutating frozen input when redaction env vars are unset',()=>{
+ const prevName=process.env.RESEARCH_PRIVATE_NAME,prevOrigin=process.env.RESEARCH_PRIVATE_ORIGIN;
+ delete process.env.RESEARCH_PRIVATE_NAME;
+ delete process.env.RESEARCH_PRIVATE_ORIGIN;
+ try{
+  const frozen=Object.freeze({...raw[0],driveTimeBasis:'legacy'}) as Spot&{driveTimeBasis?:string};
+  const result=publicSpot(frozen);
+  assert.equal('driveTimeBasis' in result,false);
+  assert.equal(frozen.driveTimeBasis,'legacy');
+ }finally{
+  if(prevName===undefined)delete process.env.RESEARCH_PRIVATE_NAME;else process.env.RESEARCH_PRIVATE_NAME=prevName;
+  if(prevOrigin===undefined)delete process.env.RESEARCH_PRIVATE_ORIGIN;else process.env.RESEARCH_PRIVATE_ORIGIN=prevOrigin;
+ }
+});

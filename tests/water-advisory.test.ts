@@ -75,11 +75,13 @@ test('only a published end to consumption advice lifts catch-and-release scoring
  assert.equal(seasonAssessment({...spot,waterQuality:invalid},'2026-11-01').basis,'advisory');
 });
 
-test('notification identity is unchanged by classification and disappears after expiry',()=>{
+test('notification identity is unchanged by classification and retained after expiry',()=>{
  const spot=JSON.parse(readFileSync(new URL('../data/spots.json',import.meta.url),'utf8'))[0] as Spot;
  const base={...spot,waterQuality:review};
  const identity=notificationSnapshot([base],'2026-10-31',WEIGHTS)[spot.id].waterQualityAdvisoryId;
  assert.equal(notificationSnapshot([{...base,waterQuality:{...review,advisoryKind:'fish-consumption'}}],'2026-10-31',WEIGHTS)[spot.id].waterQualityAdvisoryId,identity);
  assert.equal(notificationSnapshot([{...base,waterQuality:{...review,advisoryEnd:end}}],'2026-10-31',WEIGHTS)[spot.id].waterQualityAdvisoryId,identity);
- assert.equal(notificationSnapshot([{...base,waterQuality:{...review,advisoryEnd:end}}],'2026-11-01',WEIGHTS)[spot.id].waterQualityAdvisoryId,null);
+ const expired=notificationSnapshot([{...base,waterQuality:{...review,advisoryEnd:end}}],'2026-11-01',WEIGHTS)[spot.id];
+ assert.equal(expired.waterQualityAdvisoryId,identity);
+ assert.equal(expired.waterQualityAdvisoryExpired,true);
 });

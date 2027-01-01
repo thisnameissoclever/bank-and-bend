@@ -152,3 +152,51 @@ test('local gesture rebases when fingers change and clamps invalid or extreme in
   const wide = mapGesture(added, added.region, [{id: 1, x: 164.999, y: 120}, {id: 2, x: 165.001, y: 120}], 400, 600)!;
   assert.ok(wide.region.latitudeDelta <= 30 && wide.region.longitudeDelta <= 60);
 });
+
+test('grid markerAppearances matches all-pairs reference on all catalog spots', () => {
+  const spots = (JSON.parse(readFileSync(new URL('../data/spots.json', import.meta.url), 'utf8')) as Spot[]).map(publicSpot);
+  assert.ok(spots.length > 500);
+  const reference = (points: typeof spots, region: typeof INITIAL_REGION, width: number, height: number, stocking: boolean) => {
+    const positions = points.map((point) => project(point, region, width, height));
+    const dxBadge = stocking ? 150 : 74;
+    const dyBadge = 50;
+    const dxName = 160;
+    const dyName = 110;
+    const nameGeometry = markerGeometry('name', stocking);
+    const halfNameW = nameGeometry.width / 2;
+    const nameBottomOff = nameGeometry.height - nameGeometry.anchorY;
+    const intersects = (nl: number, nt: number, nr: number, nb: number, l: number, t: number, r: number, b: number) =>
+      nr + 8 > l && nl - 8 < r && nb + 8 > t && nt - 8 < b;
+    return positions.map((p, index) => {
+      if (p.y < 41 || p.x < 37 || p.x > width - 37) return 'dot';
+      for (let other = 0; other < positions.length; other++) {
+        if (other === index) continue;
+        const q = positions[other];
+        if (Math.abs(p.x - q.x) < dxBadge && Math.abs(p.y - q.y) < dyBadge) return 'dot';
+      }
+      const nl = p.x - halfNameW, nr = p.x + halfNameW, nt = p.y, nb = p.y + nameBottomOff;
+      const blocked = nl < 0 || nr > width || nb > height ||
+        intersects(nl, nt, nr, nb, width - 66, height - 186, width, height) ||
+        (stocking
+          ? intersects(nl, nt, nr, nb, width - 200, 12, width, 120)
+          : intersects(nl, nt, nr, nb, 18, height - 84, 165, height - 34));
+      if (blocked) return 'badge';
+      for (let other = 0; other < positions.length; other++) {
+        if (other === index) continue;
+        const q = positions[other];
+        if (Math.abs(p.x - q.x) < dxName && Math.abs(p.y - q.y) < dyName) return 'badge';
+      }
+      return 'name';
+    });
+  };
+  for (const factor of [0.02, 0.1, 0.5, 1, 2, 5]) {
+    const region = zoomRegion(INITIAL_REGION, factor);
+    for (const stocking of [false, true]) {
+      assert.deepEqual(
+        markerAppearances(spots, region, 393, 600, stocking),
+        reference(spots, region, 393, 600, stocking),
+        `factor=${factor} stocking=${stocking}`,
+      );
+    }
+  }
+});
