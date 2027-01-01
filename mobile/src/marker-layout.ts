@@ -241,3 +241,16 @@ export function resolveNativePress(
   const hit = position ? hitTestMarker(position, points, markers) : null;
   return hit ?? press.markerIndex ?? null;
 }
+
+/** Resolve an iOS marker press only; an unprojected or accessibility activation keeps its marker. */
+export function resolveIosMarkerPress(
+  points: {x: number; y: number}[], markers: MarkerLayout[], markerIndex: number,
+  touch: {x: number; y: number; started: number; ended?: number; valid: boolean; blocked: boolean; consumed: boolean} | null,
+  now: number, projectionReady: boolean,
+): number | null {
+  const recent = touch && now - touch.started <= 700 && (touch.ended === undefined || now - touch.ended <= 700) ? touch : null;
+  if (recent?.consumed || recent?.blocked) return null;
+  return resolveNativePress(points, markers, {
+    touch: recent?.valid && projectionReady ? recent : undefined, markerIndex, blocked: false,
+  });
+}

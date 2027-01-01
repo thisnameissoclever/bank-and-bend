@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {dotHitSlop, dotHitSlops, hitTestMarker, layoutMarkers, resolveLocalPress, resolveNativePress, type MarkerLayout, type Rect} from '../mobile/src/marker-layout.ts';
+import {dotHitSlop, dotHitSlops, hitTestMarker, layoutMarkers, resolveIosMarkerPress, resolveLocalPress, resolveNativePress, type MarkerLayout, type Rect} from '../mobile/src/marker-layout.ts';
 
 type Point = {id: string; x: number; y: number; score: number | null};
 const layout = (points: Point[], mode: 'comfy' | 'balanced' | 'dense' = 'balanced', stocking = false, scale = 1) => layoutMarkers(points, 400, 600, mode, stocking, scale);
@@ -249,4 +249,18 @@ test('local presses resolve the closest visible dot and label before the receivi
   // Accessibility activation and an unavailable measurement retain the requested marker.
   assert.equal(resolveLocalPress(points, markers, 1), 1);
   assert.equal(resolveLocalPress(points, markers, 1, {pageX: 127, pageY: 150}, null), 1);
+});
+
+
+test('iOS marker presses use a recent projected physical touch and retain direct activation fallback', () => {
+  const points = [{x: 100, y: 100}, {x: 108, y: 100}];
+  const markers: MarkerLayout[] = points.map(() => ({width: 14, height: 14, anchorX: 7, anchorY: 7}));
+  const touch = {x: 102, y: 100, started: 1000, ended: 1050, valid: true, blocked: false, consumed: false};
+  assert.equal(resolveIosMarkerPress(points, markers, 1, touch, 1100, true), 0);
+  assert.equal(resolveIosMarkerPress(points, markers, 1, touch, 1100, false), 1);
+  assert.equal(resolveIosMarkerPress(points, markers, 1, null, 1100, true), 1);
+  assert.equal(resolveIosMarkerPress(points, markers, 1, touch, 1800, true), 1);
+  assert.equal(resolveIosMarkerPress(points, markers, 1, {...touch, valid: false}, 1100, true), 1);
+  assert.equal(resolveIosMarkerPress(points, markers, 1, {...touch, blocked: true}, 1100, true), null);
+  assert.equal(resolveIosMarkerPress(points, markers, 1, {...touch, consumed: true}, 1100, true), null);
 });

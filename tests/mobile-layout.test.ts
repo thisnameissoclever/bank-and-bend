@@ -29,11 +29,11 @@ test('menu covers narrow screens and keeps a 380 point panel on wider screens', 
   assert.equal(menuLayout(layout(440, 1, 400, 20, 20).availableWidth, 'map', false).panelWidth, '100%');
 });
 
-test('menu offers sorting for lists and map style only on an online map', () => {
+test('menu offers sorting for lists and map style in both views when online', () => {
   for (const offline of [false, true]) {
     const list = menuLayout(390, 'list', offline);
     assert.equal(list.showSort, true);
-    assert.equal(list.showMapStyle, false);
+    assert.equal(list.showMapStyle, !offline);
   }
   assert.equal(menuLayout(390, 'map', false).showSort, false);
   assert.equal(menuLayout(390, 'map', false).showMapStyle, true);

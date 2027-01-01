@@ -109,7 +109,7 @@ function Explore({account}: {account: MobileAccountRuntime}) {
   const [satellite, setSatellite] = useState(false);
   const [scoreSpacing, setScoreSpacing] = useState<MapScoreSpacing>('balanced');
   const [menuOpen, setMenuOpen] = useState(false);
-  const [stockingView, setStockingView] = useState<'list' | 'map'>('map');
+  const [stockingView, setStockingView] = useState<'list' | 'map'>('list');
   const [stocking, setStocking] = useState<StockingOptions>(DEFAULT_STOCKING);
   const [sheet, setSheet] = useState<'stocking' | 'shared' | null>(null);
   const [draftStocking, setDraftStocking] = useState<StockingOptions>(DEFAULT_STOCKING);

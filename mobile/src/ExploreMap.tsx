@@ -18,7 +18,7 @@ import {
   type Region,
 } from './map-layout';
 import {MapPin, preparePinData, type PreparedPinData} from './MapPin';
-import {dotHitSlops, layoutMarkers, resolveLocalPress, resolveNativePress, type MarkerLayout} from './marker-layout';
+import {dotHitSlops, layoutMarkers, resolveIosMarkerPress, resolveLocalPress, resolveNativePress, type MarkerLayout} from './marker-layout';
 import type {MapScoreSpacing} from './map-score-spacing';
 import {projectNative, type NativeProjection} from './map-projection';
 import {m} from './map-styles';
@@ -387,7 +387,15 @@ export function ExploreMap({
   }
   function nativePress(fallbackIndex?: number, coordinate?: {latitude: number; longitude: number}) {
     if (!nativeActive.current) return;
-    if (Platform.OS !== 'android') { if (fallbackIndex !== undefined) selectSpot(spots[fallbackIndex]); return; }
+    if (Platform.OS !== 'android') {
+      if (fallbackIndex === undefined) return;
+      const captured = nativeTouch.current;
+      const now = Date.now();
+      const index = resolveIosMarkerPress(points, layouts, fallbackIndex, captured, now, projectionReady.current);
+      if (captured && now - captured.started <= 700 && (captured.ended === undefined || now - captured.ended <= 700)) captured.consumed = true;
+      if (index !== null) selectSpot(spots[index]);
+      return;
+    }
     const captured = nativeTouch.current;
     const touch = captured && (captured.ended === undefined || Date.now() - captured.ended <= 700) ? captured : null;
     if (touch?.consumed) return;

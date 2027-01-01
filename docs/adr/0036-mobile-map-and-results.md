@@ -3,7 +3,7 @@ title: Keep the selected fishing spot in view
 type: reference
 status: accepted
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2027-01-01
 sources:
   - code: mobile/App.tsx
   - code: mobile/src/ExploreHeader.tsx
@@ -24,6 +24,10 @@ On December 27, 2026, the owner approved a shared map and list for Explore and S
 Keep search and **Filters** visible. **List** floats above the map. It opens results below the map on phones and alongside it on wider screens. Show the total number of matching spots and sorting options in the list. Leave the map free of counts.
 
 A pin opens a preview. The whole tile opens details, with a bold name and a right chevron. Keep **Close preview** separate. A list entry opens details directly. **Show on map** selects the spot inside the app. **Parking**, **Fishing bank**, and **Area map** open external maps. Keep the return action visible when scrolling through details.
+
+Stocking still [opens its list first](0016-mobile-stocking.md). The map stays visible in list view, so Map style remains available online in both views.
+
+When someone opens a notification and chooses **Show on map** for a spot outside the current results, the map shows that spot as a temporary preview. Closing the preview removes the extra pin. The filtered results and count stay unchanged.
 
 Back returns to the view the visitor came from. Keep the selected place recognizable on the map and in the list. Preserve the list position through details and map switches.
 
