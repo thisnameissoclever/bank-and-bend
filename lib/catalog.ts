@@ -52,6 +52,7 @@ export async function reconstructCatalog(list:CatalogList, bodies:string[], hash
     if(Object.keys(entry).some(key=>key!=='id' && !(DETAIL_KEYS as readonly string[]).includes(key))) throw new Error('Unexpected catalog detail field');
     if(!validDetail(entry)) throw new Error('Invalid catalog detail fields');
    }
+   if(verifiedShards&&verifiedShards.size>=64)verifiedShards.clear();
    verifiedShards?.set(tag,{shard:index,body,entries});
   }
   for(const entry of entries){

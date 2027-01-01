@@ -104,8 +104,8 @@ export function publicResearch<T>(input:T,key=''):T{
  return scrubResearch(input,key,process.env.RESEARCH_PRIVATE_NAME??'',process.env.RESEARCH_PRIVATE_ORIGIN??'');
 }
 export function publicSpot(raw:Spot):Spot{
- const spot=publicResearch(raw) as Spot&{driveTimeBasis?:string};
- delete spot.driveTimeBasis;
+ const {driveTimeBasis:_driveTimeBasis,...spot}=publicResearch(raw) as Spot&{driveTimeBasis?:string};
+ void _driveTimeBasis;
  return {...spot,driveMinutes:null,history:{visited:false,notes:''},
   researchLog:spot.researchLog.filter(line=>!/(?:drive|travel).*(?:estimate|range|minute)|(?:estimate|range).*drive|timeline|location history/i.test(line)),
   sources:spot.sources.map(source=>source.kind==='user'?{...source,title:'Angler field observation',url:''}:source),

@@ -14,6 +14,7 @@ import {createFlagMeasure,keySymbols} from './FishingMap';
 import {mapObstacles,selectedCovered,settleMarkers} from '../lib/map-overlay';
 
 const VIEW_BUFFER=256;
+const RECULL_DISTANCE=128;
 
 type LeaderRecord={marker:Leaflet.Marker;sig:string;lat:number;lng:number;zIndexOffset:number};
 type CountRecord={marker:Leaflet.Marker;button:HTMLButtonElement;span:HTMLSpanElement;sig:string;lat:number;lng:number;zIndexOffset:number;activate:(event:MouseEvent)=>void};
@@ -42,13 +43,15 @@ export default function FishingMap({origin,spots,selected,onSelect,layer,action,
  useEffect(()=>{latest.current={spots,selected,weights,nowMs}});
  const [ready,setReady]=useState(false),[failed,setFailed]=useState(false),[initFailed,setInitFailed]=useState(false),[retrying,setRetrying]=useState(false),[fallback,setFallback]=useState(false),[loading,setLoading]=useState(false);const retry=useRef(()=>{}),dismiss=useRef(()=>{});callback.current=onSelect;
  useEffect(()=>{if(inspectionFit?.center&&inspectionFit.zoom!==undefined&&inspectionFit.id===selected?.id&&lib.current)inspected.current={id:inspectionFit.id,center:lib.current.latLng(inspectionFit.center),zoom:inspectionFit.zoom}},[inspectionFit,selected?.id,ready]);
- const grouper=useRef(createGrouper()),flags=useRef(createFlagMeasure()),zooming=useRef(false),counting=useRef(false),focusAfterZoom=useRef<string|null>(null),draw=useRef(()=>{}),syncVisible=useRef(()=>{});
+ const grouper=useRef(createGrouper()),flags=useRef(createFlagMeasure()),zooming=useRef(false),counting=useRef(false),focusAfterZoom=useRef<string|null>(null),draw=useRef(()=>{}),syncVisible=useRef((_force?:boolean)=>{});
+ const lastCullCenter=useRef<{x:number;y:number;zoom:number}|null>(null);
  const leaderPool=useRef(new Map<string,LeaderRecord>()),countPool=useRef(new Map<string,CountRecord>());
  const drawState=useRef<DrawState>({entries:new Map(),groups:[],memberCount:new Map(),zoom:0});
  // World pixels at a zoom, unrounded, so the grouping a fit predicts is the grouping drawn.
  const itemsRef=useRef<(ids?:string[])=>MarkerItem[]>(()=>[]);
  const accessPins=useRef<{kind:'P'|'F';marker:Leaflet.Marker;point:[number,number];placed:string}[]>([]),groups=useRef<MarkerGroup[]>([]);
  const [settleSoon]=useState(()=>oncePerFrame(()=>{const m=map.current;if(m)settleMarkers(m.getContainer());},frame=>requestAnimationFrame(frame)));
+ const [checkPanSoon]=useState(()=>oncePerFrame(()=>{syncVisible.current(false);},frame=>requestAnimationFrame(frame)));
 
  const showPins=()=>{
   const m=map.current,L=lib.current,pinLayer=pins.current,spot=selectedRef.current;if(!m||!L||!pinLayer)return;
@@ -96,7 +99,8 @@ export default function FishingMap({origin,spots,selected,onSelect,layer,action,
    const m=L.map(el.current,{zoomControl:false,minZoom:6,maxZoom:19,zoomSnap:.5}).setView(savedView.current.center||REGION_CENTER,savedView.current.zoom??9);
    map.current=m;
    const persist=()=>{const point=m.getCenter();const center:[number,number]=[Number(point.lat.toFixed(6)),Number((((point.lng+180)%360+360)%360-180).toFixed(6))];try{localStorage.setItem(MAP_STATE_KEY,JSON.stringify(mergeMapState(localStorage.getItem(MAP_STATE_KEY),{center,zoom:m.getZoom()})))}catch{}};
-   m.on('moveend',()=>{persist();if(!zooming.current){syncVisible.current();settleSoon();}});
+   m.on('move',()=>{if(!zooming.current)checkPanSoon();});
+   m.on('moveend',()=>{persist();if(!zooming.current){syncVisible.current(true);settleSoon();}});
    m.on('dragstart zoomstart',()=>{initialLocationCentered.current=true});
    m.on('zoomstart',()=>{zooming.current=true});
    const settled=()=>{zooming.current=false;counting.current=false;draw.current();showPins();settleSoon();};
@@ -153,13 +157,15 @@ export default function FishingMap({origin,spots,selected,onSelect,layer,action,
   return()=>{disposed=true;retry.current=()=>{};dismiss.current=()=>{};next.remove();next.off();if(tiles.current===next)tiles.current=null};
  },[ready,layer]);
 
- syncVisible.current=()=>{
+ syncVisible.current=(force=false)=>{
   const m=map.current,L=lib.current,groupLayer=markers.current;
   if(!ready||!m||!L||!groupLayer)return;
   const state=drawState.current;
   const zoom=m.getZoom();
   const size=m.getSize();
   const centerPx=m.project(m.getCenter(),zoom);
+  if(!force&&lastCullCenter.current&&lastCullCenter.current.zoom===zoom&&Math.hypot(centerPx.x-lastCullCenter.current.x,centerPx.y-lastCullCenter.current.y)<RECULL_DISTANCE)return;
+  lastCullCenter.current={x:centerPx.x,y:centerPx.y,zoom};
   const scale=state.zoom===zoom?1:2**(zoom-state.zoom);
   const minX=centerPx.x-size.x/2-VIEW_BUFFER;
   const maxX=centerPx.x+size.x/2+VIEW_BUFFER;
@@ -223,11 +229,17 @@ export default function FishingMap({origin,spots,selected,onSelect,layer,action,
     rec={marker,sig,lat:s.lat,lng:s.lng,zIndexOffset};
     leaderPool.current.set(id,rec);
    }else{
-    if(!groupLayer.hasLayer(rec.marker)){rec.marker.addTo(groupLayer);const elNode=rec.marker.getElement();if(elNode)elNode.dataset.spot=id;}
+    if(!groupLayer.hasLayer(rec.marker)){
+     rec.marker.addTo(groupLayer);
+     const elNode=rec.marker.getElement();
+     if(elNode){elNode.dataset.spot=id;elNode.title=title;elNode.setAttribute('aria-label',s.name);}
+    }
     if(rec.lat!==s.lat||rec.lng!==s.lng){rec.lat=s.lat;rec.lng=s.lng;rec.marker.setLatLng([s.lat,s.lng]);}
     if(rec.zIndexOffset!==zIndexOffset){rec.zIndexOffset=zIndexOffset;rec.marker.setZIndexOffset(zIndexOffset);}
     if(rec.sig!==sig){
      rec.sig=sig;
+     rec.marker.options.title=title;
+     rec.marker.options.alt=s.name;
      rec.marker.setIcon(L.divIcon({className,html,iconSize:[42,42],iconAnchor:[21,21]}));
      const elNode=rec.marker.getElement();
      if(elNode){elNode.dataset.spot=id;elNode.title=title;elNode.setAttribute('aria-label',s.name);}
@@ -303,7 +315,7 @@ export default function FishingMap({origin,spots,selected,onSelect,layer,action,
   const memberCount=new Map<string,number>();
   for(let i=0;i<groups.current.length;i++)memberCount.set(groups.current[i].id,groups.current[i].memberIds.length);
   drawState.current={entries,groups:groups.current,memberCount,zoom};
-  syncVisible.current();
+  syncVisible.current(true);
  };
 
  useEffect(()=>{draw.current();showPins();settleSoon()},[spots,selected?.id,ready,journal,weights,stocking,stockingDay,availabilityKey,sortChoice,filterChoice,fontsLoaded,settleSoon]);

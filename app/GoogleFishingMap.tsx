@@ -518,7 +518,7 @@ export default function GoogleFishingMap(props:FishingMapProps&{browserKey:strin
   if(shouldCenterSelection(selected.id,lastSelection.current,saved.current)){positioned.current=true;onceSized(()=>{m.setZoom(Math.max(m.getZoom()??9,11));m.panTo({lat:selected.lat,lng:selected.lng})})}
   settleSoon();
   lastSelection.current=selected.id;
- },[ready,selected]);
+ },[ready,projected,selected]);
 
  useEffect(()=>{
   const m=map.current,host=layerDiv.current;if(!ready||!m)return;
@@ -529,9 +529,9 @@ export default function GoogleFishingMap(props:FishingMapProps&{browserKey:strin
   if(!locationPin.current){
    const element=createPinButton('',title);
    locationPin.current={element,merc,contentSig:'',divX:NaN,divY:NaN};
-   if(host)host.appendChild(element);
   }
   const pin=locationPin.current;
+  if(host&&!pin.element.isConnected)host.appendChild(pin.element);
   pin.merc=merc;
   pin.element.className='google-pin '+(origin?'current-location-pin':'home-pin');
   pin.element.title=title;pin.element.setAttribute('aria-label',title);pin.element.style.zIndex='1600';
@@ -543,7 +543,7 @@ export default function GoogleFishingMap(props:FishingMapProps&{browserKey:strin
    accuracy.current.setCenter(point);accuracy.current.setRadius(origin.accuracy);
    if(!positioned.current&&!latest.current.selected){positioned.current=true;m.setZoom(9);m.panTo(point)}
   }else{accuracy.current?.setMap(null);accuracy.current=null;}
- },[ready,origin]);
+ },[ready,projected,origin]);
 
  useEffect(()=>{
   const m=map.current;if(!ready||!m||!action.nonce)return;
