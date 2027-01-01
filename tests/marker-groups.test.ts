@@ -363,3 +363,47 @@ test('reduced motion leaves map markers without transitions, so a move can be me
  const css=readFileSync(new URL('../app/globals.css',import.meta.url),'utf8');
  assert.match(css,/prefers-reduced-motion:reduce\)\{[^{}]*\.map-view \*:not\(\.leaflet-proxy\)\{transition:none!important\}/);
 });
+
+test('grid groupMarkers matches brute-force reference on all catalog spots across zooms',()=>{
+ const data=JSON.parse(readFileSync(new URL('../data/spots.json',import.meta.url),'utf8')) as Spot[];
+ assert.ok(data.length>500);
+ const overlaps=(a:Box[],b:Box[],gap:number)=>a.some(r=>b.some(s=>r.left<s.right+gap&&s.left<r.right+gap&&r.top<s.bottom+gap&&s.top<r.bottom+gap));
+ const brute=(items:MarkerItem[],selectedId:string|null,zoom:number,gap=3)=>{
+  const ordered=[...items].sort((a,b)=>Number(b.id===selectedId)-Number(a.id===selectedId));
+  if(zoom>=SPLIT_ZOOM)return ordered.map(item=>({id:item.id,memberIds:[]}));
+  const leaders:{item:MarkerItem;members:string[];boxes:Box[]}[]=[];
+  for(const item of ordered){
+   const boxes=footprint(item,0),leader=leaders.find(l=>overlaps(l.boxes,boxes,gap));
+   if(leader)leader.members.push(item.id);else leaders.push({item,members:[],boxes});
+  }
+  for(let changed=true;changed;){
+   changed=false;
+   for(const l of leaders)l.boxes=footprint(l.item,l.members.length);
+   for(let i=0;i<leaders.length;i++)for(let j=i+1;j<leaders.length;j++){
+    if(!overlaps(leaders[i].boxes,leaders[j].boxes,gap))continue;
+    leaders[i].members.push(leaders[j].item.id,...leaders[j].members);
+    leaders[i].boxes=footprint(leaders[i].item,leaders[i].members.length);
+    leaders.splice(j--,1);changed=true;
+   }
+  }
+  return leaders.map(l=>({id:l.item.id,memberIds:l.members}));
+ };
+ const world=(p:{lat:number;lng:number},zoom:number)=>{const s=256*2**zoom,sin=Math.sin(p.lat*Math.PI/180);return {x:(p.lng+180)/360*s,y:(.5-Math.log((1+sin)/(1-sin))/(4*Math.PI))*s}};
+ const selectedSample=data[Math.floor(data.length/2)].id;
+ for(const zoom of [6,8,9,10,11,11.5,12,13,14,15,16,17,18]){
+  const items:MarkerItem[]=data.map((spot,idx)=>({
+   id:spot.id,
+   ...world(spot,zoom),
+   flagWidth:idx%3===0?33:idx%5===0?48:0,
+   paid:!!spot.paidFishing||idx%11===0,
+   ring:idx%7===0?5:0,
+  }));
+  for(const selectedId of [null,selectedSample]){
+   assert.deepEqual(
+    groupMarkers(items,{selectedId,zoom}),
+    brute(items,selectedId,zoom),
+    `zoom=${zoom} selectedId=${selectedId}`,
+   );
+  }
+ }
+});
