@@ -22,7 +22,7 @@ import {
 } from './notification-decisions.ts';
 import {notificationSnapshot, notificationSnapshotPair} from './notification-snapshot.ts';
 import {resolvePersonalScoring} from './personal-scoring.ts';
-import {pacificDate, pacificInstant, pacificStartOfDayMs, validSeasonDate} from './seasonality.ts';
+import {pacificDate, pacificInstant, pacificStartOfDayMs, validAdvisoryEnd, validSeasonDate} from './seasonality.ts';
 import {
   isAllowedWebPushEndpoint,
   sendWebPush,
@@ -248,6 +248,10 @@ export function projectSpotsForNotifications(spots: readonly Spot[]): ProjectedS
         ? {
             advisoryId: spot.waterQuality.advisoryId,
             category: spot.waterQuality.category,
+            advisoryKind: spot.waterQuality.advisoryKind,
+            advisoryEnd: validAdvisoryEnd(spot.waterQuality.advisoryEnd)
+              ? {through: spot.waterQuality.advisoryEnd.through, basis: spot.waterQuality.advisoryEnd.basis, reason: 'Validated end date.', includesMealAdvice: spot.waterQuality.advisoryEnd.includesMealAdvice}
+              : undefined,
             status: spot.waterQuality.status,
             mealAdvice: spot.waterQuality.mealAdvice,
             summary: '',

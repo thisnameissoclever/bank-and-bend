@@ -33,7 +33,7 @@ function createPin(map:google.maps.Map,point:google.maps.LatLngLiteral,className
 }
 const latLng=([lat,lng]:[number,number])=>({lat,lng});
 export default function GoogleFishingMap(props:FishingMapProps&{browserKey:string;onError:(message:string)=>void}){
- const {origin,spots,selected,onSelect,layer,action,journal,weights,browserKey,onError,stocking,stockingDay,nowMs,availabilityKey,sortChoice,filterChoice}=props;
+ const {origin,spots,selected,onSelect,layer,action,journal,weights,browserKey,onError,stocking,stockingDay,nowMs,availabilityKey,sortChoice,filterChoice,density}=props;
  const el=useRef<HTMLDivElement>(null),map=useRef<google.maps.Map|null>(null);
  const markers=useRef(new Map<string,Pin>()),pins=useRef<{pin:Pin;point:google.maps.LatLngLiteral}[]>([]),groups=useRef<MarkerGroup[]>([]),location=useRef<Pin|null>(null),accuracy=useRef<google.maps.Circle|null>(null);
  const callback=useRef(onSelect),latest=useRef(props),saved=useRef<MapState>({}),lastSelection=useRef<string|null|undefined>(undefined),positioned=useRef(false);
@@ -116,7 +116,7 @@ export default function GoogleFishingMap(props:FishingMapProps&{browserKey:strin
   const entries=new Map(spots.map(s=>[s.id,{s,score:overall(s,weights),visited:recordFor(s,journal).visited,stock:stocking&&stockingDay?stockingMarker(s.stocking,stocking,stockingDay):null}] as const));
   itemsRef.current=ids=>{const current=projector.current!.getProjection()!;return (ids?ids.map(id=>entries.get(id)!):[...entries.values()]).map(({s,stock})=>{const p=current.fromLatLngToDivPixel(new google.maps.LatLng(s.lat,s.lng))!;return {id:s.id,x:p.x,y:p.y,flag:stock?.flag,flagWidth:stock?flags.current.width(container,stock,s.id===selected?.id):0,paid:!!s.paidFishing,ring:ringReach(s.id===selected?.id,!availabilityFor(s,nowMs).active)}})};
   const items=itemsRef.current();
-  groups.current=grouper.current(items,{zoom,selectedId:selected?.id??null,sort:sortChoice,weights:JSON.stringify(weights),filters:filterChoice});
+  groups.current=grouper.current(items,{zoom,selectedId:selected?.id??null,sort:sortChoice,weights:JSON.stringify(weights),filters:filterChoice,density});
   const itemById=new Map(items.map(i=>[i.id,i]));
   const leaders=new Set(groups.current.map(g=>g.id)),withCount=new Set(groups.current.filter(g=>g.memberIds.length).map(g=>g.id));
   for(const [id,p]of markers.current){if(!entries.has(id)){p.setMap(null);markers.current.delete(id)}else if(!leaders.has(id)&&p.getMap())p.setMap(null)}
@@ -138,7 +138,7 @@ export default function GoogleFishingMap(props:FishingMapProps&{browserKey:strin
    const activate=(event:MouseEvent)=>{
     event.stopPropagation();if(zooming.current)return;
     const current=projector.current?.getProjection();if(!current)return;
-    const next=groupView(itemsRef.current([id,...memberIds]),{zoom:m.getZoom()??zoom,width:container.clientWidth,height:container.clientHeight,obstacles:mapObstacles(container,keySymbols(latest.current.spots,latest.current.selected,latest.current.weights,latest.current.nowMs)),snap:1,minZoom:6});
+    const next=groupView(itemsRef.current([id,...memberIds]),{zoom:m.getZoom()??zoom,width:container.clientWidth,height:container.clientHeight,obstacles:mapObstacles(container,keySymbols(latest.current.spots,latest.current.selected,latest.current.weights,latest.current.nowMs)),snap:1,minZoom:6,density:latest.current.density});
     const center=current.fromDivPixelToLatLng(new google.maps.Point(next.x,next.y))!;
     // detail is 0 when a keyboard or a screen reader activated the button.
     focusAfterZoom.current=event.detail===0?id:null;zooming.current=true;positioned.current=true;
@@ -163,7 +163,7 @@ export default function GoogleFishingMap(props:FishingMapProps&{browserKey:strin
    if(button.isConnected&&plus.isConnected&&button.nextElementSibling!==plus)button.after(plus);
   }
  };
- useEffect(()=>{draw.current();showPins();settleSoon()},[ready,projected,spots,selected?.id,journal,weights,stocking,stockingDay,availabilityKey,sortChoice,filterChoice,fontsLoaded]);
+ useEffect(()=>{draw.current();showPins();settleSoon()},[ready,projected,spots,selected?.id,journal,weights,stocking,stockingDay,availabilityKey,sortChoice,filterChoice,fontsLoaded,density]);
  useEffect(()=>{
   const m=map.current;if(!ready||!m)return;
   pins.current.forEach(p=>p.pin.setMap(null));pins.current=[];
@@ -199,14 +199,14 @@ export default function GoogleFishingMap(props:FishingMapProps&{browserKey:strin
   if(action.type==='home'){m.setZoom(11);m.panTo(origin?{lat:origin.lat,lng:origin.lng}:latLng(REGION_CENTER))}
   const projection=projector.current?.getProjection(),container=el.current,zoom=m.getZoom();
   if(action.type==='fit'&&spots.length&&projection&&container&&zoom!==undefined){
-   const next=fitMarkers(itemsRef.current(),{zoom,width:container.clientWidth,height:container.clientHeight,obstacles:mapObstacles(container,keySymbols(spots,selected,weights,nowMs)),snap:1,minZoom:6,maxZoom:12,selectedId:selected?.id});
+   const next=fitMarkers(itemsRef.current(),{zoom,width:container.clientWidth,height:container.clientHeight,obstacles:mapObstacles(container,keySymbols(spots,selected,weights,nowMs)),snap:1,minZoom:6,maxZoom:12,selectedId:selected?.id,density});
    const center=projection.fromDivPixelToLatLng(new google.maps.Point(next.x,next.y))!;
    m.setZoom(next.zoom);m.setCenter(center);
   }
   const inspect=()=>{if(!selected||!projection||!container||zoom===undefined)return;
    const pixel=(p:{lat:number;lng:number})=>projection.fromLatLngToDivPixel(new google.maps.LatLng(p.lat,p.lng))!;
    const points=[supportedPin(selected,'parking'),supportedPin(selected,'fishing')].filter(p=>!!p).map(pixel),spot=pixel(selected);
-   const next=fitAccess(itemsRef.current(),{id:selected.id,x:spot.x,y:spot.y},points,{zoom,width:container.clientWidth,height:container.clientHeight,obstacles:mapObstacles(container,keySymbols(spots,selected,weights,nowMs)),snap:1,minZoom:6,maxZoom:18});
+   const next=fitAccess(itemsRef.current(),{id:selected.id,x:spot.x,y:spot.y},points,{zoom,width:container.clientWidth,height:container.clientHeight,obstacles:mapObstacles(container,keySymbols(spots,selected,weights,nowMs)),snap:1,minZoom:6,maxZoom:18,density});
    const center=projection.fromDivPixelToLatLng(new google.maps.Point(next.x,next.y))!;
    if(action.type==='access'){inspected.current={id:selected.id,center,zoom:next.zoom};recordInspectionFit(selected.id,[center.lat(),center.lng()],next.zoom)}
    m.setZoom(next.zoom);m.setCenter(center);

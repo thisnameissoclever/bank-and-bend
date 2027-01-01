@@ -1,6 +1,6 @@
 import { availabilityFor, fitAssessmentForDay, scoresForDay } from './model.ts';
 import type { AvailabilityTime, ScoreWeights, Spot } from './model.ts';
-import { validSeasonDate } from './seasonality.ts';
+import { advisoryExpired, validSeasonDate } from './seasonality.ts';
 import type { NotificationSnapshot, NotificationSpot } from './notification-decisions.ts';
 import type { StockingEvent } from './stocking.ts';
 
@@ -26,7 +26,7 @@ export function notificationSnapshot(spots: readonly Spot[], day: string, weight
     const water = spot.waterQuality;
     result[spot.id] = {
       stocking: [...ids].sort().map(id => ({ id, status: 'confirmed' as const })),
-      waterQualityAdvisoryId: water && (water.status === 'caution' || water.status === 'active') ? JSON.stringify([water.category ?? null, water.status, water.mealAdvice ?? null, water.advisoryId ?? null]) : null,
+      waterQualityAdvisoryId: water && (water.status === 'caution' || water.status === 'active') && !advisoryExpired(water, day) ? JSON.stringify([water.category ?? null, water.status, water.mealAdvice ?? null, water.advisoryId ?? null]) : null,
       active: availabilityFor(spot, availabilityAt).active,
       seasonalScore: scoresForDay(spot, day).seasonalProspects,
       overallScore: fitAssessmentForDay(spot, weights, day).score,

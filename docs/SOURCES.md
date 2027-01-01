@@ -2,7 +2,7 @@
 title: Sources
 type: reference
 created: 2026-12-19
-updated: 2026-12-22
+updated: 2027-01-01
 sources:
   - code: scripts/research-sources.py
 verified_at: 698e6cb
@@ -34,7 +34,7 @@ Where Bank & Bend research gets its facts, what each source can establish, and h
 | The issuing authority: the fish and wildlife agency for rules and stocking, the land manager for access, the health authority for advisories | The rule, notice, delivery, or advisory it issued, as of its date | Conditions at a specific bank, or that nothing changed after its date |
 | Agency data services and geographic layers | That a facility, water, or record exists and where the agency maps it | Permission to fish from the bank beside a mapped point |
 | Imagery and ground photographs | Physical layout on the capture date: lots, paths, slopes, shoreline | Legal status of a path, or current conditions |
-| Operators of paid or private waters | Their own fees, hours, rules, and stocking | Public delivery records |
+| Operators of paid or private waters | Their own fees, hours, rules, and fishery management | Public delivery records |
 | Anglers, guides, forums, and local reporting | That people fish a place, how, and when, on the report's date | Permission, legal parking, or current status |
 
 Read the previous research as a set of judgments to check again.
@@ -61,7 +61,8 @@ A rule applies to a named reach. Confirm that the spot's bank lies inside the re
 | [WDFW statewide stocking plan](https://wdfw.wa.gov/fishing/reports/stocking/statewide) | Planned annual allocations by water | Plans only. Use the plan for the year in question and read the year heading on each figure. |
 | [ODFW stocking schedule](https://myodfw.com/fishing/species/trout/stocking-schedule) and its [printable view](https://myodfw.com/fishing/species/trout/stocking-schedule-print) | Planned Oregon stocking weeks, counts, and size classes | Query parameters: `field_planned_stocking_date_value` and `field_planned_stocking_date_end_value` for the date range, `field_waterbody_name_value_1` for the water, and `field_zone_value` for the zone or `All`. |
 | [ODFW recreation report](https://myodfw.com/recreation-report) | Statements that a planned Oregon stocking was completed | Published weekly by zone. Match the water and the week. |
-| [ODFW licensed fish propagators](https://www.dfw.state.or.us/fish/license_permits_apps/fish_propagation.asp) and operator sites | Who runs a private or club water | The directory identifies an operator. Only the operator or delivery evidence confirms a private plant. |
+
+Use the [ODFW licensed fish propagators directory](https://www.dfw.state.or.us/fish/license_permits_apps/fish_propagation.asp) to identify operators. Use public operator pages for [private paid fishing](adr/0031-private-paid-fisheries.md) fees, access rules, and fishery information. A directory listing alone establishes no delivery.
 
 Example queries that earlier reviews used:
 
@@ -145,7 +146,7 @@ The image service can adjust the extent you request. Read the returned extent be
 | [Oregon Health Authority fish advisories](https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx) | Oregon meal limits by reach, species, and consumer |
 | [Oregon Health Authority algae advisories](https://www.oregon.gov/oha/ph/healthyenvironments/recreation/harmfulalgaeblooms/pages/blue-greenalgaeadvisories.aspx) | Current and lifted Oregon bloom advisories |
 
-Keep three dates apart: when the sample was taken, when the authority posted, and when you retrieved it. An authority that reports no advisory is `none-reported`. A search that found no advisory is `none-found`. Missing testing is not an active advisory, and an expired notice alone does not establish clearance. [The October 27, 2026 advisory review](research/2026-10-27-advisories.md) shows the query paths behind map interfaces that fail.
+Record the sample date, publication date, and retrieval date separately. Check the current notice, later updates or lifts, and any published timeline for the same incident. Use the [water advisory review procedure](METHODOLOGY.md#review-water-advisories) to record what supports the display end date. An authority that reports no advisory is `none-reported`. A search that found no advisory is `none-found`. Missing testing is not an active advisory. [The October 27, 2026 advisory review](research/2026-10-27-advisories.md) shows the query paths behind map interfaces that fail.
 
 ## River flow
 

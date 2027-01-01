@@ -61,6 +61,9 @@ Read these before designing or changing the apps, comments, accounts, notificati
 - [[0028-timed-and-recurring-spot-deactivations]](adr/0028-timed-and-recurring-spot-deactivations.md) defines timed reactivations, recurring seasonal closures, the rule against daily-hour deactivations, and internal reviewer notes.
 - [[0029-manual-website-previews]](adr/0029-manual-website-previews.md) explains why website previews run on request.
 - [[0030-independent-catalog-publication]](adr/0030-independent-catalog-publication.md) explains how research reaches the site and mobile apps.
+- [[0031-private-paid-fisheries]](adr/0031-private-paid-fisheries.md) defines how Explore lists private paid fisheries and which waters get public stocking reviews.
+- [[0032-water-advisory-end-dates]](adr/0032-water-advisory-end-dates.md) defines when water hazards warn on spot cards and how the display date expires.
+- [[0033-website-display-density]](adr/0033-website-display-density.md) defines the website setting for interface spacing and map points.
 
 ## History
 

@@ -2,7 +2,7 @@
 title: Spot records and research files
 type: reference
 created: 2026-12-19
-updated: 2026-12-29
+updated: 2027-01-01
 sources:
   - code: lib/model.ts
   - code: lib/availability.ts
@@ -61,7 +61,7 @@ Every published record has these fields.
 | `generalAreaName` | The place name shown with the General area button. |
 | `state` | `WA` or `OR` (tested). |
 | `region` | Free text, usually `Town · County`. The search box reads it. |
-| `waterType` | `lake`, `pond`, `river`, or `reservoir`. A lake, pond, or reservoir needs a `stocking` review (tested). |
+| `waterType` | `lake`, `pond`, `river`, or `reservoir`. See [which waters need a stocking review](#stocking). |
 | `waterSpeed` | An array with zero or one of `still`, `slow`, `fast` (tested). It describes the water at the casting position. An active spot needs exactly one value. An empty array passes only while the spot is inactive (tested). |
 | `lat`, `lng` | The area marker. See [Coordinates and pins](#coordinates-and-pins). |
 | `driveMinutes` | Always `null`. The browser estimates road time from the visitor's location. |
@@ -80,9 +80,9 @@ Every published record has these fields.
 | `checkedAt` | A date. Set it when you add the record. |
 | `accessAudit`, `availability`, `privacyReview`, `waterQuality`, `seasonality` | Required objects, described below. |
 
-Optional fields: `scheduledClosures`, `recurringClosures`, `seasonalOverride`, `stocking` (required for stillwaters), `paidFishing`, `fishingBackground`, `overallReason`, `waterSpeedNote`, `waterSpeedBasis` (`observed`, `inferred`, or `unknown`), and `waterSpeedCheckedAt`.
+Additional fields include `scheduledClosures`, `recurringClosures`, `seasonalOverride`, `stocking`, `paidFishing`, `fishingBackground`, `overallReason`, `waterSpeedNote`, `waterSpeedBasis` (`observed`, `inferred`, or `unknown`), and `waterSpeedCheckedAt`.
 
-`paidFishing` has `kind` (`catch`, `day-access`, `membership`, or `stay`), a `summary` of more than 20 characters, `checkedAt`, `sourceIds`, and an optional `licenseRequired` (tested).
+`paidFishing` has `kind` (`catch`, `day-access`, `membership`, or `stay`), a `summary` of more than 20 characters, `checkedAt`, `sourceIds`, and optional Boolean fields `licenseRequired` and `privateWater` (tested). Set `privateWater: true` only when the evidence supports the [private paid fishery classification](adr/0031-private-paid-fisheries.md). Omit `stocking` on those records (tested).
 
 ## Coordinates and pins
 
@@ -127,6 +127,7 @@ All dates are `YYYY-MM-DD` Pacific calendar days. Each date answers one question
 | `currentStatus.checkedAt` | When was the status summary written? |
 | `scheduledClosures[].checkedAt` | When was the closure notice confirmed? |
 | `waterQuality.checkedAt`, `nextReviewAt` | When were advisories checked, and when are they due again? |
+| `waterQuality.advisoryEnd.through` | What is the last Pacific calendar day for the active display? |
 | `waterQuality.lastSampleDate`, `sourceUpdatedAt` | When was the water sampled, and when did the authority last post? |
 | `stocking.checkedAt`, `nextReviewAt` | When were stocking sources checked, and when are they due again? |
 | `stocking.events[].date`, `through` | When did or will the fish arrive? |
@@ -244,12 +245,12 @@ Never encode daily time-of-day park hours (such as dusk or overnight closures) i
 
 ## Stocking
 
-`stocking` is required for every lake, pond, and reservoir, and optional for rivers and canals (tested).
+Every lake, pond, and reservoir in the public stocking review needs `stocking`, including inactive accesses and fee-charging accesses to public waters (tested). The field is optional for rivers and canals in that review. [Private paid fisheries](adr/0031-private-paid-fisheries.md) omit it.
 
 | Field | Rule |
 | --- | --- |
 | `waterbody` | The water's name as the agency lists it, with aliases where helpful. |
-| `status` | `confirmed-record`, `schedule-only`, `no-record`, `discontinued`, `private-managed`, or `unavailable`. [Stocking](STOCKING.md#evidence-and-fields) defines each. |
+| `status` | `confirmed-record`, `schedule-only`, `no-record`, `discontinued`, or `unavailable`. Older snapshots may contain `private-managed`. [Stocking](STOCKING.md#evidence-and-fields) defines each. |
 | `summary`, `limitation` | What the evidence shows and what it leaves open. `summary` is required. |
 | `checkedAt`, `nextReviewAt` | `nextReviewAt` must be later than `checkedAt` (tested). |
 | `sourceIds` | At least one, all resolving (tested). |
@@ -296,13 +297,15 @@ Give every access on one water the same events. Quantities describe the waterbod
 | `status` | `none-reported`: the authority reports no advisory. `none-found`: the checked notices list none. `caution`: a precaution or limit is in effect. `active`: an advisory is in effect. `unavailable`: a material source failed (tested values). |
 | `advisoryId` | Optional stable string for the current advisory. Use a distinct ID for a new or replacement advisory, even when its category, status, and meal advice match the previous one. |
 | `category` | `fish-consumption`, `cyanobacteria`, `bacteria`, or `combined`. Optional. |
-| `mealAdvice` | `"catch-and-release"` only when the issuing authority advises it. With `status: "active"`, this makes the current-season score unknown. |
+| `advisoryKind` | `fish-consumption`, `cyanobacteria`, `bacteria`, or `general`. Use it to identify the issue behind an active or caution review with a combined category. Older combined records may omit it and still show a card warning until classified. |
+| `advisoryEnd` | Optional object with `through` (last display day in Pacific time as `YYYY-MM-DD`), `basis` (`published` or `estimated`), `reason` (what supports that date), and optional Boolean `includesMealAdvice`. Set `includesMealAdvice: true` only when the issuing authority's published last day also covers the catch-and-release advice. Cite its evidence in `sourceIds`. Follow the [advisory review procedure](METHODOLOGY.md#review-water-advisories). |
+| `mealAdvice` | `"catch-and-release"` only when the issuing authority advises it. Follow the [scoring rule](SCORING.md#current-season-prospects-calculation) for active advice and published end dates. |
 | `summary`, `limitation` | The finding and its limits. |
 | `checkedAt`, `nextReviewAt`, `nextReviewAction` | `nextReviewAt` must be on or after `checkedAt` (tested). |
 | `lastSampleDate`, `sourceUpdatedAt` | Optional. Neither may be later than `checkedAt` (tested). |
 | `sourceIds` | At least one, each resolving to a source with a URL (tested). |
 
-For an edit to the same advisory, keep its ID or leave it absent if it had none. The [notification comparison](../lib/notification-snapshot.ts) identifies a `caution` or `active` advisory by its category, status, meal advice, and ID. Edits to the summary, dates, or sources alone leave that identity unchanged.
+For an edit to the same advisory, keep its ID or leave it absent if it had none. The [notification comparison](../lib/notification-snapshot.ts) identifies a current `caution` or `active` advisory by its category, status, meal advice, and ID. Edits to the summary, dates, or sources alone leave that identity unchanged while the advisory stays current. A past display end date removes the advisory from current notifications.
 
 ## Adding a spot
 

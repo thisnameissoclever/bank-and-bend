@@ -5,6 +5,7 @@ import {clearedFilters, filterSpots, sortSpots, WEIGHTS, type Spot} from '../lib
 import {publicSpot} from '../lib/public-research.ts';
 import {DEFAULT_STOCKING, recentStockingFirst, stockingSummary} from '../lib/stocking-view.ts';
 import {stockedSpecies, stockingResults} from '../mobile/src/stocking-model.ts';
+import {exploreResults, initialExploreState} from '../mobile/src/explore-model.ts';
 
 const spots = (JSON.parse(readFileSync(new URL('../data/spots.json', import.meta.url), 'utf8')) as Spot[]).map(publicSpot);
 const day = '2026-12-23';
@@ -29,4 +30,28 @@ test('stocked species search finds events even when absent from target species a
   const constrained = {...DEFAULT_STOCKING, species: ['rainbow trout'], days: 30};
   assert.ok(stockingResults(spots, filters, constrained, day, WEIGHTS, drive).every((spot) => stockingSummary(spot.stocking, constrained, day).qualifies));
   assert.ok(stockedSpecies(spots).includes('rainbow trout'));
+});
+
+test('paid private waters stay out of mobile stocking results while paid public access qualifies', () => {
+  const privateSpots = spots.filter((spot) => spot.paidFishing?.privateWater);
+  const publicPaid = spots.find((spot) => spot.id === 'silver-lake-resort-docks');
+  assert.ok(publicPaid);
+  const result = stockingResults([...privateSpots, publicPaid], clearedFilters(), DEFAULT_STOCKING, '2026-02-01', WEIGHTS, drive);
+  assert.deepEqual(result.map((spot) => spot.id), [publicPaid.id]);
+});
+
+test('saved payment choices filter private waters and public Turner in mobile Explore', () => {
+  const privateSpots = spots.filter((spot) => spot.paidFishing?.privateWater);
+  const publicTurner = spots.find((spot) => spot.id === 'or-turner-bank');
+  assert.ok(publicTurner);
+  assert.ok(privateSpots.some((spot) => spot.id === 'ofc-hartland-lake'));
+  assert.ok(privateSpots.some((spot) => spot.id === 'ofc-turner-lake'));
+  const candidates = [...privateSpots, publicTurner];
+  for (const payment of ['paid', 'unpaid'] as const) {
+    const state = initialExploreState({filters: {...clearedFilters(), payment, availability: []}, sort: 'name'});
+    assert.equal(state.filters.payment, payment);
+    assert.deepEqual(state.filters.availability, []);
+    const result = exploreResults(candidates, state.filters, state.sort, WEIGHTS, {}, drive);
+    assert.deepEqual(new Set(result.map((spot) => spot.id)), new Set((payment === 'paid' ? privateSpots : [publicTurner]).map((spot) => spot.id)));
+  }
 });

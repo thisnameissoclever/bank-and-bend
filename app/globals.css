@@ -286,8 +286,6 @@ input::placeholder,textarea::placeholder{color:#8da497;opacity:1}
 .sidebar-privacy-link{color:#c5dacb;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .sidebar-footer .sidebar-footer-links button{margin-left:0;color:#c5dacb;text-decoration:underline;text-underline-offset:3px}
 .settings-links{display:flex;flex-direction:column;gap:8px;margin:14px 0}
-.settings-privacy-row{margin:0!important}
-.settings-external-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
 .settings-links .text-link{display:inline-flex;margin:0;padding:2px 0;font-size:11.5px;color:#c5dacb;white-space:nowrap}
 
 /* Timed reactivation, recurring seasonal closures, and internal reviewer notes in Explore. */
@@ -337,3 +335,105 @@ input::placeholder,textarea::placeholder{color:#8da497;opacity:1}
 .availability-form .field-help{margin:0;font-size:11px;color:#c5d4cb}
 .availability-sources{gap:4px 6px;align-items:center}
 @media(max-width:760px){.availability-dates{grid-template-columns:1fr}.availability-edit-btn,.availability-secondary-btn,.availability-danger-btn,.availability-weekday-chip{min-height:44px}}
+/* Display density is local to this device and applies to the whole finder. */
+.finder{--density-head:53px;--density-pad:14px;--density-gap:7px;--density-block:16px;display:flex;flex-direction:column}
+.finder[data-density="comfy"]{--density-head:59px;--density-pad:18px;--density-gap:10px;--density-block:21px}
+.finder[data-density="dense"]{--density-head:49px;--density-pad:10px;--density-gap:4px;--density-block:12px}
+.finder>.topbar{height:auto;min-height:var(--density-head);flex:none;padding:0 14px;gap:8px}
+.finder>.workspace{height:auto;flex:1;min-height:0}
+.finder .brand,.finder.stocking-view .brand{min-width:0;gap:7px;flex-shrink:0}
+.finder .brand-mark{display:block;width:32px;height:32px;border-radius:9px}
+.finder .brand>span:last-child{font-size:18px;white-space:nowrap}
+.finder .brand small{display:none}
+.finder .header-navigation{min-width:0}
+.finder .topbar nav{height:auto;max-width:none;overflow:visible;gap:2px}
+.finder .topbar nav .nav-item{width:auto;min-width:0;height:auto;min-height:40px;padding:7px 8px!important;gap:5px!important;font-size:12px}
+.finder .topbar nav .nav-item span{display:inline}
+.finder .header-menu{display:none}
+.finder .header-settings{display:grid;place-items:center;width:44px;min-width:44px;height:44px;border-radius:7px}
+.finder .header-settings:hover{background:#2b5146}
+.finder .header-right,.finder.stocking-view .header-right{gap:8px;min-width:0}
+.finder .account-link{white-space:nowrap}
+.finder .sidebar-scroll{container-type:inline-size}
+.finder .sidebar-tools{padding:8px 14px 0}
+.finder .search-and-filter{display:flex;align-items:center;gap:5px}
+.finder .search-row{margin:0;flex:1;min-width:0;height:40px;padding-inline:8px;gap:5px}
+.finder .filter-button{min-height:40px;flex:none}
+.finder .filter-button>span{color:#17241d}
+.finder .collapse-sidebar{position:static;width:34px;height:40px;flex:none}
+.finder .state-row,.finder.stocking-view .state-row{padding:0;min-height:40px;gap:4px 12px;border:0;flex-wrap:wrap}
+.finder .state-row>button{min-height:40px}
+.finder .state-row>.favorite-filter{margin-left:0}
+.finder .state-row>.clear-filters-button{margin-left:auto;width:auto;min-height:40px;padding:0;background:none;border:0;color:var(--muted);font-weight:400;white-space:nowrap}
+.finder .results-toolbar,.finder.stocking-view .results-toolbar{height:auto;min-height:40px;padding:0 14px;gap:0 10px;flex-wrap:wrap;justify-content:flex-start}
+.finder .results-toolbar .share-filter-row,.finder.stocking-view .results-toolbar .share-filter-row{margin:0;padding:0;min-height:0}
+.finder .results-toolbar .share-filter-row button{min-height:40px;text-decoration:none}
+.finder .results-toolbar label{position:relative;margin-left:auto;min-height:40px}
+.finder .results-toolbar select{appearance:none;field-sizing:content;min-height:40px;padding:0 17px 0 0;max-width:calc(100cqi - 54px);font-size:11px;cursor:pointer}
+.finder .results-toolbar label>svg:last-child{position:absolute;right:0;pointer-events:none}
+.finder .results-toolbar select:focus-visible{outline:2px solid #83ad77;outline-offset:2px}
+.finder .location-list{padding:0 7px 18px}
+.finder .location-card{margin:0;border:1px solid transparent;border-bottom-color:var(--line);border-radius:8px}
+.finder .location-card.selected{background:#20362b;border-color:#486655}
+.finder .card-open,.finder .stocking-card .card-open{padding:var(--density-pad) 9px;display:block}
+.finder .card-main{gap:10px}
+.finder .card-main .score-badge{width:40px;height:40px;min-width:40px;font-size:15px;text-align:center;font-variant-numeric:tabular-nums}
+.finder .favorite-button.is-compact{top:var(--density-pad);right:5px}
+.finder .card-location{margin-top:3px}
+.finder .card-facts{margin:var(--density-gap) 0;gap:4px 12px}
+.finder .card-summary{margin:0 0 var(--density-gap);line-height:1.45}
+.finder .card-tail{display:flex;align-items:center;justify-content:space-between;gap:5px 10px;flex-wrap:wrap}
+.finder .card-assessment{margin:0;gap:5px 10px}
+.finder .card-bottom{gap:8px;flex-wrap:wrap}
+.finder .card-caution{margin-top:var(--density-gap)}
+.finder .stocking-controls{margin:var(--density-gap) 14px;gap:6px}
+.finder .stocking-open-only{margin:0 14px var(--density-gap);min-height:40px}
+.finder .stocking-card-body{padding-left:0;margin-top:var(--density-gap)}
+.finder .stocking-card-actions{padding:0 9px var(--density-pad);gap:15px;flex-wrap:wrap}
+.finder .stocking-card-actions button{min-height:40px}
+.finder .filter-panel{padding:var(--density-pad) 14px}
+.finder .filter-panel .filter-group{margin:var(--density-block) 0}
+.finder .detail-content{padding-top:var(--density-block)}
+.finder .detail-content>h3:not(:first-child){margin-top:var(--density-block)}
+.finder .display-settings{width:min(472px,calc(100vw - 24px));padding:calc(var(--density-block) + 5px)}
+.finder .display-settings h2{font-size:24px;margin:0 36px var(--density-block) 0}
+.finder .display-settings fieldset+fieldset{margin-top:var(--density-block)}
+.finder .display-settings legend,.finder .display-settings h3{margin:0 0 8px;font-size:14px;color:#d6e6da}
+.finder .display-settings .display-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;background:#0e1a14;border:1px solid #33493e;border-radius:9px}
+.finder .display-settings .display-choices label{position:relative;display:grid;min-width:0;min-height:40px;padding:0;border:0}
+.finder .display-settings .display-choices input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.finder .display-settings .display-choices span{display:flex;align-items:center;justify-content:center;min-height:40px;padding:4px;border-radius:6px;text-align:center;font-size:13px;color:#b9cdc0}
+.finder .display-settings .display-choices input:checked+span{background:#345647;box-shadow:inset 0 0 0 1px #557a63;color:#f0f8dd;font-weight:700}
+.finder .display-settings .display-choices input:focus-visible+span{outline:2px solid #c0dda5;outline-offset:2px}
+.finder .display-settings .location-settings,.finder .display-settings .admin-settings{margin-top:var(--density-block)}
+.finder .location-settings-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.finder .location-settings-actions>*{min-height:44px;justify-content:center;margin:0}
+.finder .display-settings .settings-links{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 16px;margin:var(--density-block) 0 0;padding-top:var(--density-block);border-top:1px solid var(--line)}
+.finder .location-settings-actions>*{font-size:.825rem;font-weight:600;line-height:1.2}
+.finder .search-row input{min-width:0;text-overflow:ellipsis}
+.finder .card-tail{align-items:baseline}
+.finder .status-note>b+small{margin-inline-start:6px;font-size:10px}
+@container(max-width:382px){.finder .filter-qualifier{display:none}}
+@container(max-width:340px){.finder .state-row,.finder.stocking-view .state-row{gap:0 7px}.finder .state-row>.clear-filters-button{margin-left:0}.finder .results-toolbar label{margin-left:0}}
+@media(max-width:760px){.finder .workspace .sidebar{top:0}}
+@media(max-width:1120px){.finder .header-right .privacy,.finder .header-right .sync-status,.finder .header-right .header-privacy-link{display:none}.finder .topbar nav .nav-item svg{display:none}}
+@media(max-width:690px){
+ .finder>.topbar{padding-inline:9px}.finder .brand{min-width:44px;min-height:44px;justify-content:center}.finder .brand>span:last-child{display:none}
+ .finder .header-navigation{position:relative;margin-right:auto}.finder .header-menu{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 9px;border-radius:7px;font-weight:600}
+ .finder .header-menu[aria-expanded="true"]{background:#305449}
+ .finder .topbar nav{display:none}.finder .topbar nav.is-open{position:absolute;display:grid;top:calc(100% + 4px);left:0;width:200px;gap:2px;background:#15251e;border:1px solid #3d5949;box-shadow:0 10px 28px #0007;padding:5px;border-radius:10px}
+ .finder .topbar nav .nav-item{justify-content:flex-start;width:100%;min-height:44px;padding:8px 12px!important;gap:10px!important;font-size:13px}
+ .finder .topbar nav .nav-item svg{display:block}.finder .topbar nav .nav-item span{display:inline}
+ .finder .header-right{gap:0}.finder .header-right .account-link{max-width:none;font-size:.85rem;font-weight:650;color:#e2eece;text-decoration:none;padding:0 8px;min-height:44px;display:flex;align-items:center}
+ .finder .workspace .sidebar{top:0;width:min(var(--sidebar-width,365px),calc(100% - 24px))}
+ .finder .display-settings .display-choices span{font-size:12px}
+}
+
+.finder .settings-sync{display:none;min-height:40px}
+@media(max-width:1120px){.finder .settings-sync{display:inline-flex}}
+.finder .card-title h2,.finder .stocking-card .card-main h2{font-size:.885rem;line-height:1.3}
+.finder .card-location{font-size:.7rem;line-height:1.4}
+.finder .card-facts{font-size:.725rem}
+.finder .card-summary{font-size:.8rem;color:#c1d1c7}
+.finder .card-assessment{font-size:.705rem}
+.finder .species-tags span{font-size:.66rem}

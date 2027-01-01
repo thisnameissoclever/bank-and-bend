@@ -16,9 +16,14 @@ test('the November 2026 Turner and Walter Wirth delivery records retain their co
  }
 });
 
-test('every stillwater has a dated stocking review with traceable events',()=>{
+function checkStillwaterReviews(candidates:Spot[]){
  const statuses=['confirmed-record','schedule-only','no-record','discontinued','private-managed','unavailable'];
- for(const spot of spots.filter(s=>['lake','pond','reservoir'].includes(s.waterType))){
+ for(const spot of candidates.filter(s=>['lake','pond','reservoir'].includes(s.waterType))){
+  if(spot.paidFishing?.privateWater === true){
+   assert.ok(spot.paidFishing.summary && spot.paidFishing.sourceIds.length,spot.id+' needs paid fishing evidence');
+   assert.equal(spot.stocking,undefined,spot.id+' private water must not have a stocking review');
+   continue;
+  }
   const review=spot.stocking;
   assert.ok(review,spot.id+' needs a stocking review');
   assert.ok(statuses.includes(review.status),spot.id);
@@ -38,6 +43,13 @@ test('every stillwater has a dated stocking review with traceable events',()=>{
    for(const id of event.sourceIds)assert.ok(sourceIds.has(id),spot.id+' missing event source '+id);
   }
  }
+}
+
+test('stillwater stocking reviews and private-water exclusions retain their evidence',()=>{
+ checkStillwaterReviews(spots);
+ const privateSpot=spots.find(s=>s.paidFishing?.privateWater && ['lake','pond','reservoir'].includes(s.waterType));
+ assert.ok(privateSpot);
+ assert.throws(()=>checkStillwaterReviews([{...privateSpot,paidFishing:{...privateSpot.paidFishing!,privateWater:false}}]),/needs a stocking review/);
 });
 
 test('distinct neighboring ponds retain separate stocking evidence',()=>{
