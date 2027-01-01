@@ -52,7 +52,7 @@ export function ExploreHeader(props: HeaderProps) {
         <View style={m.search}>
           <Icon name="search" />
           {props.offline && <View accessibilityLabel="Offline" accessibilityRole="text"><Icon name="offline" size={15} /></View>}
-          <TextInput style={m.input} placeholder={searchLabel} placeholderTextColor="#b9cbc0"
+          <TextInput style={m.input} placeholder={availableWidth < 480 ? 'Search spots or fish' : searchLabel} placeholderTextColor="#b9cbc0"
             value={props.query} onChangeText={props.onQueryChange} onFocus={() => onOpenChange(false)}
             onSubmitEditing={() => { Keyboard.dismiss(); props.onQueryCommit(); }}
             returnKeyType="search" accessibilityLabel={searchLabel} />

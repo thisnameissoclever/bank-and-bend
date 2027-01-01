@@ -421,7 +421,8 @@ export function ExploreMap({
   return (
     <View style={m.surface} onLayout={(e) => setSize(e.nativeEvent.layout)}>
       {layers.mountNative && (
-        <View ref={nativeCanvas} onLayout={() => nativeCanvas.current?.measureInWindow((x, y) => { nativeOrigin.current = {x, y}; })}
+        // Keep the native map parent attached as loading changes accessibility and touch handling.
+        <View collapsable={false} ref={nativeCanvas} onLayout={() => nativeCanvas.current?.measureInWindow((x, y) => { nativeOrigin.current = {x, y}; })}
           style={{position: 'absolute', top: 0, right: 0, bottom: 0, left: 0}}
           pointerEvents={layers.native ? 'auto' : 'none'}
           accessibilityElementsHidden={!layers.native}

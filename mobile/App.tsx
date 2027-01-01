@@ -442,7 +442,8 @@ function Explore({account}: {account: MobileAccountRuntime}) {
   const showNotifications = notificationsOpen;
   return (
     <View style={{flex: 1, backgroundColor: '#0c1b16'}}>
-      <View style={{flex: 1}} accessibilityElementsHidden={!!selected || showSettings || showNotifications} importantForAccessibility={selected || showSettings || showNotifications ? 'no-hide-descendants' : 'auto'}>
+      {/* Keep native map parents attached when accessibility visibility changes. */}
+      <View collapsable={false} style={{flex: 1}} accessibilityElementsHidden={!!selected || showSettings || showNotifications} importantForAccessibility={selected || showSettings || showNotifications ? 'no-hide-descendants' : 'auto'}>
         <ExploreHeader
           open={menuOpen}
           onOpenChange={setMenuOpen}
@@ -468,7 +469,7 @@ function Explore({account}: {account: MobileAccountRuntime}) {
             else void account.accountSession.present('login');
           }}
         />
-        <View accessibilityElementsHidden={menuOpen} importantForAccessibility={menuOpen ? 'no-hide-descendants' : 'auto'}
+        <View collapsable={false} accessibilityElementsHidden={menuOpen} importantForAccessibility={menuOpen ? 'no-hide-descendants' : 'auto'}
           style={{flex: 1, flexDirection: wide && (results.length > 0 || previewVisible) && (view === 'list' || previewVisible) ? 'row' : 'column'}}>
           <View style={wide && (results.length > 0 || previewVisible) && (view === 'list' || previewVisible)
             ? {width: '50%', height: '100%'}

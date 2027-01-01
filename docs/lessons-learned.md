@@ -14,6 +14,12 @@ The list and map used the same filters, but closing details cleared the only ref
 
 An underlined spot name made only the title look tappable. Check that taps on the score, walk time, padding, and chevron all open the same spot. A centered reset prompt covered the map. Keep the empty state below the map and verify that a drag ending over **Clear filters** leaves the choices intact. A deliberate tap should keep the search text.
 
+## Check for leftover map pins after closing details
+
+On Android, filtering two spots down to zero cleared the map until someone opened and closed spot details. After that, the same filter left two red Google Maps pins behind. React Native can add or remove a native parent when its accessibility settings change, and the map restores markers on reattachment.
+
+Keep the map’s native parents mounted when hiding controls from screen readers behind a panel. On an Android device, search for Wallace Pond, open a result, return, and set Overall fit above both scores. Check that no markers remain. Clear filters and verify both labeled pins return without red duplicates. Repeat after opening the menu and Settings.
+
 ## Read each alert switch without its heading
 
 The Settings mockup put “Stocked” under “Favorite spots.” Neither label said what the switch turned off. Name the alert in the switch label and identify the trigger in the same row. Scroll the heading out of view and check that each row still distinguishes alerts about favorites from alerts about nearby spots. Turn on each nearby alert and check that its distance and any minimum score appear beside it.
