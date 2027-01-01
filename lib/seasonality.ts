@@ -85,7 +85,14 @@ export function waterQualityCardVisible(review:WaterQuality,day:string):boolean{
  return kind!=='fish-consumption'&&kind!=='general';
 }
 export function waterQualityLabel(review:WaterQuality,day:string):string{
- if((review.status==='active'||review.status==='caution')&&advisoryExpired(review,day))return 'Previous water advisory';
+ if((review.status==='active'||review.status==='caution')&&advisoryExpired(review,day)){
+  const kind=review.advisoryKind??review.category;
+  if(kind==='bacteria')return 'Previous bacteria warning';
+  if(kind==='cyanobacteria')return 'Previous algae warning';
+  if(kind==='fish-consumption')return mealAdviceExpired(review,day)?'Previous fish consumption limits':'Fish consumption limits';
+  if(review.mealAdvice==='catch-and-release'&&!mealAdviceExpired(review,day))return 'Catch-and-release advice';
+  return 'Previous water advisory';
+ }
  if((review.advisoryKind??review.category)==='fish-consumption'&&review.status==='active')return 'Fish consumption limits';
  if((review.advisoryKind??review.category)==='cyanobacteria'&&review.status==='caution')return 'Algae caution';
  return {'none-reported':'No active advisory reported','none-found':'No active advisory found',caution:'Water quality caution',active:'Active water advisory',unavailable:'Advisory status unavailable'}[review.status];

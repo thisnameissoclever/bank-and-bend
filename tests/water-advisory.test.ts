@@ -36,6 +36,24 @@ test('end dates are inclusive in Pacific time and appear as neutral history afte
  assert.match(advisoryEndLabel({...dated,advisoryEnd:{...end,basis:'published'}},after)!,/^Through /);
 });
 
+test('expired labels identify the warning while ongoing meal advice remains current',()=>{
+ const day='2026-11-01';
+ const mixed={...review,advisoryKind:'bacteria' as const,mealAdvice:'catch-and-release' as const,advisoryEnd:end};
+ const cases:[WaterQuality,string][]=[
+  [mixed,'Previous bacteria warning'],
+  [{...mixed,advisoryKind:'cyanobacteria'},'Previous algae warning'],
+  [{...mixed,advisoryKind:'fish-consumption'},'Fish consumption limits'],
+  [{...mixed,advisoryKind:'fish-consumption',advisoryEnd:{...end,basis:'published'}},'Previous fish consumption limits'],
+  [{...mixed,advisoryKind:'general'},'Catch-and-release advice'],
+  [{...mixed,advisoryKind:'general',advisoryEnd:{...end,basis:'published',includesMealAdvice:true}},'Previous water advisory'],
+ ];
+ for(const [waterQuality,label] of cases){
+  assert.equal(waterQualityLabel(waterQuality,day),label);
+  assert.equal(mobileLabel(waterQuality,day),label);
+  assert.equal(waterQualityCardVisible(waterQuality,day),false);
+ }
+});
+
 test('malformed ends never clear warnings and catalog validation rejects them',()=>{
  const spot=JSON.parse(readFileSync(new URL('../data/spots.json',import.meta.url),'utf8'))[0] as Spot;
  for(const invalid of [null,{}, {...end,through:'2026-02-30'}, {...end,basis:'unknown'}, {...end,reason:' '}, {...end,includesMealAdvice:'true'}]){
