@@ -53,6 +53,7 @@ type Props = {
   spot: Spot;
   weights: ScoreWeights;
   day: string;
+  nowMs?: number;
   options: StockingOptions;
   onSpot: (spot: Spot) => void;
   onHistory: (spot: Spot) => void;
@@ -61,13 +62,14 @@ type Props = {
   highlighted: boolean;
 };
 
-export function StockingCard({spot, weights, day, options, onSpot, onHistory, travelLabel, onShowMap, highlighted}: Props) {
+export function StockingCard({spot, weights, day, nowMs, options, onSpot, onHistory, travelLabel, onShowMap, highlighted}: Props) {
   const summary = stockingSummary(spot.stocking, options, day, spot.state);
   const {delivery, previous, previousRows, nextRows} = summary;
   const plan = summary.plans[0];
   const score = overall(spot, weights);
-  const availability = availabilityFor(spot, day);
-  const parking = navigationFor(spot, 'parking');
+  const at = nowMs ?? day;
+  const availability = availabilityFor(spot, at);
+  const parking = navigationFor(spot, 'parking', at);
   const canNavigate = !!parking.href && availability.active;
   const [name, ...detail] = spot.name.split('·').map((part) => part.trim());
   const walk = spot.walk.minutes;

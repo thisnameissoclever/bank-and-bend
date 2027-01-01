@@ -9,6 +9,7 @@ import {
 } from './expo-push.ts';
 import {
   availabilityFor,
+  type AvailabilityTime,
   type ScoreWeights,
   type Spot,
 } from './model.ts';
@@ -21,7 +22,7 @@ import {
 } from './notification-decisions.ts';
 import {notificationSnapshot, notificationSnapshotPair} from './notification-snapshot.ts';
 import {resolvePersonalScoring} from './personal-scoring.ts';
-import {pacificDate, validSeasonDate} from './seasonality.ts';
+import {pacificDate, pacificInstant, pacificStartOfDayMs, validSeasonDate} from './seasonality.ts';
 import {
   isAllowedWebPushEndpoint,
   sendWebPush,
@@ -80,6 +81,7 @@ type RunStateRow = {
   run_version: number | string;
   spots_json: string;
   seen_json: string;
+  updated_at?: string | Date;
 };
 
 export type PushPayload = {
@@ -117,6 +119,7 @@ export type ProjectedSpot = Pick<
   | 'scores'
   | 'availability'
   | 'scheduledClosures'
+  | 'recurringClosures'
   | 'seasonality'
   | 'seasonalOverride'
   | 'seasonalCheckedAt'
@@ -212,8 +215,32 @@ export function projectSpotsForNotifications(spots: readonly Spot[]): ProjectedS
       history: {visited: false, notes: ''},
       unknowns: [],
       researchLog: [],
-      availability: spot.availability ? {...spot.availability, sourceUrls: []} : undefined,
-      scheduledClosures: spot.scheduledClosures?.map((period) => ({...period, sourceIds: []})),
+      availability: spot.availability
+        ? (({internalNote: _in, activeReason: _ar, ...rest}) => {
+            void _in;
+            void _ar;
+            return {
+              ...rest,
+              sourceUrls: [],
+              ...(rest.closureSchedules
+                ? {
+                    closureSchedules: rest.closureSchedules.map(({internalNote: _cin, ...period}) => {
+                      void _cin;
+                      return {...period, sourceIds: [], sourceUrls: []};
+                    }),
+                  }
+                : {}),
+            };
+          })(spot.availability)
+        : undefined,
+      scheduledClosures: spot.scheduledClosures?.map(({internalNote: _in, ...period}) => {
+        void _in;
+        return {...period, sourceIds: []};
+      }),
+      recurringClosures: spot.recurringClosures?.map(({internalNote: _in, ...period}) => {
+        void _in;
+        return {...period, sourceIds: [], sourceUrls: []};
+      }),
       seasonality: spot.seasonality,
       seasonalOverride: spot.seasonalOverride,
       seasonalCheckedAt: spot.seasonalCheckedAt,
@@ -429,8 +456,9 @@ function catalogSignature(
   spots: readonly ProjectedSpot[],
   day: string,
   defaultWeights: ScoreWeights,
+  at?: AvailabilityTime,
 ): string {
-  const snapshot = notificationSnapshot(spots as unknown as Spot[], day, defaultWeights);
+  const snapshot = notificationSnapshot(spots as unknown as Spot[], day, defaultWeights, undefined, at);
   return createHash('sha256')
     .update(JSON.stringify({day, ids: Object.keys(snapshot).sort(), snapshot}))
     .digest('hex');
@@ -441,15 +469,19 @@ function hasAnyAvailabilityShift(
   previousDay: string,
   current: readonly ProjectedSpot[],
   currentDay: string,
+  previousAt?: AvailabilityTime,
+  currentAt?: AvailabilityTime,
 ): boolean {
   if (previousDay !== currentDay || previous.length !== current.length) return true;
   const byId = new Map(previous.map((spot) => [spot.id, spot]));
+  const beforeTime = previousAt ?? previousDay;
+  const afterTime = currentAt ?? currentDay;
   for (const spot of current) {
     const old = byId.get(spot.id);
     if (!old) return true;
     if (
-      availabilityFor(old as unknown as Spot, previousDay).active !==
-      availabilityFor(spot as unknown as Spot, currentDay).active
+      availabilityFor(old as unknown as Spot, beforeTime).active !==
+      availabilityFor(spot as unknown as Spot, afterTime).active
     ) {
       return true;
     }
@@ -661,6 +693,7 @@ export type RunNotificationJobDeps = {
   effectiveSpots: readonly Spot[];
   defaultWeights: ScoreWeights;
   day?: string;
+  at?: AvailabilityTime;
   vapid?: VapidConfig | null;
   allowedWebOrigins?: readonly string[];
   sendWeb?: (sub: WebPushSubscription, payloadJson: string) => Promise<WebPushSendResult>;
@@ -670,8 +703,16 @@ export type RunNotificationJobDeps = {
 
 // Serialize runs across processes with a leased DB lock and monotonic run_version check.
 export async function runNotificationJob(deps: RunNotificationJobDeps): Promise<NotificationJobResult> {
-  const day = deps.day ?? pacificDate();
+  const explicitAt = deps.at !== undefined
+    ? (deps.at instanceof Date
+      ? deps.at
+      : typeof deps.at === 'string' && validSeasonDate(deps.at)
+        ? new Date(pacificStartOfDayMs(deps.at))
+        : new Date(deps.at))
+    : null;
+  const day = deps.day ?? pacificDate(explicitAt ?? new Date());
   if (!validSeasonDate(day)) throw new Error('Invalid Pacific calendar day');
+  const afterAt: AvailabilityTime = explicitAt ?? (deps.day ? deps.day : new Date());
 
   const lockToken = randomBytes(16).toString('base64url');
   const lease = await deps.db
@@ -701,7 +742,7 @@ export async function runNotificationJob(deps: RunNotificationJobDeps): Promise<
   }
 
   try {
-    return await executeLockedNotificationJob(deps, day, lockToken);
+    return await executeLockedNotificationJob(deps, day, afterAt, lockToken);
   } finally {
     await deps.db
       .prepare("DELETE FROM notification_job_lock WHERE id = 'singleton' AND lock_token = $1")
@@ -714,6 +755,7 @@ export async function runNotificationJob(deps: RunNotificationJobDeps): Promise<
 async function executeLockedNotificationJob(
   deps: RunNotificationJobDeps,
   day: string,
+  afterAt: AvailabilityTime,
   lockToken: string,
 ): Promise<NotificationJobResult> {
   const projected = projectSpotsForNotifications(deps.effectiveSpots);
@@ -721,7 +763,7 @@ async function executeLockedNotificationJob(
   const spotNames = new Map(projected.map((spot) => [spot.id, spot.name]));
 
   const runState = await deps.db
-    .prepare("SELECT pacific_day, run_version, spots_json, seen_json FROM notification_run_state WHERE id = 'singleton'")
+    .prepare("SELECT pacific_day, run_version, spots_json, seen_json, updated_at FROM notification_run_state WHERE id = 'singleton'")
     .first<RunStateRow>();
 
   const [subsResult, settingsResult] = await Promise.all([
@@ -751,8 +793,9 @@ async function executeLockedNotificationJob(
   const candidateUsers = new Set<string>([...subsByUser.keys(), ...settingsByUser.keys()]);
   const captured: NotificationJobResult['messages'] = [];
 
+  const afterAtIso=afterAt instanceof Date?afterAt.toISOString():typeof afterAt==='number'?new Date(afterAt).toISOString():validSeasonDate(afterAt)?pacificInstant(afterAt,'00:00'):new Date(Date.parse(afterAt)).toISOString();
   if (!runState) {
-    const seen = notificationSnapshot(projected as unknown as Spot[], day, deps.defaultWeights);
+    const seen = notificationSnapshot(projected as unknown as Spot[], day, deps.defaultWeights, undefined, afterAt);
     const statements = [
       deps.db
         .prepare(`
@@ -764,14 +807,14 @@ async function executeLockedNotificationJob(
       deps.db
         .prepare(`
           INSERT INTO notification_run_state (id, pacific_day, run_version, last_lock_token, spots_json, seen_json, updated_at)
-          SELECT 'singleton', $1, 1, $4, $2, $3, now()
+          SELECT 'singleton', $1, 1, $4, $2, $3, $5::timestamptz
           WHERE EXISTS (
             SELECT 1 FROM notification_job_lock
             WHERE id = 'singleton' AND lock_token = $4 AND locked_until >= now()
           )
           ON CONFLICT (id) DO NOTHING
         `)
-        .bind(day, currentSpotsJson, JSON.stringify(seen), lockToken),
+        .bind(day, currentSpotsJson, JSON.stringify(seen), lockToken, afterAtIso),
     ];
     for (const userId of candidateUsers) {
       const records = await deps.db
@@ -847,10 +890,16 @@ async function executeLockedNotificationJob(
   const prevSeen = JSON.parse(runState.seen_json) as NotificationSnapshot;
   const prevDay = runState.pacific_day;
   const prevVersion = Number(runState.run_version);
+  const prevUpdatedMs = runState.updated_at instanceof Date
+    ? runState.updated_at.getTime()
+    : runState.updated_at
+      ? Date.parse(runState.updated_at)
+      : Number.NaN;
+  const beforeAt: AvailabilityTime = Number.isFinite(prevUpdatedMs) ? new Date(prevUpdatedMs) : prevDay;
   const catalogChanged =
-    catalogSignature(prevSpots, prevDay, deps.defaultWeights) !==
-      catalogSignature(projected, day, deps.defaultWeights) ||
-    hasAnyAvailabilityShift(prevSpots, prevDay, projected, day);
+    catalogSignature(prevSpots, prevDay, deps.defaultWeights, beforeAt) !==
+      catalogSignature(projected, day, deps.defaultWeights, afterAt) ||
+    hasAnyAvailabilityShift(prevSpots, prevDay, projected, day, beforeAt, afterAt);
 
   const webSender =
     deps.sendWeb ??
@@ -875,6 +924,8 @@ async function executeLockedNotificationJob(
     day,
     deps.defaultWeights,
     prevSeen,
+    beforeAt,
+    afterAt,
   );
   nextSeen = basePair.seen;
 
@@ -916,6 +967,8 @@ async function executeLockedNotificationJob(
       day,
       weights,
       prevSeen,
+      beforeAt,
+      afterAt,
     );
 
     const envelope = decideFavoriteNotifications(
@@ -1037,7 +1090,7 @@ async function executeLockedNotificationJob(
     deps.db
       .prepare(`
         UPDATE notification_run_state
-        SET pacific_day = $1, run_version = run_version + 1, last_lock_token = $5, spots_json = $2, seen_json = $3, updated_at = now()
+        SET pacific_day = $1, run_version = run_version + 1, last_lock_token = $5, spots_json = $2, seen_json = $3, updated_at = $6::timestamptz
         WHERE id = 'singleton'
           AND run_version = $4
           AND EXISTS (
@@ -1045,7 +1098,7 @@ async function executeLockedNotificationJob(
             WHERE id = 'singleton' AND lock_token = $5 AND locked_until >= now()
           )
       `)
-      .bind(day, currentSpotsJson, JSON.stringify(nextSeen), prevVersion, lockToken),
+      .bind(day, currentSpotsJson, JSON.stringify(nextSeen), prevVersion, lockToken, afterAtIso),
   ];
   for (const update of baselineUpdates) {
     if (update.hadRow) {

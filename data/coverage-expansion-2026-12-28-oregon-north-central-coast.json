@@ -1,0 +1,347 @@
+{
+  "checkedAt": "2026-12-28",
+  "sourceRetrievalWindow": "2026-12-28",
+  "baselineCommit": "bad9977",
+  "baselineLocations": 673,
+  "privateDataChanged": false,
+  "existingRecordsModified": 0,
+  "addedIds": [
+    "little-nestucca-county-ramp-bank",
+    "trask-steiner-boat-launch-bank",
+    "nehalem-roy-creek-boat-launch-bank",
+    "tillamook-burton-fraser-launch-bank",
+    "kilchis-parks-landing-bank",
+    "nestucca-bixby-boat-launch-bank",
+    "hoquarten-sue-h-elmore-park-bank",
+    "wilson-siskeyville-slide-bank",
+    "nehalem-morrison-eddy-campground-bank",
+    "trask-upper-peninsula-bank"
+  ],
+  "newLocations": 10,
+  "totalLocations": 683,
+  "newActiveLocations": 1,
+  "newInactiveLocations": 9,
+  "newSupportedAccesses": 1,
+  "newUnresolvedAccesses": 9,
+  "newBlockedAccesses": 0,
+  "countsByState": {
+    "WA": 246,
+    "OR": 437
+  },
+  "scope": "Oregon North Coast across Clatsop and Tillamook counties inside existing 43.8 to 48.0 north, 125.0 to 120.0 west bounds and the 150-minute non-live Open Source Routing Machine road screening limit. Upper Cowlitz and Eastern Columbia Gorge corridors were excluded from this branch to avoid overlapping parallel expansion work.",
+  "routeMethod": "Non-live Open Source Routing Machine table driving duration from Vancouver, Washington city center (45.6387, -122.6615) to each parking pin or candidate entrance.",
+  "screenedCount": 22,
+  "screenedDispositionCounts": {
+    "added": 10,
+    "excluded": 1,
+    "unresolved": 8,
+    "existing": 3
+  },
+  "screenedCandidates": [
+    {
+      "name": "Little Nestucca Boat Launch",
+      "osrmMinutes": 144.3,
+      "county": "Tillamook",
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "little-nestucca-county-ramp-bank"
+    },
+    {
+      "name": "Steiner Boat Launch",
+      "osrmMinutes": 119.7,
+      "county": "Tillamook",
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "trask-steiner-boat-launch-bank"
+    },
+    {
+      "name": "Roy Creek Boat Launch",
+      "osrmMinutes": 126.7,
+      "county": "Tillamook",
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "nehalem-roy-creek-boat-launch-bank"
+    },
+    {
+      "name": "Burton Fraser Boat Launch",
+      "osrmMinutes": 118.2,
+      "county": "Tillamook",
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "tillamook-burton-fraser-launch-bank"
+    },
+    {
+      "name": "Parks Landing Boat Launch",
+      "osrmMinutes": 119.5,
+      "county": "Tillamook",
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "kilchis-parks-landing-bank"
+    },
+    {
+      "name": "Bixby Boat Launch",
+      "osrmMinutes": 140.6,
+      "county": "Tillamook",
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "nestucca-bixby-boat-launch-bank"
+    },
+    {
+      "name": "Sue H. Elmore Park",
+      "osrmMinutes": 113.3,
+      "county": "Tillamook",
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "hoquarten-sue-h-elmore-park-bank"
+    },
+    {
+      "name": "Siskeyville Slide",
+      "osrmMinutes": 102.3,
+      "county": "Tillamook",
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "wilson-siskeyville-slide-bank"
+    },
+    {
+      "name": "Morrison Eddy Campground",
+      "osrmMinutes": 116,
+      "county": "Tillamook",
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "nehalem-morrison-eddy-campground-bank"
+    },
+    {
+      "name": "Peninsula Day-use Area and Boat Launch",
+      "osrmMinutes": 126,
+      "county": "Tillamook",
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "trask-upper-peninsula-bank"
+    },
+    {
+      "name": "Broadway Park (Neawanna Creek)",
+      "osrmMinutes": 120.1,
+      "county": "Clatsop",
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "reason": "Upstream of 12th Avenue Bridge where Neawanna Creek is closed to fishing."
+    },
+    {
+      "name": "Pope-Meeker Drift Boat Access",
+      "osrmMinutes": 87.4,
+      "county": "Clatsop",
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "reason": "Updated from old 90-minute outside-range; no published bank-fishing designation clear of launch traffic."
+    },
+    {
+      "name": "Vanderzanden Slide",
+      "osrmMinutes": 100.5,
+      "county": "Tillamook",
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "reason": "Updated from old 90-minute outside-range; steep boat slide under dense conifers."
+    },
+    {
+      "name": "SEF Johnson Tract",
+      "osrmMinutes": 115.5,
+      "county": "Clatsop",
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "reason": "Literal Oregon State Marine Board site name; Highway 101 corridor without verified off-highway parking or safe bank path."
+    },
+    {
+      "name": "Fourth Bridge",
+      "osrmMinutes": 139.1,
+      "county": "Tillamook",
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "reason": "Absent from current Tillamook County Parks boat-launch list; narrow crossing without verified public lot."
+    },
+    {
+      "name": "Nip's Landing Slide",
+      "osrmMinutes": 121.5,
+      "county": "Tillamook",
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "reason": "Steep drift-boat slide without confirmed non-slide bank footing."
+    },
+    {
+      "name": "Peninsula Boat Slide",
+      "osrmMinutes": 127.1,
+      "county": "Tillamook",
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "reason": "Steep canopy-covered boat slide without confirmed non-slide bank footing."
+    },
+    {
+      "name": "Beaver Slide",
+      "osrmMinutes": 135.9,
+      "county": "Tillamook",
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "reason": "Unimproved long boat slide under heavy canopy without confirmed bank footing."
+    },
+    {
+      "name": "Borba Boat Slide",
+      "osrmMinutes": 143.5,
+      "county": "Tillamook",
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "reason": "Brushy drift-boat slide without published bank-fishing designation."
+    },
+    {
+      "name": "Tillamook Tidewater Handicap Fishing Access",
+      "county": "Tillamook",
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "tillamook-brad-dawson-tidewater-fishing-platform"
+    },
+    {
+      "name": "Mugg Park",
+      "county": "Tillamook",
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "nestucca-mugg-county-park-fishing-deck"
+    },
+    {
+      "name": "Cape Meares Boat Launch",
+      "county": "Tillamook",
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "cape-meares-lake-bayocean-fishing-dock"
+    }
+  ],
+  "secondPassInventories": [
+    "Tillamook County Parks Boat Launches page (https://tillamookcounty.gov/1500/Boat-Launches) and Day Use Areas page",
+    "City of Tillamook Parks page (Sue H. Elmore Park) verified in a live browser",
+    "City of Seaside City Parks page (https://www.cityofseaside.us/182/City-Parks)",
+    "Oregon Department of Forestry live SharePoint recreation guides list (70 items)",
+    "Oregon Department of Fish and Wildlife Easy Angling Northwest Zone guide, fishing report, and regulation updates"
+  ],
+  "priorBundledEntryReconciled": "Unpacked the December 22 bundled North Coast unresolved entry (marked duplicate/superseded) into individual December 28 records; Condor Bridge and Jackson's Drift stays deferred and Smith Lake (Tillamook County) stays unresolved.",
+  "notes": "All 19 primary candidates matched Federal Communications Commission Census county boundaries (3 Clatsop, 16 Tillamook). Zero active Oregon Health Authority harmful algal bloom advisories appeared in Clatsop or Tillamook counties (Cullaby Lake listed as lifted).",
+  "pinImageryMetadata": {
+    "little-nestucca-parking": {
+      "width": 600,
+      "height": 600,
+      "extent": {
+        "xmin": -123.935966,
+        "ymin": 45.158658,
+        "xmax": -123.934526,
+        "ymax": 45.160098,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "captureDate": null
+    },
+    "little-nestucca-fishing": {
+      "width": 600,
+      "height": 600,
+      "extent": {
+        "xmin": -123.9353,
+        "ymin": 45.15885,
+        "xmax": -123.93386,
+        "ymax": 45.16029,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "scale": 1009.7621804248163,
+      "captureDate": null
+    },
+    "steiner-parking": {
+      "width": 600,
+      "height": 600,
+      "extent": {
+        "xmin": -123.818933,
+        "ymin": 45.429137,
+        "xmax": -123.817493,
+        "ymax": 45.430577,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "captureDate": null
+    },
+    "roy-creek-parking": {
+      "width": 600,
+      "height": 600,
+      "extent": {
+        "xmin": -123.839132,
+        "ymin": 45.70209,
+        "xmax": -123.837692,
+        "ymax": 45.70353,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "captureDate": null
+    },
+    "burton-fraser-parking": {
+      "width": 600,
+      "height": 600,
+      "extent": {
+        "xmin": -123.846173,
+        "ymin": 45.42929,
+        "xmax": -123.844733,
+        "ymax": 45.43073,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "captureDate": null
+    },
+    "parks-landing-parking": {
+      "width": 600,
+      "height": 600,
+      "extent": {
+        "xmin": -123.847819,
+        "ymin": 45.495283,
+        "xmax": -123.846379,
+        "ymax": 45.496723,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "captureDate": null
+    },
+    "bixby-parking": {
+      "width": 600,
+      "height": 600,
+      "extent": {
+        "xmin": -123.834577,
+        "ymin": 45.2723,
+        "xmax": -123.833137,
+        "ymax": 45.27374,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "captureDate": null
+    },
+    "sue-h-elmore-parking": {
+      "width": 600,
+      "height": 600,
+      "extent": {
+        "xmin": -123.845941,
+        "ymin": 45.458065,
+        "xmax": -123.844501,
+        "ymax": 45.459505,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "captureDate": null
+    }
+  }
+}

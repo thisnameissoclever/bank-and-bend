@@ -1,0 +1,567 @@
+{
+  "checkedAt": "2026-12-28",
+  "sourceRetrievalWindow": "2026-12-28",
+  "baselineCommit": "3e7f831",
+  "baselineLocations": 686,
+  "privateDataChanged": false,
+  "existingRecordsModified": 0,
+  "addedIds": [
+    "columbia-lepage-park-bank",
+    "columbia-railroad-island-park-bank",
+    "columbia-cliffs-park-bank",
+    "columbia-the-wall-park-bank",
+    "deschutes-heritage-landing-west-bank",
+    "little-klickitat-ekone-park-bank"
+  ],
+  "newLocations": 6,
+  "totalLocations": 692,
+  "newActiveLocations": 2,
+  "newInactiveLocations": 4,
+  "newSupportedAccesses": 2,
+  "newUnresolvedAccesses": 4,
+  "newBlockedAccesses": 0,
+  "countsByState": {
+    "WA": 253,
+    "OR": 439
+  },
+  "scope": "Eastern Columbia Gorge corridor (The Dalles, Deschutes River mouth, Lyle, Klickitat canyon, Maryhill, Rufus, John Day Dam, LePage Park, and Goldendale) across Hood River, Wasco, Sherman, Gilliam, and Klickitat counties inside existing 43.8 to 48.0 north, 125.0 to 120.0 west bounds and the 150-minute non-live Open Source Routing Machine road screening limit.",
+  "routeMethod": "Non-live Open Source Routing Machine table API driving duration from Vancouver, Washington city center (45.6387, -122.6615) to each parking lot, boat ramp, trailhead, or candidate facility.",
+  "borderCheck": [
+    {
+      "name": "columbia-railroad-island-park-bank",
+      "lat": 45.72485,
+      "lng": -120.6982,
+      "mins": 146.4,
+      "mi": 119.3
+    },
+    {
+      "name": "columbia-cliffs-park-bank",
+      "lat": 45.71386,
+      "lng": -120.71145,
+      "mins": 146.5,
+      "mi": 119.9
+    },
+    {
+      "name": "little-klickitat-ekone-park-bank",
+      "lat": 45.8253,
+      "lng": -120.8185,
+      "mins": 147.7,
+      "mi": 121.9
+    },
+    {
+      "name": "white-river-crossing-rd",
+      "lat": 45.1596,
+      "lng": -121.312,
+      "mins": 150.9,
+      "mi": 96.1
+    },
+    {
+      "name": "white-river-falls",
+      "lat": 45.2423,
+      "lng": -121.0956,
+      "mins": 156.4,
+      "mi": 122.6
+    },
+    {
+      "name": "blalock-canyon",
+      "lat": 45.69611,
+      "lng": -120.37222,
+      "mins": 158.1,
+      "mi": 135.6
+    }
+  ],
+  "screenedCount": 43,
+  "screenedDispositionCounts": {
+    "added": 6,
+    "unresolved": 4,
+    "excluded": 9,
+    "outside-range": 24
+  },
+  "screenedCandidates": [
+    {
+      "name": "columbia-lepage-park-bank",
+      "lat": 45.72895,
+      "lng": -120.651,
+      "osrmMinutes": 138.7,
+      "osrmMiles": 117.5,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "Columbia River · LePage Park bank"
+    },
+    {
+      "name": "columbia-railroad-island-park-bank",
+      "lat": 45.72485,
+      "lng": -120.6982,
+      "osrmMinutes": 146.4,
+      "osrmMiles": 119.3,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "Columbia River · Railroad Island Park bank"
+    },
+    {
+      "name": "columbia-cliffs-park-bank",
+      "lat": 45.71386,
+      "lng": -120.71145,
+      "osrmMinutes": 146.5,
+      "osrmMiles": 119.9,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "Columbia River · Cliffs Park bank"
+    },
+    {
+      "name": "columbia-the-wall-park-bank",
+      "lat": 45.6897,
+      "lng": -120.7931,
+      "osrmMinutes": 135.1,
+      "osrmMiles": 110.6,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "The Wall, Maryhill bank"
+    },
+    {
+      "name": "deschutes-heritage-landing-west-bank",
+      "lat": 45.63259,
+      "lng": -120.91461,
+      "osrmMinutes": 124.7,
+      "osrmMiles": 102.9,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "Deschutes River · Heritage Landing west bank"
+    },
+    {
+      "name": "little-klickitat-ekone-park-bank",
+      "lat": 45.8253,
+      "lng": -120.8185,
+      "osrmMinutes": 147.7,
+      "osrmMiles": 121.9,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "Little Klickitat River · Ekone Park bank"
+    },
+    {
+      "name": "klickitat-trail-lyle-trailhead",
+      "lat": 45.696,
+      "lng": -121.287,
+      "osrmMinutes": 103.2,
+      "osrmMiles": 79.7,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Klickitat Trail Lyle trailhead / Fisher Hill"
+    },
+    {
+      "name": "klickitat-trail-fisher-hill",
+      "lat": 45.712,
+      "lng": -121.267,
+      "osrmMinutes": 106,
+      "osrmMiles": 81.2,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Klickitat Trail Lyle trailhead / Fisher Hill"
+    },
+    {
+      "name": "klickitat-trail-pitt-trailhead",
+      "lat": 45.795424,
+      "lng": -121.200646,
+      "osrmMinutes": 120.4,
+      "osrmMiles": 89.5,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Klickitat Trail Pitt Trailhead (State Route 142)"
+    },
+    {
+      "name": "rowena-chamberlain-lake",
+      "lat": 45.67567,
+      "lng": -121.26498,
+      "osrmMinutes": 100.8,
+      "osrmMiles": 80.5,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Rowena / Chamberlain Lake paddle approach"
+    },
+    {
+      "name": "port-of-the-dalles-ramp",
+      "lat": 45.6014,
+      "lng": -121.16987,
+      "osrmMinutes": 108,
+      "osrmMiles": 88.8,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Port of The Dalles boat ramp and marina"
+    },
+    {
+      "name": "seufert-park-visitor-center",
+      "lat": 45.6052,
+      "lng": -121.1342,
+      "osrmMinutes": 109.4,
+      "osrmMiles": 90.4,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Seufert Park and The Dalles Dam Visitor Center"
+    },
+    {
+      "name": "hess-park-celilo-pond",
+      "lat": 45.6173,
+      "lng": -121.1406,
+      "osrmMinutes": 113.3,
+      "osrmMiles": 91.8,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Hess Park and Celilo Pond (Dallesport)"
+    },
+    {
+      "name": "lone-pine-treaty-site",
+      "lat": 45.6075,
+      "lng": -121.136,
+      "osrmMinutes": 109.2,
+      "osrmMiles": 90.4,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Lone Pine Treaty Fishing Access Site"
+    },
+    {
+      "name": "preachers-eddy-treaty-site",
+      "lat": 45.70389,
+      "lng": -120.72333,
+      "osrmMinutes": 135.2,
+      "osrmMiles": 113.7,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Preachers Eddy Treaty Fishing Access Site"
+    },
+    {
+      "name": "fifteenmile-creek-rm4",
+      "lat": 45.6101,
+      "lng": -121.078,
+      "osrmMinutes": 118.2,
+      "osrmMiles": 93.7,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Fifteenmile Creek (River Mile 4)"
+    },
+    {
+      "name": "bales-hole-wdfw",
+      "lat": 45.80102,
+      "lng": -121.18189,
+      "osrmMinutes": 125,
+      "osrmMiles": 91.6,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Bales Hole"
+    },
+    {
+      "name": "biggs-junction",
+      "lat": 45.66954,
+      "lng": -120.84217,
+      "osrmMinutes": 130.2,
+      "osrmMiles": 108.1,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Biggs Junction"
+    },
+    {
+      "name": "philippi-park-boat-in",
+      "lat": 45.70446,
+      "lng": -120.6009,
+      "osrmMinutes": 191,
+      "osrmMiles": 135.5,
+      "within150Minutes": false,
+      "disposition": "excluded",
+      "record": "Philippi Park (boat-in only)"
+    },
+    {
+      "name": "white-river-crossing-rd",
+      "lat": 45.1596,
+      "lng": -121.312,
+      "osrmMinutes": 150.9,
+      "osrmMiles": 96.1,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "White River Crossing Rd"
+    },
+    {
+      "name": "white-river-falls",
+      "lat": 45.2423,
+      "lng": -121.0956,
+      "osrmMinutes": 156.4,
+      "osrmMiles": 122.6,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "White River Falls State Park"
+    },
+    {
+      "name": "blalock-canyon",
+      "lat": 45.69611,
+      "lng": -120.37222,
+      "osrmMinutes": 158.1,
+      "osrmMiles": 135.6,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Blalock Canyon (U.S. Army Corps of Engineers)"
+    },
+    {
+      "name": "pine-hollow-south",
+      "lat": 45.2392,
+      "lng": -121.2875,
+      "osrmMinutes": 160.4,
+      "osrmMiles": 98.9,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Pine Hollow South Shore"
+    },
+    {
+      "name": "spring-creek-wdfw",
+      "lat": 45.84145,
+      "lng": -120.89526,
+      "osrmMinutes": 160.7,
+      "osrmMiles": 126.7,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Leidl, Leidl N, Stinson Flat, and Spring Creek (Klickitat)"
+    },
+    {
+      "name": "sherars-falls",
+      "lat": 45.2569,
+      "lng": -121.0453,
+      "osrmMinutes": 160.9,
+      "osrmMiles": 125.4,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Sherars Falls (Deschutes River)"
+    },
+    {
+      "name": "baker-pond",
+      "lat": 45.2225,
+      "lng": -121.162,
+      "osrmMinutes": 161,
+      "osrmMiles": 121.2,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Baker Pond (Wasco County) and Green Peter Reservoir (Linn County) Oregon Department of Fish and Wildlife stocked waters"
+    },
+    {
+      "name": "maupin-deschutes",
+      "lat": 45.1755,
+      "lng": -121.081,
+      "osrmMinutes": 161.3,
+      "osrmMiles": 128.1,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Maupin (Deschutes River)"
+    },
+    {
+      "name": "sundale-park",
+      "lat": 45.7198,
+      "lng": -120.3208,
+      "osrmMinutes": 162.1,
+      "osrmMiles": 136.7,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Sundale Park (State Route 14)"
+    },
+    {
+      "name": "leidl-wdfw",
+      "lat": 45.93769,
+      "lng": -121.11907,
+      "osrmMinutes": 162.4,
+      "osrmMiles": 112.8,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Leidl, Leidl N, Stinson Flat, and Spring Creek (Klickitat)"
+    },
+    {
+      "name": "earl-snell-arlington",
+      "lat": 45.71976,
+      "lng": -120.20379,
+      "osrmMinutes": 163.8,
+      "osrmMiles": 141.1,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Earl Snell Memorial Park Paddle Launch"
+    },
+    {
+      "name": "pine-hollow-north",
+      "lat": 45.2465,
+      "lng": -121.286,
+      "osrmMinutes": 164.8,
+      "osrmMiles": 101.3,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Pine Hollow North Shore"
+    },
+    {
+      "name": "port-of-arlington-ramp",
+      "lat": 45.72278,
+      "lng": -120.20631,
+      "osrmMinutes": 165.7,
+      "osrmMiles": 141.5,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Port of Arlington Boat Ramp"
+    },
+    {
+      "name": "badger-lake",
+      "lat": 45.3025,
+      "lng": -121.564,
+      "osrmMinutes": 166.8,
+      "osrmMiles": 75.6,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Badger Lake Campground"
+    },
+    {
+      "name": "js-burres-park",
+      "lat": 45.47697,
+      "lng": -120.46872,
+      "osrmMinutes": 169.2,
+      "osrmMiles": 132.5,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "JS Burres Park (John Day River)"
+    },
+    {
+      "name": "stinson-flat-wdfw",
+      "lat": 45.92419,
+      "lng": -121.11026,
+      "osrmMinutes": 169.7,
+      "osrmMiles": 114.8,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Leidl, Leidl N, Stinson Flat, and Spring Creek (Klickitat)"
+    },
+    {
+      "name": "biglow-canyon-shore",
+      "lat": 45.7,
+      "lng": -120.55,
+      "osrmMinutes": 169.7,
+      "osrmMiles": 132.1,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Biglow Canyon River Access (U.S. Army Corps of Engineers)"
+    },
+    {
+      "name": "cottonwood-canyon-state-park",
+      "lat": 45.4793,
+      "lng": -120.4658,
+      "osrmMinutes": 170.9,
+      "osrmMiles": 132.6,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Cottonwood Canyon State Park"
+    },
+    {
+      "name": "smock-prairie-reservoir",
+      "lat": 45.258,
+      "lng": -121.318,
+      "osrmMinutes": 177,
+      "osrmMiles": 97.1,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Smock Prairie Reservoir"
+    },
+    {
+      "name": "brooks-memorial-state-park",
+      "lat": 45.9488,
+      "lng": -120.9225,
+      "osrmMinutes": 178.3,
+      "osrmMiles": 133.2,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Brooks Memorial State Park"
+    },
+    {
+      "name": "roosevelt-park",
+      "lat": 45.7369,
+      "lng": -120.2233,
+      "osrmMinutes": 180.9,
+      "osrmMiles": 141.6,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Roosevelt Park (State Route 14)"
+    },
+    {
+      "name": "rock-creek-park-wa14",
+      "lat": 45.7152,
+      "lng": -120.453,
+      "osrmMinutes": 197.4,
+      "osrmMiles": 138.8,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Rock Creek Park (State Route 14, Roosevelt)"
+    },
+    {
+      "name": "threemile-canyon-park-or",
+      "lat": 45.8091,
+      "lng": -119.9562,
+      "osrmMinutes": 194.9,
+      "osrmMiles": 170.1,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Threemile Canyon Park (Boardman)"
+    },
+    {
+      "name": "crow-butte-park-wa",
+      "lat": 45.8404,
+      "lng": -119.8669,
+      "osrmMinutes": 189.7,
+      "osrmMiles": 160.6,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Crow Butte Park (State Route 14)"
+    }
+  ],
+  "boatLaunchChecklist": [
+    {
+      "launch": "LePage Park boat ramp (Sherman County, OR)",
+      "northSide": "Ends immediately against Interstate 84 bridge riprap and piers; no public casting bench.",
+      "southSide": "Open mowed lawn and rocky point south of the courtesy docks and north of the buoyed swim cove (columbia-lepage-park-bank, active)."
+    },
+    {
+      "launch": "Railroad Island Park boat ramp (Klickitat County, WA)",
+      "northSide": "Open rocky-gravel shoreline immediately north of the ramp and vault toilet lot (columbia-railroad-island-park-bank, active).",
+      "southSide": "Undeveloped dry rock peninsula across the sheltered slough from the courtesy dock; accessible around the launch basin."
+    },
+    {
+      "launch": "Heritage Landing boat ramp (Wasco County, OR)",
+      "northSide": "Open gravel pad used directly for boat-trailer and vehicle staging beside the launch apron; needs confirmation of signed bank casting clear of staging.",
+      "southSide": "Dense riparian tree canopy hides the shoreline bank (deschutes-heritage-landing-west-bank, inactive)."
+    },
+    {
+      "launch": "Port of The Dalles boat ramp and marina (Wasco County, OR)",
+      "westSide": "Marina floats and rock breakwater obstruct recreational bank casting.",
+      "eastSide": "Adjoins existing columbia-the-dalles-riverfront-park-bank (already mapped)."
+    }
+  ],
+  "limitations": [
+    "Oregon Secretary of State administrative rules returned a bot-verification gate to automated fetches and were omitted from source citations.",
+    "Older Washington Department of Fish and Wildlife Shore Fishing Sites query paths under MapServices/ShoreFishingSites return 404 errors; all citations use the live FP_FishMaps/ShoreFishingSites service.",
+    "U.S. Army Corps of Engineers corpslakes status pages summarize project-level area openness without distinguishing treaty fishing platforms from public shore-casting stretches at Cliffs Park.",
+    "All 43 screened entries were queried directly against the non-live Open Source Routing Machine routing API from Vancouver, Washington city center (45.6387, -122.6615) on December 28, 2026."
+  ],
+  "searchPasses": {
+    "pass1AgencyAndGisInventories": [
+      "Washington Department of Fish and Wildlife Water Access Sites (LocatorsWM MapServer layer 10, 9 Klickitat envelope records)",
+      "Washington Department of Fish and Wildlife Shore Fishing Sites (FP_FishMaps ShoreFishingSites MapServer layer 0, 0 eastern Gorge records)",
+      "Washington Department of Fish and Wildlife 2025-2026 Fish Plants Socrata feed (80 Klickitat County rows, including 4 Little Klickitat River releases)",
+      "Oregon State Marine Board Boating Access Sites (Boating_Access_Sites_OA FeatureServer layer 0, 32 eastern Gorge records)",
+      "Oregon Department of Fish and Wildlife 2026-2027 trout stocking schedule print page"
+    ],
+    "pass2OperatorAndLocalInventories": [
+      "U.S. Army Corps of Engineers Portland District Columbia River Recreation page and live corpslakes status pages (John Day G208480 and The Dalles G204400)",
+      "Oregon Parks and Recreation Department Deschutes River State Recreation Area and Heritage Landing profile",
+      "Washington State Parks Klickitat State Park Trail and Fisher Hill Wildlife Area Unit pages",
+      "City of Goldendale City Parks page and Sherman County Parks page",
+      "Bureau of Indian Affairs Northwest Region treaty fishing site context and prior data/coverage-audit.json open, excluded, outside-range, and unresolved entries"
+    ],
+    "reconciliationSummary": "Cross-checking Pass 1 state Geographic Information System and stocking feeds against Pass 2 federal, state, municipal, and prior audit records reconciled 43 screened entries (18 inside 150 minutes and 25 outside 150 minutes or boat-in only), updated 14 existing audit rows in place without duplicating them, resolved 3 prior The Wall entries into 1 added listing and 2 duplicates, and added 6 new catalog spots."
+  },
+  "auditTotalsAfterUpdate": {
+    "totalRecords": 1635,
+    "added": 592,
+    "existing": 168,
+    "excluded": 413,
+    "deferred": 152,
+    "outside-range": 180,
+    "unresolved": 104,
+    "duplicate": 26
+  }
+}

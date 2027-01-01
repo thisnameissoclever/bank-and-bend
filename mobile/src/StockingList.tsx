@@ -9,6 +9,7 @@ type Props = {
   spots: Spot[];
   weights: ScoreWeights;
   day: string;
+  nowMs?: number;
   options: StockingOptions;
   onSpot: (spot: Spot) => void;
   onHistory: (spot: Spot) => void;
@@ -17,14 +18,15 @@ type Props = {
   highlightedId: string | null;
 };
 
-export function StockingList({spots, weights, day, options, onSpot, onHistory, travelLabel, onShowMap, highlightedId}: Props) {
+export function StockingList({spots, weights, day, nowMs, options, onSpot, onHistory, travelLabel, onShowMap, highlightedId}: Props) {
   return (
     <FlatList
       data={spots}
+      extraData={nowMs}
       keyExtractor={(spot) => spot.id}
       contentContainerStyle={s.list}
       renderItem={({item}) => (
-        <StockingCard spot={item} weights={weights} day={day} options={options}
+        <StockingCard spot={item} weights={weights} day={day} nowMs={nowMs} options={options}
           onSpot={onSpot} onHistory={onHistory} onShowMap={onShowMap}
           highlighted={item.id === highlightedId} travelLabel={travelLabel?.(item)} />
       )}

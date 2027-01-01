@@ -4,8 +4,8 @@
   ],
   "git": {
     "deploymentEnabled": {
-      "migrate-supabase": false,
-      "twt3/stocking-display": false
+      "**": false,
+      "main": true
     }
   },
   "crons": [
@@ -14,5 +14,6 @@
       "schedule": "15 14 * * *"
     }
   ],
+  "installCommand": "pnpm --filter bank-and-bend... install --frozen-lockfile",
   "ignoreCommand": "node scripts/ignore-website-build.mjs"
 }

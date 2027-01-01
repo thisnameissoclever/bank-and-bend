@@ -1,0 +1,2252 @@
+{
+  "checkedAt": "2026-12-31",
+  "nextReviewAt": "2027-01-07",
+  "baselineCommit": "34a15ba033e24db718448460855ff551513329ef",
+  "source": "docs/research/2026-12-31-stocking-schedule-correction.md",
+  "scheduleWindows": {
+    "odfw2027UniqueRows": 1019,
+    "capped": false,
+    "method": "Five uncapped 2027 windows: 2027-01-01 to 2027-03-15, 2027-03-16 to 2027-04-30, 2027-05-01 to 2027-06-15, 2027-06-16 to 2027-08-31, and 2027-09-01 to 2027-12-31. Monthly windows miss the July 26 to August 6 Three Creeks Lake row, which is outside the catalog."
+  },
+  "correctedPlans": [
+    {
+      "waterbody": "Cape Meares Lake",
+      "accessIds": [
+        "cape-meares-lake-bayocean-fishing-dock",
+        "cape-meares-lake-bayocean-roadside-bank"
+      ],
+      "office": "Northwest / Tillamook",
+      "changes": [
+        {
+          "from": "2027-03-08",
+          "to": "2027-03-15",
+          "through": "2027-03-19",
+          "quantity": 3000
+        },
+        {
+          "from": "2027-04-19",
+          "to": "2027-04-12",
+          "through": "2027-04-16",
+          "quantity": 3000
+        },
+        {
+          "from": "2027-05-03",
+          "to": "2027-04-26",
+          "through": "2027-04-30",
+          "quantity": 2000,
+          "previousQuantity": 2250
+        },
+        {
+          "from": "2027-05-24",
+          "to": "2027-05-31",
+          "through": "2027-06-04",
+          "quantity": 3500
+        }
+      ]
+    },
+    {
+      "waterbody": "Cullaby Lake",
+      "accessIds": [
+        "cullaby-lake-county-park-bank",
+        "cullaby-lake-carnahan-park-bank"
+      ],
+      "office": "Northwest / Tillamook",
+      "changes": [
+        {
+          "from": "2027-03-08",
+          "to": "2027-03-15",
+          "through": "2027-03-19",
+          "quantity": 1000
+        }
+      ]
+    },
+    {
+      "waterbody": "Vernonia Lake",
+      "accessIds": [
+        "vernonia-lake"
+      ],
+      "office": "Northwest / Tillamook",
+      "changes": [
+        {
+          "from": "2027-03-08",
+          "to": "2027-03-15",
+          "through": "2027-03-19",
+          "quantity": 2500
+        }
+      ]
+    },
+    {
+      "waterbody": "Coffenbury Lake",
+      "accessIds": [
+        "coffenbury-lake-north-ramp-bank",
+        "coffenbury-lake-south-picnic-bank"
+      ],
+      "office": "Northwest / Tillamook",
+      "changes": [
+        {
+          "from": "2027-03-08",
+          "to": "2027-03-15",
+          "through": "2027-03-19",
+          "quantity": 2200
+        },
+        {
+          "from": "2027-03-22",
+          "to": "2027-03-29",
+          "through": "2027-04-02",
+          "quantity": 1750
+        },
+        {
+          "from": "2027-05-24",
+          "to": "2027-05-31",
+          "through": "2027-06-04",
+          "quantity": 3000
+        }
+      ]
+    },
+    {
+      "waterbody": "Lost Lake (Clatsop)",
+      "accessIds": [
+        "lost-lake-clatsop-east-inlet-bank"
+      ],
+      "office": "Northwest / Tillamook",
+      "changes": [
+        {
+          "from": "2027-03-22",
+          "to": "2027-03-29",
+          "through": "2027-04-02",
+          "quantity": 2700
+        },
+        {
+          "from": "2027-04-19",
+          "to": "2027-04-12",
+          "through": "2027-04-16",
+          "quantity": 3000
+        },
+        {
+          "from": "2027-05-24",
+          "to": "2027-05-31",
+          "through": "2027-06-04",
+          "quantity": 1500
+        }
+      ]
+    },
+    {
+      "waterbody": "Loren's Pond",
+      "accessIds": [
+        "lorens-pond-east-fishing-pad"
+      ],
+      "office": "Northwest / Tillamook",
+      "changes": [
+        {
+          "from": "2027-04-19",
+          "to": "2027-04-12",
+          "through": "2027-04-16",
+          "quantity": 1500
+        }
+      ]
+    },
+    {
+      "waterbody": "Nedonna Pond",
+      "accessIds": [
+        "nedonna-pond-west-side-bank"
+      ],
+      "office": "Northwest / Tillamook",
+      "changes": [
+        {
+          "from": "2027-04-19",
+          "to": "2027-04-12",
+          "through": "2027-04-16",
+          "quantity": 300
+        },
+        {
+          "from": "2027-05-24",
+          "to": "2027-05-31",
+          "through": "2027-06-04",
+          "quantity": 500
+        }
+      ]
+    },
+    {
+      "waterbody": "Town Lake, Tillamook County",
+      "accessIds": [
+        "town-lake-tillamook-fishing-dock"
+      ],
+      "office": "Northwest / Tillamook",
+      "changes": [
+        {
+          "from": "2027-05-03",
+          "to": "2027-04-26",
+          "through": "2027-04-30",
+          "quantity": 1200,
+          "previousQuantity": 950
+        },
+        {
+          "from": "2027-05-24",
+          "to": "2027-05-31",
+          "through": "2027-06-04",
+          "quantity": 1250
+        }
+      ]
+    },
+    {
+      "waterbody": "Sunset Lake (North Coast Range)",
+      "accessIds": [
+        "sunset-lake-clatsop-park-bank"
+      ],
+      "office": "Northwest / Tillamook",
+      "changes": [
+        {
+          "from": "2027-03-29",
+          "to": "2027-03-15",
+          "through": "2027-03-19",
+          "quantity": 1000
+        },
+        {
+          "from": "2027-04-19",
+          "to": "2027-04-12",
+          "through": "2027-04-16",
+          "quantity": 1000
+        }
+      ]
+    },
+    {
+      "waterbody": "Lake Lytle",
+      "accessIds": [
+        "lake-lytle-highway-fishing-deck",
+        "lake-lytle-12th-avenue-north-shore"
+      ],
+      "office": "Northwest / Tillamook",
+      "changes": [
+        {
+          "from": "2027-04-19",
+          "to": "2027-04-12",
+          "through": "2027-04-16",
+          "quantity": 2000
+        }
+      ]
+    }
+  ],
+  "retainedEarlierDates": [
+    "indian-springs-trout-farm",
+    "ofc-big-little-tree-lakes",
+    "ofc-blue-den-lake-pond",
+    "ofc-brookside-inn-pond",
+    "ofc-burdick-pond",
+    "ofc-crabtree-creek-pond",
+    "ofc-hartland-lake",
+    "ofc-highland-ponds",
+    "ofc-howell-ponds",
+    "ofc-north-santiam-pond",
+    "ofc-rainier-lakes-pond",
+    "ofc-schmadeke-pond",
+    "ofc-summerlin-ponds",
+    "ofc-tom-molly-ponds",
+    "ofc-twin-oaks-pond"
+  ],
+  "unappliedOutsideCatalog": [
+    {
+      "waterbody": "Island Lake (Kitsap)",
+      "date": "2026-12-31",
+      "species": "cutthroat trout",
+      "quantity": 207,
+      "reason": "The catchable table lists this Kitsap County plant. The mapped Island Lake is in Mason County, and the Kitsap park is outside the maintained range."
+    }
+  ],
+  "dispositions": [
+    {
+      "id": "adair-pond-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "alder-lake-rocky-point-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "alder-lake-sunny-beach-point-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "alton-baker-canal-eastgate-woodlands-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "alton-baker-midpoint-pond-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "american-lake-harry-todd-pier",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "american-lake-park-north-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "american-lake-wdfw-south-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "ashes-lake-culvert-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "aumsville-ponds-young-lake-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "battle-ground-lake",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "benson-lake-west-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "bethany-lake",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "big-cliff-reservoir-hand-launch-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "big-mosquito-lake-boating-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "bikini-pond-mayer-state-park-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "black-lake-grocery",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "black-lake-guerin-park-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "black-lake-ilwaco-dock",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "black-lake-kenneydell-park-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "black-lake-mt-hood-campground-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "black-lake-thurston-wdfw-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "blue-lake-regional-park",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "bluegill-lake-cascades-gateway-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "bond-butte-pond-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "brooks-slough-refuge-pump-pond",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "cape-meares-lake-bayocean-fishing-dock",
+      "disposition": "changed",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later ODFW 2027 Tillamook schedule moved one or more planned weeks or counts. Historical 2026 events stay."
+    },
+    {
+      "id": "cape-meares-lake-bayocean-roadside-bank",
+      "disposition": "changed",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later ODFW 2027 Tillamook schedule moved one or more planned weeks or counts. Historical 2026 events stay."
+    },
+    {
+      "id": "carlisle-lake-onalaska",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "chambers-lake-chehalis-western-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "cheadle-lake-main-park-fishing-access",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "clear-lake-hood-day-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "clear-lake-thurston-wdfw-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "coffenbury-lake-north-ramp-bank",
+      "disposition": "changed",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later ODFW 2027 Tillamook schedule moved one or more planned weeks or counts. Historical 2026 events stay."
+    },
+    {
+      "id": "coffenbury-lake-south-picnic-bank",
+      "disposition": "changed",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later ODFW 2027 Tillamook schedule moved one or more planned weeks or counts. Historical 2026 events stay."
+    },
+    {
+      "id": "coldwater-lake-designated-shore",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "columbus-park",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "commonwealth-lake",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "crabapple-lake-fort-stevens-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "cullaby-lake-carnahan-park-bank",
+      "disposition": "changed",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later ODFW 2027 Tillamook schedule moved one or more planned weeks or counts. Historical 2026 events stay."
+    },
+    {
+      "id": "cullaby-lake-county-park-bank",
+      "disposition": "changed",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later ODFW 2027 Tillamook schedule moved one or more planned weeks or counts. Historical 2026 events stay."
+    },
+    {
+      "id": "deep-lake-millersylvania-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "detroit-lake-flats-day-use-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "detroit-lake-hoover-campground-pier",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "detroit-lake-mongold-day-use-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "detroit-lake-santiam-flats-campground-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "detroit-lake-state-park-dock",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "detroit-lake-upper-arm-day-use-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "devils-lake-d-river-paddle-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "devils-lake-east-day-use-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "devils-lake-holmes-road-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "devils-lake-regatta-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "devils-lake-sandpoint-park-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "devils-lake-west-campground-dock",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "dexter-reservoir-lowell-park-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "dexter-reservoir-state-park-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "dorman-pond",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "drano-county-launch-shore",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "drano-lake-hatchery-road-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "east-pond-klineline",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "east-salish-pond-north-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "edgewater-park-steilacoom-lake-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "ee-wilson-pond-south-pier",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "fairview-lakeshore-platform",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "fall-creek-north-shore-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "fall-creek-winberry-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "faraday-lake-north-shore",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "fern-ridge-coyote-creek-access",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "fern-ridge-orchard-point-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "fern-ridge-perkins-peninsula-pier",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "fern-ridge-zumwalt-park-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "forlorn-lakes-campground-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "fort-borst-pond",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "foster-reservoir-calkins-park-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "foster-reservoir-gedney-creek-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "foster-reservoir-lewis-creek-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "foster-reservoir-shea-point-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "foster-reservoir-sunnyside-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "freeway-lakes-east-park-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "frog-lake-west-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "gilbert-river-big-eddy-fishing-pier",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "gillette-lake-pct-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "goose-lake-skamania-day-use-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "goose-lake-willamette-mission-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "greenleaf-lake-city-launch",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "hagg-a-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "hagg-c-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "hagg-dam-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "hagg-elks-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "hagg-lake-sain-creek",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "haldeman-pond-south-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "hartman-pond-east-dock",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "hicks-lake-wanschers-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "hicks-lake-wdfw-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "hornings-hideout-trout",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "horseshoe-lake-woodland",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "horsethief-lake-day-use-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "huddleston-pond-willamina-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "icehouse-lake-roadside-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "indian-springs-trout-farm",
+      "disposition": "unresolved",
+      "checkedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31",
+      "note": "Operator hostnames do not resolve. ODFW still lists the U-Catch license and species. Stocking dates stay at the earlier check."
+    },
+    {
+      "id": "isabella-lake-wdfw-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "island-lake-mason-wdfw-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "kingsley-reservoir-day-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "klineline-pond",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "kress-lake",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "lacamas-lake-heritage-park",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "lacamas-leadbetter-launch-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "lake-harriet-day-use-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "lake-lawrence-county-shore",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "lake-lawrence-wdfw-west-ramp-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "lake-louise-104th-street-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "lake-lytle-12th-avenue-north-shore",
+      "disposition": "changed",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later ODFW 2027 Tillamook schedule moved one or more planned weeks or counts. Historical 2026 events stay."
+    },
+    {
+      "id": "lake-lytle-highway-fishing-deck",
+      "disposition": "changed",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later ODFW 2027 Tillamook schedule moved one or more planned weeks or counts. Historical 2026 events stay."
+    },
+    {
+      "id": "lake-sacajawea-longview",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "lake-sacajawea-south-hemlock-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "laurance-lake-kinnikinnick-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "lewis-clark-river-county-ramp-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "lewis-clark-river-north-netul-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "little-ash-lake-shore",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "little-klickitat-ekone-park-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "little-nestucca-refuge-highway-130-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "long-lake-thurston-wdfw-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "longs-pond-woodland-fishing-dock",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "lookout-point-meridian-park-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "lorens-pond-east-fishing-pad",
+      "disposition": "changed",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later ODFW 2027 Tillamook schedule moved one or more planned weeks or counts. Historical 2026 events stay."
+    },
+    {
+      "id": "lost-lake-clatsop-east-inlet-bank",
+      "disposition": "changed",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later ODFW 2027 Tillamook schedule moved one or more planned weeks or counts. Historical 2026 events stay."
+    },
+    {
+      "id": "lost-lake-hood-river-north-day-use-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "lost-lake-hood-river-usfs-shore",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "lower-twin-lake-shore",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "luckiamute-west-pond-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "maryhill-pond-state-park-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "mayfield-harmony-lakeside-guest-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "mayfield-ike-kinswa",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "mayfield-ike-kinswa-boat-launch-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "mayfield-lake-park-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "mayfield-lake-resort-guest-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "mayfield-mossyrock-hatchery-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "mcintosh-lake-wdfw-north-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "mcintosh-lake-yelm-tenino-south-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "merwin-cresap-bay-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "merwin-park-reservoir-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "merwin-speelyai-bay-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "merwin-yale-bridge-stairs-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "middle-fork-pond-hood-river-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "mineral-lake-lions-den-docks",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "mineral-lake-resort-docks",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "mineral-lake-wdfw-public-dock",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "minto-brown-oxbow-lot-3-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "mirror-lake-loop-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "mirror-pond-north-entry",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "mt-hood-pond-north-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "necanicum-klootchy-creek-park-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "necanicum-quatat-fishing-dock",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "nedonna-pond-west-side-bank",
+      "disposition": "changed",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later ODFW 2027 Tillamook schedule moved one or more planned weeks or counts. Historical 2026 events stay."
+    },
+    {
+      "id": "nestucca-bay-two-rivers-refuge-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "nestucca-raines-resort-fishing-dock",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "north-fork-reservoir-lower-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "north-santiam-stayton-riverfront-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "ofc-big-little-tree-lakes",
+      "disposition": "unresolved",
+      "checkedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31",
+      "note": "Club property page and FAQ list no dated batches. Member schedules remain unread. Stocking dates stay at the earlier check."
+    },
+    {
+      "id": "ofc-blue-den-lake-pond",
+      "disposition": "unresolved",
+      "checkedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31",
+      "note": "Club property page and FAQ list no dated batches. Member schedules remain unread. Stocking dates stay at the earlier check."
+    },
+    {
+      "id": "ofc-brookside-inn-pond",
+      "disposition": "unresolved",
+      "checkedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31",
+      "note": "Club property page and FAQ list no dated batches. Member schedules remain unread. Stocking dates stay at the earlier check."
+    },
+    {
+      "id": "ofc-burdick-pond",
+      "disposition": "unresolved",
+      "checkedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31",
+      "note": "Club property page and FAQ list no dated batches. Member schedules remain unread. Stocking dates stay at the earlier check."
+    },
+    {
+      "id": "ofc-crabtree-creek-pond",
+      "disposition": "unresolved",
+      "checkedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31",
+      "note": "Club property page and FAQ list no dated batches. Member schedules remain unread. Stocking dates stay at the earlier check."
+    },
+    {
+      "id": "ofc-hartland-lake",
+      "disposition": "unresolved",
+      "checkedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31",
+      "note": "Club property page and FAQ list no dated batches. Member schedules remain unread. Stocking dates stay at the earlier check."
+    },
+    {
+      "id": "ofc-highland-ponds",
+      "disposition": "unresolved",
+      "checkedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31",
+      "note": "Club property page and FAQ list no dated batches. Member schedules remain unread. Stocking dates stay at the earlier check."
+    },
+    {
+      "id": "ofc-howell-ponds",
+      "disposition": "unresolved",
+      "checkedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31",
+      "note": "Club property page and FAQ list no dated batches. Member schedules remain unread. Stocking dates stay at the earlier check."
+    },
+    {
+      "id": "ofc-north-santiam-pond",
+      "disposition": "unresolved",
+      "checkedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31",
+      "note": "Club property page and FAQ list no dated batches. Member schedules remain unread. Stocking dates stay at the earlier check."
+    },
+    {
+      "id": "ofc-rainier-lakes-pond",
+      "disposition": "unresolved",
+      "checkedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31",
+      "note": "Club property page and FAQ list no dated batches. Member schedules remain unread. Stocking dates stay at the earlier check."
+    },
+    {
+      "id": "ofc-schmadeke-pond",
+      "disposition": "unresolved",
+      "checkedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31",
+      "note": "Club property page and FAQ list no dated batches. Member schedules remain unread. Stocking dates stay at the earlier check."
+    },
+    {
+      "id": "ofc-summerlin-ponds",
+      "disposition": "unresolved",
+      "checkedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31",
+      "note": "Club property page and FAQ list no dated batches. Member schedules remain unread. Stocking dates stay at the earlier check."
+    },
+    {
+      "id": "ofc-tom-molly-ponds",
+      "disposition": "unresolved",
+      "checkedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31",
+      "note": "Club property page and FAQ list no dated batches. Member schedules remain unread. Stocking dates stay at the earlier check."
+    },
+    {
+      "id": "ofc-turner-lake",
+      "disposition": "unresolved",
+      "checkedAt": "2026-12-27",
+      "nextReviewAt": "2027-01-03",
+      "note": "Club property page and FAQ list no dated batches. Member schedules remain unread. Stocking dates stay at the earlier check."
+    },
+    {
+      "id": "ofc-twin-oaks-pond",
+      "disposition": "unresolved",
+      "checkedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31",
+      "note": "Club property page and FAQ list no dated batches. Member schedules remain unread. Stocking dates stay at the earlier check."
+    },
+    {
+      "id": "offut-lake-resort",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "offutt-lake-wdfw-public-ramp-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "or-alton-baker-canal-day-island-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "or-cove-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "or-culvert-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "or-delta-ponds-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "or-estacada-mciver-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "or-junction-city-pond-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "or-minto-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "or-mission-lake-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "or-oswego-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "or-promontory-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "or-silverton-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "or-timber-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "or-turner-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "or-walling-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "or-walter-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "or-wilsonville-pond-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "or-woodburn-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "pattison-lake-wdfw-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "placid-lake-indian-heaven-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "plummer-brick-wagner-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "plummer-lake-lewis-street-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "progress-lake",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "rainbow-trout-farm-sandy",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "rainy-lake-mt-hood-campground-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "riffe-lake-north-shore",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "riffe-lake-taidnapam-fishing-bridge",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "riffe-lake-taidnapam-north-fishing-trail",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "riffe-mossyrock-park-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "roaring-river-county-park-pond-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "rock-cove-fairgrounds-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "rock-creek-reservoir-wasco-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "round-lake-west-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "rowland-lake-north-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "rowland-lake-south-highway-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "saint-clair-lake-wdfw-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "saint-clair-lake-wdfw-east-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "salmon-shores",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "salmonberry-reservoir-st-helens-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "sauvie-little-mcnary",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "sauvie-mud-lake-trail-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "sauvie-steelman-west",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "sheridan-pond-south-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "silver-cove-resort",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "silver-lake-kerr-road-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "silver-lake-resort-docks",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "silver-lake-streeters-docks",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "simpson-park-pond-albany",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "skookumchuck-reservoir-vail-hike-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "skookumchuck-schaefer-county-park-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "small-fry-lake-promontory-youth-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "smith-bybee-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "smith-lake-clatsop-access-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "spearfish-lake-southwest-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "st-louis-ponds",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "sturgeon-lake-oak-island-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "summit-lake-thurston-wdfw-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "sunnyside-park-pond-sweet-home",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "sunset-lake-clatsop-park-bank",
+      "disposition": "changed",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later ODFW 2027 Tillamook schedule moved one or more planned weeks or counts. Historical 2026 events stay."
+    },
+    {
+      "id": "swift-eagle-cliff-bridge-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "swift-forest-camp-day-use-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "swift-power-canal-pier-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "swofford-pond-northeast-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "taylor-lake-wasco-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "thomas-lake-indian-heaven-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "tillamook-brad-dawson-tidewater-fishing-platform",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "timber-linn-lake-north-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "timothy-lake-cove-day-use-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "timothy-lake-meditation-point-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "timothy-lake-north-arm-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "timothy-lake-oak-fork-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "timothy-lake-pine-point-fishing-deck",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "timothy-lake-stone-creek-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "timothy-lake-west-shore-day-use-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "town-lake-tillamook-fishing-dock",
+      "disposition": "changed",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later ODFW 2027 Tillamook schedule moved one or more planned weeks or counts. Historical 2026 events stay."
+    },
+    {
+      "id": "trillium-lake-dam-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "trojan-pond",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "tunnel-lake-west-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "vance-creek-bowers-lake-park-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "vance-creek-inez-lake-park-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "vancouver-lake-flushing-channel-shore",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "vancouver-lake-regional-park-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "vancouver-lake-wdfw-south-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "vernonia-lake",
+      "disposition": "changed",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later ODFW 2027 Tillamook schedule moved one or more planned weeks or counts. Historical 2026 events stay."
+    },
+    {
+      "id": "wahtum-lake-usfs-campground-shore",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "wallace-pond-ray-road-north-pier",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "wallace-pond-toledo",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "wapato-lake-park-dock",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "ward-lake-wdfw-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "waughop-lake-fort-steilacoom-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "waverly-lake-park-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "west-salish-pond-northwest-platform",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "willamette-buena-vista-park-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "willamette-social-security-hole-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "wilson-mills-bridge-gravel-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "yale-beaver-bay-day-use-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "yale-cougar-park-peninsula-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "yale-park-south-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "yale-saddle-dam-bank",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    },
+    {
+      "id": "zeek-creek",
+      "disposition": "verified-unchanged",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07",
+      "note": "The later December 31 source sweep found no new completed delivery or plan change for this access."
+    }
+  ],
+  "remaining": [
+    {
+      "id": "indian-springs-trout-farm",
+      "blocker": "indianspringstroutfarm.com and www.indianspringstroutfarm.com fail domain lookup. No dated operator batches can be read.",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "id": "ofc-big-little-tree-lakes",
+      "blocker": "Club stocking schedules remain behind member login. Public pages list no dated batches.",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "id": "ofc-blue-den-lake-pond",
+      "blocker": "Club stocking schedules remain behind member login. Public pages list no dated batches.",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "id": "ofc-brookside-inn-pond",
+      "blocker": "Club stocking schedules remain behind member login. Public pages list no dated batches.",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "id": "ofc-burdick-pond",
+      "blocker": "Club stocking schedules remain behind member login. Public pages list no dated batches.",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "id": "ofc-crabtree-creek-pond",
+      "blocker": "Club stocking schedules remain behind member login. Public pages list no dated batches.",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "id": "ofc-hartland-lake",
+      "blocker": "Club stocking schedules remain behind member login. Public pages list no dated batches.",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "id": "ofc-highland-ponds",
+      "blocker": "Club stocking schedules remain behind member login. Public pages list no dated batches.",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "id": "ofc-howell-ponds",
+      "blocker": "Club stocking schedules remain behind member login. Public pages list no dated batches.",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "id": "ofc-north-santiam-pond",
+      "blocker": "Club stocking schedules remain behind member login. Public pages list no dated batches.",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "id": "ofc-rainier-lakes-pond",
+      "blocker": "Club stocking schedules remain behind member login. Public pages list no dated batches.",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "id": "ofc-schmadeke-pond",
+      "blocker": "Club stocking schedules remain behind member login. Public pages list no dated batches.",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "id": "ofc-summerlin-ponds",
+      "blocker": "Club stocking schedules remain behind member login. Public pages list no dated batches.",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "id": "ofc-tom-molly-ponds",
+      "blocker": "Club stocking schedules remain behind member login. Public pages list no dated batches.",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "id": "ofc-twin-oaks-pond",
+      "blocker": "Club stocking schedules remain behind member login. Public pages list no dated batches.",
+      "nextReviewAt": "2026-12-31"
+    }
+  ]
+}

@@ -6,9 +6,10 @@ import {stockingRecency, stockingSummary, type StockingOptions} from '@bank-and-
 import {Icon} from './ExploreIcons';
 import {s} from './explore-styles';
 
-export function SpotPreview({spot, weights, onSpot, travelLabel, stocking}: {
+export function SpotPreview({spot, weights, onSpot, travelLabel, stocking, nowMs}: {
   spot: Spot;
   weights: ScoreWeights;
+  nowMs?: number;
   onSpot: (spot: Spot) => void;
   travelLabel?: string;
   stocking?: {options: StockingOptions; day: string};
@@ -17,7 +18,7 @@ export function SpotPreview({spot, weights, onSpot, travelLabel, stocking}: {
   const fit = overall(spot, weights);
   const season = seasonAssessment(spot).score;
   const month = MONTH_LABELS[Number(pacificDate().slice(5, 7)) - 1] ?? 'Current';
-  const availability = availabilityFor(spot, stocking?.day);
+  const availability = availabilityFor(spot, nowMs);
   const walk = spot.walk.minutes;
   const summary = stocking ? stockingSummary(spot.stocking, stocking.options, stocking.day, spot.state) : null;
   return (

@@ -2,9 +2,10 @@
 title: Research updates
 type: guide
 created: 2026-11-02
-updated: 2026-12-25
+updated: 2026-12-30
 sources:
   - code: scripts/apply-availability.mjs
+  - code: scripts/publish-research.ts
   - code: scripts/availability-maintenance.ts
   - code: scripts/check-review-backlog.ts
   - code: app/api/availability
@@ -25,9 +26,9 @@ The public corpus lives in `data/spots.json`; related coverage and access audits
 5. Current-season prospects combine present fishing opportunity and useful keeper size. Monthly profiles follow Pacific dates automatically. A recent override requires score or explicit null, from, through, checkedAt, sourceIds and a concise reason. Do not extend an expired report without new evidence.
 6. Distinguish scheduled stocking from confirmed delivery. Update every access on the same lake, pond or reservoir and retain the historical records. Follow docs/STOCKING.md.
 7. Treat water quality separately from access. Missing testing is not an active advisory. An authority reporting no advisory differs from finding no advisory in searched notices. An expired notice alone does not establish clearance. Follow the dated advisory research for underlying monitoring queries when map interfaces fail.
-8. Reopen an inactive access only when dated evidence supports usable legal bank access and addresses the original obstacle. Clear obsolete inactiveFrom dates, preserve applicable future closures, and give the next review a sensible date. Otherwise state the exact obstacle. Shared writes require the current expected revision and readback verification. Reconcile newer data after a conflict.
+8. Reopen an inactive access when dated evidence supports usable legal bank access and addresses the original obstacle. For every deactivation, `reactivateAt` date, and closure schedule, start from its `internalNote` to check whether the closure still applies and remains accurate ([ADR 0028](adr/0028-timed-and-recurring-spot-deactivations.md)). Keep daily park hours such as dusk closures out of deactivation schedules. For a hold based on water levels alone, use earlier verified access evidence and check current rules and manager notices for any confirmed barrier. See [the high-water decision](adr/0012-no-automated-high-water-gate.md). Clear obsolete `inactiveFrom` and `reactivateAt` values, preserve applicable future or recurring closures, update `internalNote` on every remaining or new deactivation and schedule, and give the next review a sensible date. If an obstacle remains, state what it blocks and cite the evidence. Shared writes require the current expected revision and readback verification. Reconcile newer data after a conflict.
 9. Save new dates on every record whose sources this run swept, as the [freshness rules](DATA-MODEL.md#sources-dates-and-freshness) describe: in `data/spots.json`, and also in this run's proposal when the spot has a saved shared record. Append concise source and reasoning notes; preserve historical facts and anonymous firsthand observations.
-10. Set `CORPUS_DATE` in `lib/corpus-date.ts` to the research date. Run `pnpm test`, `pnpm typecheck`, and `pnpm build`, and work through the [checks before opening a pull request](METHODOLOGY.md#checks-before-opening-a-pull-request). Review the changed data, commit to the existing repository with `[skip ci]` at the end of the subject once the local checks pass, and verify Vercel's saved deployment. Reread changed research from the deployed corpus before reporting it live.
+10. Set `CORPUS_DATE` in `lib/corpus-date.ts` to the research date. Run `pnpm test`, `pnpm typecheck`, and `pnpm build`, and work through the [checks before opening a pull request](METHODOLOGY.md#checks-before-opening-a-pull-request). Review the changed data, commit to the existing repository with `[skip ci]` at the end of the subject once the local checks pass, then [publish the catalog](#publish-the-catalog) after merge. If the same update changes the website, confirm the new Vercel deployment before live verification.
 11. Apply this run's availability proposal, resolve each open earlier proposal as the [review backlog check](#review-backlog-check) describes, and run the check again. After research publication or availability application changes live spot data, run `npm run notifications:run` against the target database (or call `POST /api/notifications/run` with `CRON_SECRET`) so favorite notifications and silent phone catalog wakes fire for the published update. The update is finished only when the check exits 0. Otherwise report the update as unfinished and give each remaining item with its exact blocker.
 
 Score definitions and anchors are in lib/score-definitions.ts and docs/SCORING.md. Availability is independent of a suitability score. Privacy concerns observer sightlines and likely traffic at the specific fishing position, with physical spacing secondary. Never use traffic noise as a personal-space penalty.
@@ -35,6 +36,16 @@ Score definitions and anchors are in lib/score-definitions.ts and docs/SCORING.m
 Check boat launches and nearby banks when reviewing coverage. Evaluate separate access points individually. A public park address is insufficient when its shore is inaccessible. Give each missing pin and inactive record a specific, grammatical explanation.
 
 Keep weekly research schedules pointed at the authoritative deployment and use the operator procedure below for authorized shared writes. Change scheduled destinations only after the migration is verified. Report source-access failures precisely and leave unsupported changes unapplied.
+
+## Publish the catalog
+
+The updating agent owns publication and live verification. A research merge alone leaves the previous catalog online. Use a trusted checkout with the project credentials described in [credential storage](adr/0022-credential-storage.md). Keep the secret key in the operator environment.
+
+1. Fetch `origin/main` and check out the merged revision. Run `node --experimental-strip-types scripts/publish-research.ts`. Match the source commit, spot count, and digest to the intended update. The command reads the committed spot file, both audits, and the research date from main and checks that the mobile catalog reassembles.
+2. Run `node --experimental-strip-types scripts/publish-research.ts --apply` with `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_PROJECT_REF`, and `SUPABASE_SECRET_KEY` configured for the same project. It checks the existing revision before saving and reads back the result. An identical catalog keeps its revision.
+3. Run `node --experimental-strip-types scripts/publish-research.ts --verify` to compare the live research export and mobile list with main. Confirm the revision matches the saved result. Reread the changed records, check directions, and continue with availability proposals, notifications, and the backlog check in step 11.
+
+If main advances or another publisher wins, fetch and check the latest merge before repeating the procedure. After an uncertain write, read back the saved revision and digest before retrying. For a rollback, restore the last valid research through a reviewed commit on main and publish it as a new revision. Leave shared availability revisions and private records intact.
 
 ## Review backlog check
 
@@ -61,7 +72,7 @@ It exits 0 when nothing is listed and 1 while any item remains. It exits 2 when 
 
 A stocking, prospects, or coverage run that writes an availability proposal adds `proposals` to its kinds. A coverage run that writes none skips the check.
 
-> ⚠️ During a scheduled closure, `/api/corpus` shows the closure in place of the availability record and drops that record's `nextReviewAt`. The check then reads the date from `data/spots.json`, so run it from a checkout of current `main`.
+> ⚠️ During a fixed or recurring closure, `/api/corpus` shows the closure in place of the availability record and drops that record's `nextReviewAt`. The check then reads the date from `data/spots.json`, so run it from a checkout of current `main`.
 
 Treat each listed item as open work for this run:
 
@@ -108,5 +119,5 @@ Each spot's `availability` in `data/spots.json` applies only while no shared rec
    node --experimental-strip-types scripts/apply-availability.mjs data/availability-proposals-YYYY-MM-DD.json --apply
    ```
 
-4. The command reads the proposal and access evidence from the current commit. It checks per-spot revisions against the database and commits all changes and their audit records together. An identical stored payload keeps its existing revision and audit history. A different payload at an unexpected revision rolls back the batch. Read the affected record, reconcile the proposal, and commit the correction before retrying. The proposal's `baseGlobalRevision` is a research reference.
+4. The command reads the proposal and access evidence from the current commit and checks that the spots match the published catalog. It checks per-spot revisions against the database and commits all changes and their audit records together. An identical stored payload keeps its existing revision and audit history. A different payload at an unexpected revision rolls back the batch. Read the affected record, reconcile the proposal, and commit the correction before retrying. The proposal's `baseGlobalRevision` is a research reference.
 5. After commit, read the saved revisions from the database. A PostgreSQL `DO` block returns no rows. Use a separate connector query or the trusted shell to read every affected row from `public.availability_overrides` with a `LEFT JOIN` to `public.availability_audit` on `spot_id`, `revision`, and `change_id` for the affected IDs. For each write, require a matching audit row, compare both payloads to the validated record, and check the actor and timestamp. For an identical record, verify the unchanged revision and payload even if no audit row exists. Record the saved revisions and verify them through `/api/availability`. Check effective availability, the closure reason, and directions on the deployed map. Report corpus publication and persisted availability separately. The proposal file and dry-run output record intent. The database readback establishes what was saved, and the deployed map establishes what visitors see.

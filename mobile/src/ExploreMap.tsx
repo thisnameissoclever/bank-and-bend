@@ -1,5 +1,6 @@
 import React, {useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
-import {PanResponder, Platform, Pressable, Text, View, useWindowDimensions, type GestureResponderEvent} from 'react-native';
+import {AppState, PanResponder, Platform, Pressable, Text, View, useWindowDimensions, type GestureResponderEvent} from 'react-native';
+import * as Location from 'expo-location';
 import type {StockingOptions} from '@bank-and-bend/core/stocking-view';
 import MapView, {Marker, PROVIDER_GOOGLE} from 'react-native-maps';
 import Constants from 'expo-constants';
@@ -22,6 +23,8 @@ import type {MapScoreSpacing} from './map-score-spacing';
 import {projectNative, type NativeProjection} from './map-projection';
 import {m} from './map-styles';
 import {Icon} from './ExploreIcons';
+import {LocationDot} from './LocationDot';
+import {createLocationDotWatch, type DotPosition} from './location-dot';
 import {driveRegion, fitResults, localRegion, nearbyRegion, nativeReachedTarget, resizeSelectedRegion, usefulSavedRegion, type CameraRequest} from './map-camera';
 
 const KEY = 'explore-map-region';
@@ -54,6 +57,8 @@ export function ExploreMap({
   locationRoute,
   satellite,
   scoreSpacing,
+  visible,
+  locationRevision,
 }: {
   spots: Spot[];
   weights: ScoreWeights;
@@ -70,6 +75,8 @@ export function ExploreMap({
   locationRoute: string;
   satellite: boolean;
   scoreSpacing: MapScoreSpacing;
+  visible: boolean;
+  locationRevision: number;
 }) {
   const configured = Boolean(
     Platform.OS === 'ios'
@@ -92,6 +99,28 @@ export function ExploreMap({
   if (route.current !== locationRoute) { route.current = locationRoute; locationEpoch.current++; }
   useEffect(() => () => { locationEpoch.current++; projectionEpoch.current++; }, []);
   const layers = mapLayers(configured, offline, nativeLoaded);
+  const [position, setPosition] = useState<DotPosition | null>(null);
+  const [locationAllowed, setLocationAllowed] = useState(false);
+  useEffect(() => {
+    const watcher = createLocationDotWatch({
+      permission: async () => (await Location.getForegroundPermissionsAsync()).granted,
+      watch: (onPosition, onError) => Location.watchPositionAsync(
+        {accuracy: Location.Accuracy.High, distanceInterval: 5, timeInterval: 5000, mayShowUserSettingsDialog: false},
+        fix => onPosition({lat: fix.coords.latitude, lng: fix.coords.longitude}, fix.timestamp),
+        onError,
+      ),
+      publish: setPosition,
+      publishPermission: setLocationAllowed,
+      now: Date.now,
+    });
+    const refresh = (state: string | null | undefined) => {
+      if (visible && state === 'active') void watcher.start(layers.native);
+      else watcher.stop();
+    };
+    refresh(AppState.currentState);
+    const listener = AppState.addEventListener('change', refresh);
+    return () => { listener.remove(); watcher.stop(); };
+  }, [visible, locationRevision, layers.native]);
   const nativeActive = useRef(layers.native);
   nativeActive.current = layers.native;
   const offlineRef = useRef(offline);
@@ -336,6 +365,8 @@ export function ExploreMap({
           provider={PROVIDER_GOOGLE}
           initialRegion={current.current}
           mapType={satellite ? 'satellite' : 'standard'}
+          showsUserLocation={layers.native && visible && locationAllowed}
+          showsMyLocationButton={false}
           moveOnMarkerPress={false}
           onTouchStart={startNativeTouch}
           onTouchMove={moveNativeTouch}
@@ -406,6 +437,11 @@ export function ExploreMap({
               </View>
             );
           })}
+          {position && (() => {
+            const p = project(position, region, size.width, size.height);
+            return pointInViewport(p, size.width, size.height) ?
+              <View pointerEvents="none" style={{position: 'absolute', left: p.x - 18, top: p.y - 18}}><LocationDot /></View> : null;
+          })()}
         </View>
       )}
       {spots.length > 0 && !hasVisibleSpots && <View pointerEvents="box-none" style={[m.restoreContainer, onClosePreview && m.restoreContainerPreview]}><Pressable style={m.restore} accessibilityRole="button" onPress={() => { pendingFocus.current = null; const next = fitResults(spots, size); if (next) { privateRegion.current = false; move(next); } }}><Text style={m.restoreText}>Zoom to spots</Text></Pressable></View>}

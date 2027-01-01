@@ -10,8 +10,11 @@ import {
   View,
 } from 'react-native';
 import {
+  activeRecurringClosureFor,
   availabilityFor,
   fitAssessment,
+  formatActiveSeasonalSummary,
+  formatTimedReopenSummary,
   mapsArea,
   navigationFor,
   type ScoreKey,
@@ -35,6 +38,7 @@ export function SpotDetails({
   account,
   allSpots,
   day,
+  nowMs,
   weights,
   offline,
   onClose,
@@ -48,6 +52,7 @@ export function SpotDetails({
   account?: MobileAccountRuntime;
   allSpots: Spot[];
   day: string;
+  nowMs?: number;
   weights: ScoreWeights;
   offline: boolean;
   onClose: () => void;
@@ -64,7 +69,13 @@ export function SpotDetails({
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const {columns: wide, compactTabs} = useResponsiveLayout();
   const {fontScale} = useWindowDimensions();
-  const availability = availabilityFor(spot),
+  const currentMs = nowMs ?? Date.now();
+  const availability = availabilityFor(spot, currentMs),
+    activeRecurring = activeRecurringClosureFor(spot, currentMs),
+    configuredRecurring = [...(spot.availability?.closureSchedules ?? []), ...(spot.recurringClosures ?? [])],
+    timedSummary = !availability.active && !activeRecurring
+      ? formatTimedReopenSummary(availability.reactivateAt, configuredRecurring, currentMs, day)
+      : null,
     fit = fitAssessment(spot, weights);
   const fitCapKey = fit.raw !== null && fit.raw > fit.cap ? `${fit.cap}:${fit.limitingFactor ?? ''}` : 'uncapped';
   const overviewSig = `${spot.id}\0${day}\0${wide}\0${fontScale}`;
@@ -112,8 +123,8 @@ export function SpotDetails({
     },
     [scroller, scoresSig],
   );
-  const parking = navigationFor(spot, 'parking'),
-    fishing = navigationFor(spot, 'fishing');
+  const parking = navigationFor(spot, 'parking', currentMs),
+    fishing = navigationFor(spot, 'fishing', currentMs);
   return (
     <View style={d.screen}>
       <View style={d.stickyTop}>
@@ -150,6 +161,12 @@ export function SpotDetails({
               : '  ·  Walk unverified'}
           </Text>
           {!availability.active && <Text style={d.paragraph}>{availability.reason}</Text>}
+          {activeRecurring && (
+            <Text style={d.text}>
+              Seasonal closure: {formatActiveSeasonalSummary(activeRecurring, day)}
+            </Text>
+          )}
+          {timedSummary && <Text style={d.text}>{timedSummary}</Text>}
           <View style={d.wrap}>
             <Pressable
               style={[d.button, d.actionRow]}
@@ -268,6 +285,7 @@ export function SpotDetails({
               spot={spot}
               allSpots={allSpots}
               day={day}
+              nowMs={currentMs}
               weights={weights}
               onScore={move}
               onSection={onOverviewSection}

@@ -15,7 +15,7 @@ verified_at: 4709dee
 
 The owner settled this on December 26, 2026, after testing the release build on a Pixel Tablet and a Pixel 11 Pro Fold. [[0007-notifications]](0007-notifications.md) records what the settings do.
 
-On December 27, the owner extended **Save changes** to cover map score spacing alongside refresh and notification choices on the [Settings page](0028-mobile-settings-and-drive-filter.md). Leaving with unsaved changes opens a prompt titled "Save changes before leaving?" with **Save changes**, **Discard**, and **Keep editing**.
+On December 27, the owner extended **Save changes** to cover map score spacing alongside refresh and notification choices on the [Settings page](0032-mobile-settings-and-drive-filter.md). Leaving with unsaved changes opens a prompt titled "Save changes before leaving?" with **Save changes**, **Discard**, and **Keep editing**.
 
 - Every way out goes through the prompt: the back control, the system back gesture, a tapped notification, and **Sign in**.
 - If a save fails, the prompt closes, the visitor stays on the screen, and the screen scrolls to the card that failed.

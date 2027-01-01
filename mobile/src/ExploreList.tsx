@@ -7,6 +7,7 @@ import {s} from './explore-styles';
 export function ExploreList({
   spots,
   weights,
+  nowMs,
   onSpot,
   travelLabel,
   onShowMap,
@@ -14,6 +15,7 @@ export function ExploreList({
 }: {
   spots: Spot[];
   weights: ScoreWeights;
+  nowMs?: number;
   onSpot: (spot: Spot) => void;
   travelLabel?: (spot: Spot) => string;
   onShowMap: (spot: Spot) => void;
@@ -22,10 +24,11 @@ export function ExploreList({
   return (
     <FlatList
       data={spots}
+      extraData={nowMs}
       keyExtractor={(spot) => spot.id}
       contentContainerStyle={s.list}
       renderItem={({item}) => (
-        <ExploreCard spot={item} weights={weights} onSpot={onSpot}
+        <ExploreCard spot={item} weights={weights} nowMs={nowMs} onSpot={onSpot}
           onShowMap={onShowMap} highlighted={item.id === highlightedId}
           travelLabel={travelLabel?.(item)} />
       )}

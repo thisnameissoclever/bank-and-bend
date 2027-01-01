@@ -8,6 +8,7 @@ import {s} from './explore-styles';
 export function ExploreCard({
   spot,
   weights,
+  nowMs,
   onSpot,
   travelLabel,
   onShowMap,
@@ -15,6 +16,7 @@ export function ExploreCard({
 }: {
   spot: Spot;
   weights: ScoreWeights;
+  nowMs?: number;
   onSpot: (spot: Spot) => void;
   travelLabel?: string;
   onShowMap: (spot: Spot) => void;
@@ -25,7 +27,7 @@ export function ExploreCard({
     season = seasonAssessment(spot).score;
   const month = MONTH_LABELS[Number(pacificDate().slice(5, 7)) - 1] ?? 'Current';
   const walk = spot.walk.minutes;
-  const availability = availabilityFor(spot);
+  const availability = availabilityFor(spot, nowMs);
   return (
     <View style={[s.card, highlighted && s.highlighted]}>
     <Pressable

@@ -88,6 +88,10 @@ test('rejects correctly tagged malformed list data', async () => {
   (list: any) => {list.spots[0].scheduledClosures = [null];},
   (list: any) => {list.spots[0].scheduledClosures = [{from:'2026-02-30',through:'2026-03-01',checkedAt:'2026-01-01',reason:'closed',sourceIds:[] }];},
   (list: any) => {list.spots[0].scheduledClosures = [{from:'2026-03-02',through:'2026-03-01',checkedAt:'2026-01-01',reason:'closed',sourceIds:[] }];},
+  (list: any) => {list.spots[0].recurringClosures = [{startMonthDay:'02-30',throughMonthDay:'03-01',checkedAt:'2026-01-01',reason:'closed'}];},
+  (list: any) => {list.spots[0].recurringClosures = [{startMonthDay:'10-01',throughMonthDay:'04-15',daysOfWeek:[7],checkedAt:'2026-01-01',reason:'closed'}];},
+  (list: any) => {list.availabilityRecords[spot.id] = {active:false,reason:'closed',checkedAt:'2026-01-01',reactivateAt:'not-a-date',sourceUrls:[]};},
+  (list: any) => {list.availabilityRecords[spot.id] = {active:false,reason:'closed',checkedAt:'2026-01-01',closureSchedules:[{startMonthDay:'13-01',throughMonthDay:'02-01',checkedAt:'2026-01-01',reason:'closed'}],sourceUrls:[]};},
   (list: any) => {list.spots[0].description = 'Injected';},
   (list: any) => {list.spots[0].accessAudit = {status:'supported'};},
   (list: any) => {list.spots[0].stocking = {events: [null]};},
@@ -345,4 +349,66 @@ test('clears unreachable after a later successful refresh', async () => {
  }});
  await cache.refresh(); assert.equal(cache.unreachable, true);
  await cache.refresh(); assert.equal(cache.status, 'unchanged'); assert.equal(cache.unreachable, false);
+});
+
+test('accepts floating weekday anchors in catalog and strips internalNote from list and shards', () => {
+ const withAnchor = createCatalogFiles({
+  ...input,
+  spots: [{
+   ...spot,
+   recurringClosures: [{
+    startAnchor: {month: 4, weekday: 6, occurrence: 4, offsetDays: -1},
+    throughAnchor: {month: 5, weekday: 1, occurrence: 'last', offsetDays: -3},
+    reason: 'Closed until Memorial Day weekend.',
+    checkedAt: '2026-12-29',
+    internalNote: 'SECRET_SPOT_RECURRING_NOTE',
+    sourceUrls: ['https://example.gov/park'],
+   }],
+  }],
+  availabilityRecords: {
+   [spot.id]: {
+    active: false,
+    reason: 'Closed for dock work.',
+    checkedAt: '2026-12-29',
+    reactivateAt: '2027-04-16T08:00-07:00',
+    internalNote: 'SECRET_AVAILABILITY_NOTE',
+    closureSchedules: [{
+     startMonthDay: '11-01',
+     throughMonthDay: '03-31',
+     reason: 'Winter closure.',
+     checkedAt: '2026-12-29',
+     internalNote: 'SECRET_SCHEDULE_NOTE',
+     sourceUrls: ['https://example.gov/winter'],
+    }],
+    sourceUrls: ['https://example.gov/dock'],
+    revision: 1,
+   },
+  },
+  availabilityRevision: 1,
+ });
+ assert.equal(withAnchor.list.body.includes('SECRET_'), false);
+ for (const shard of withAnchor.shards) {
+  assert.equal(shard.body.includes('SECRET_'), false);
+ }
+ const list = JSON.parse(withAnchor.list.body);
+ assert.deepEqual(list.spots[0].recurringClosures[0].startAnchor, {month: 4, weekday: 6, occurrence: 4, offsetDays: -1});
+ assert.equal('internalNote' in list.availabilityRecords[spot.id], false);
+ assert.equal('internalNote' in list.availabilityRecords[spot.id].closureSchedules[0], false);
+});
+
+test('rejects invalid floating weekday anchors in catalog validation', async () => {
+ for (const closure of [
+  {startMonthDay: '04-01', startAnchor: {month: 4, weekday: 6, occurrence: 4}, throughMonthDay: '05-01', checkedAt: '2026-12-29', reason: 'bad'},
+  {startAnchor: {month: 13, weekday: 6, occurrence: 4}, throughMonthDay: '05-01', checkedAt: '2026-12-29', reason: 'bad'},
+  {startAnchor: {month: 4, weekday: 6, occurrence: 4, offsetDays: 8}, throughMonthDay: '05-01', checkedAt: '2026-12-29', reason: 'bad'},
+  {startAnchor: {month: 4, weekday: 6, occurrence: 4}, throughMonthDay: '05-01', wrapsYear: 'yes', checkedAt: '2026-12-29', reason: 'bad'},
+ ]) {
+  const list = JSON.parse(seed.list.body);
+  list.spots[0].recurringClosures = [closure];
+  const body = JSON.stringify(list);
+  const tag = sha256(body);
+  const cache = await createCatalogCache({seed, hash: sha256, save: async () => {}, fetch: async () => reply(body, tag)});
+  await cache.refresh();
+  assert.equal(cache.status, 'refresh-error', JSON.stringify(closure));
+ }
 });

@@ -43,6 +43,7 @@ type Props = {
   onApply: (filters: FilterValues) => void;
   onClose: () => void;
   onClearOther?: () => void;
+  nowMs?: number;
 };
 
 export function Filters({
@@ -58,6 +59,7 @@ export function Filters({
   onClose,
   countFor,
   onClearOther,
+  nowMs,
 }: Props) {
   const {filterColumns: wide} = useResponsiveLayout();
   const [sliderDragging, setSliderDragging] = useState(false);
@@ -73,6 +75,7 @@ export function Filters({
     journal ?? favoritesJournal ?? {},
     weights,
     hasLocation && drive ? drive : () => null,
+    nowMs,
   ).length;
   const state = (
     <Choices

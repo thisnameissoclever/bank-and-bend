@@ -1,0 +1,712 @@
+{
+  "checkedAt": "2026-12-29",
+  "sourceRetrievalWindow": "2026-12-29",
+  "baselineCommit": "bbfa495",
+  "baselineLocations": 694,
+  "privateDataChanged": false,
+  "existingRecordsModified": 0,
+  "addedIds": [
+    "little-north-santiam-canyon-creek-bank",
+    "little-north-santiam-elkhorn-valley-bank",
+    "little-north-santiam-north-fork-park-bank",
+    "little-north-santiam-bear-creek-park-bank",
+    "little-north-santiam-salmon-falls-park-bank",
+    "north-santiam-hammond-park-bank",
+    "north-santiam-minto-county-park-bank",
+    "north-santiam-niagara-county-park-bank",
+    "big-cliff-reservoir-hand-launch-bank",
+    "detroit-lake-upper-arm-day-use-bank",
+    "detroit-lake-santiam-flats-campground-bank",
+    "breitenbush-river-humbug-campground-bank",
+    "foster-reservoir-shea-point-bank"
+  ],
+  "newLocations": 13,
+  "totalLocations": 707,
+  "newActiveLocations": 1,
+  "newInactiveLocations": 12,
+  "newSupportedAccesses": 1,
+  "newUnresolvedAccesses": 11,
+  "newBlockedAccesses": 1,
+  "countsByState": {
+    "WA": 253,
+    "OR": 454
+  },
+  "scope": "Santiam Canyon, Little North Santiam River, Breitenbush River, Detroit Lake, Big Cliff Reservoir, Foster Reservoir, Crabtree Creek, Thomas Creek, and Green Peter Reservoir corridor (Marion and Linn counties, Oregon) inside existing 43.8 to 48.0 north, 125.0 to 120.0 west bounds and the 150-minute non-live Open Source Routing Machine road screening limit.",
+  "routeMethod": "Non-live Open Source Routing Machine table API driving duration from Vancouver, Washington city center (45.6387, -122.6615) to each parking lot, boat ramp, trailhead, or candidate facility.",
+  "borderCheck": [
+    {
+      "name": "breitenbush-river-humbug-cg",
+      "lat": 44.77228,
+      "lng": -122.07855,
+      "mins": 146.2,
+      "mi": 110.1
+    },
+    {
+      "name": "boulder-creek-access",
+      "lat": 44.71,
+      "lng": -122.07,
+      "mins": 148.7,
+      "mi": 110
+    },
+    {
+      "name": "river-bend-county-park",
+      "lat": 44.40947,
+      "lng": -122.56721,
+      "mins": 150,
+      "mi": 113.8
+    },
+    {
+      "name": "piety-island-detroit",
+      "lat": 44.72223,
+      "lng": -122.16144,
+      "mins": 152.3,
+      "mi": 110.9
+    },
+    {
+      "name": "whispering-falls-campground",
+      "lat": 44.6883,
+      "lng": -122.01036,
+      "mins": 152.9,
+      "mi": 113.6
+    },
+    {
+      "name": "southshore-day-use-detroit",
+      "lat": 44.70764,
+      "lng": -122.17379,
+      "mins": 154,
+      "mi": 112.5
+    }
+  ],
+  "screenedCount": 55,
+  "screenedDispositionCounts": {
+    "excluded": 15,
+    "added": 13,
+    "duplicate": 1,
+    "unresolved": 3,
+    "outside-range": 23
+  },
+  "screenedCandidates": [
+    {
+      "name": "jordan-covered-bridge-thomas-creek",
+      "lat": 44.7565,
+      "lng": -122.7652,
+      "osrmMinutes": 98.8,
+      "osrmMiles": 73.7,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Jordan Covered Bridge (Thomas Creek)"
+    },
+    {
+      "name": "shimanek-covered-bridge-thomas-creek",
+      "lat": 44.7155,
+      "lng": -122.8013,
+      "osrmMinutes": 102.4,
+      "osrmMiles": 75.9,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Shimanek Covered Bridge (Thomas Creek)"
+    },
+    {
+      "name": "north-fork-park-marion",
+      "lat": 44.79745,
+      "lng": -122.56624,
+      "osrmMinutes": 104.2,
+      "osrmMiles": 80.2,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "little-north-santiam-north-fork-park-bank"
+    },
+    {
+      "name": "north-santiam-hammond-park",
+      "lat": 44.75567,
+      "lng": -122.47785,
+      "osrmMinutes": 107,
+      "osrmMiles": 85.1,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "north-santiam-hammond-park-bank"
+    },
+    {
+      "name": "mill-city-falls-park",
+      "lat": 44.75498,
+      "lng": -122.47669,
+      "osrmMinutes": 107.2,
+      "osrmMiles": 85.2,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Mill City Falls Park (North Santiam River)"
+    },
+    {
+      "name": "north-santiam-state-recreation-area",
+      "lat": 44.77289,
+      "lng": -122.56732,
+      "osrmMinutes": 107.6,
+      "osrmMiles": 82.5,
+      "within150Minutes": true,
+      "disposition": "duplicate",
+      "record": "North Santiam State Recreation Area (Oregon State Marine Board OBJECTID 1336)"
+    },
+    {
+      "name": "seventh-street-ramp-mill-city",
+      "lat": 44.75443,
+      "lng": -122.46805,
+      "osrmMinutes": 107.9,
+      "osrmMiles": 85.6,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "7th Street Ramp (Mill City, North Santiam River)"
+    },
+    {
+      "name": "hannah-covered-bridge-thomas-creek",
+      "lat": 44.7124,
+      "lng": -122.7189,
+      "osrmMinutes": 109.8,
+      "osrmMiles": 79.9,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Hannah Covered Bridge (Thomas Creek)"
+    },
+    {
+      "name": "minto-county-park-gates",
+      "lat": 44.75465,
+      "lng": -122.39639,
+      "osrmMinutes": 111.9,
+      "osrmMiles": 89.1,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "north-santiam-minto-county-park-bank"
+    },
+    {
+      "name": "niagara-county-park",
+      "lat": 44.75697,
+      "lng": -122.3309,
+      "osrmMinutes": 116.8,
+      "osrmMiles": 92.4,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "north-santiam-niagara-county-park-bank"
+    },
+    {
+      "name": "little-north-santiam-canyon-creek",
+      "lat": 44.80102,
+      "lng": -122.47892,
+      "osrmMinutes": 117,
+      "osrmMiles": 85.5,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "little-north-santiam-canyon-creek-bank"
+    },
+    {
+      "name": "bear-creek-campground-marion",
+      "lat": 44.80064,
+      "lng": -122.46949,
+      "osrmMinutes": 118.2,
+      "osrmMiles": 85.9,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "little-north-santiam-bear-creek-park-bank"
+    },
+    {
+      "name": "larwood-wayside-park",
+      "lat": 44.6304,
+      "lng": -122.74059,
+      "osrmMinutes": 119.9,
+      "osrmMiles": 84.1,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Larwood Wayside Park (Crabtree Creek)"
+    },
+    {
+      "name": "big-cliff-lower-putin",
+      "lat": 44.7535,
+      "lng": -122.29,
+      "osrmMinutes": 120.1,
+      "osrmMiles": 94.6,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Big Cliff - Lower put-in (North Santiam River)"
+    },
+    {
+      "name": "little-north-santiam-elkhorn-valley",
+      "lat": 44.79907,
+      "lng": -122.45444,
+      "osrmMinutes": 120.2,
+      "osrmMiles": 86.7,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "little-north-santiam-elkhorn-valley-bank"
+    },
+    {
+      "name": "big-cliff-reservoir-hand-launch",
+      "lat": 44.7311,
+      "lng": -122.26288,
+      "osrmMinutes": 124.3,
+      "osrmMiles": 96.8,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "big-cliff-reservoir-hand-launch-bank"
+    },
+    {
+      "name": "concrete-bridge-crabtree-creek",
+      "lat": 44.59877,
+      "lng": -122.68728,
+      "osrmMinutes": 128.3,
+      "osrmMiles": 88.7,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Concrete Bridge Locked Gate (Crabtree Creek)"
+    },
+    {
+      "name": "salmon-falls-park-marion",
+      "lat": 44.83264,
+      "lng": -122.3687,
+      "osrmMinutes": 132.9,
+      "osrmMiles": 92.2,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "little-north-santiam-salmon-falls-park-bank"
+    },
+    {
+      "name": "sankey-park-ames-creek",
+      "lat": 44.3958,
+      "lng": -122.7255,
+      "osrmMinutes": 135.8,
+      "osrmMiles": 104.9,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Sankey Park (Ames Creek, Sweet Home)"
+    },
+    {
+      "name": "thomas-creek-rm27",
+      "lat": 44.703,
+      "lng": -122.566,
+      "osrmMinutes": 137.6,
+      "osrmMiles": 85,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Thomas Creek (River Mile 27)"
+    },
+    {
+      "name": "detroit-lake-marina",
+      "lat": 44.73853,
+      "lng": -122.15141,
+      "osrmMinutes": 138.2,
+      "osrmMiles": 105.6,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Detroit Lake Marina"
+    },
+    {
+      "name": "kanes-marina-detroit",
+      "lat": 44.73552,
+      "lng": -122.15706,
+      "osrmMinutes": 138.7,
+      "osrmMiles": 105.5,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Kanes Marina"
+    },
+    {
+      "name": "edgewater-county-marina",
+      "lat": 44.40981,
+      "lng": -122.66418,
+      "osrmMinutes": 139.6,
+      "osrmMiles": 107.9,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Edgewater County Marina"
+    },
+    {
+      "name": "foster-reservoir-shea-point",
+      "lat": 44.41057,
+      "lng": -122.65345,
+      "osrmMinutes": 140.2,
+      "osrmMiles": 108.4,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "foster-reservoir-shea-point-bank"
+    },
+    {
+      "name": "sardine-creek-putin",
+      "lat": 44.766,
+      "lng": -122.265,
+      "osrmMinutes": 140.2,
+      "osrmMiles": 98.3,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Sardine Creek put-in (Sardine Creek)"
+    },
+    {
+      "name": "detroit-lake-upper-arm-day-use",
+      "lat": 44.74785,
+      "lng": -122.14242,
+      "osrmMinutes": 140.4,
+      "osrmMiles": 106.5,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "detroit-lake-upper-arm-day-use-bank"
+    },
+    {
+      "name": "santiam-flats-campground",
+      "lat": 44.70998,
+      "lng": -122.1106,
+      "osrmMinutes": 142.4,
+      "osrmMiles": 108,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "detroit-lake-santiam-flats-campground-bank"
+    },
+    {
+      "name": "henline-creek-takeout",
+      "lat": 44.8407,
+      "lng": -122.337,
+      "osrmMinutes": 144.4,
+      "osrmMiles": 94.2,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Henline Creek Take-out (Henline Creek)"
+    },
+    {
+      "name": "breitenbush-river-humbug-cg",
+      "lat": 44.77228,
+      "lng": -122.07855,
+      "osrmMinutes": 146.2,
+      "osrmMiles": 110.1,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "breitenbush-river-humbug-campground-bank"
+    },
+    {
+      "name": "boulder-creek-access",
+      "lat": 44.71,
+      "lng": -122.07,
+      "osrmMinutes": 148.7,
+      "osrmMiles": 110,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Boulder Creek Access"
+    },
+    {
+      "name": "river-bend-county-park",
+      "lat": 44.40947,
+      "lng": -122.56721,
+      "osrmMinutes": 150,
+      "osrmMiles": 113.8,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "River Bend County Park"
+    },
+    {
+      "name": "piety-island-detroit",
+      "lat": 44.72223,
+      "lng": -122.16144,
+      "osrmMinutes": 152.3,
+      "osrmMiles": 110.9,
+      "within150Minutes": false,
+      "disposition": "excluded",
+      "record": "Piety Island Boat In Site"
+    },
+    {
+      "name": "whispering-falls-campground",
+      "lat": 44.6883,
+      "lng": -122.01036,
+      "osrmMinutes": 152.9,
+      "osrmMiles": 113.6,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Whispering Falls Campground (Upper North Santiam)"
+    },
+    {
+      "name": "cleator-bend-group-campground",
+      "lat": 44.77834,
+      "lng": -121.99914,
+      "osrmMinutes": 153.9,
+      "osrmMiles": 114.5,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Cleator Bend Group Campground (Breitenbush River)"
+    },
+    {
+      "name": "southshore-day-use-detroit",
+      "lat": 44.70764,
+      "lng": -122.17379,
+      "osrmMinutes": 154,
+      "osrmMiles": 112.5,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Southshore Day Use Area"
+    },
+    {
+      "name": "breitenbush-nf2231-bridge",
+      "lat": 44.7776,
+      "lng": -121.998,
+      "osrmMinutes": 154.1,
+      "osrmMiles": 114.6,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "NF 2231 Bridge"
+    },
+    {
+      "name": "cove-creek-campground",
+      "lat": 44.71399,
+      "lng": -122.15757,
+      "osrmMinutes": 154.5,
+      "osrmMiles": 112.1,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Cove Creek Campground"
+    },
+    {
+      "name": "breitenbush-campground",
+      "lat": 44.78141,
+      "lng": -121.99149,
+      "osrmMinutes": 154.7,
+      "osrmMiles": 115,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Breitenbush Campground (Willamette National Forest)"
+    },
+    {
+      "name": "cascadia-state-park",
+      "lat": 44.3963,
+      "lng": -122.4789,
+      "osrmMinutes": 155.4,
+      "osrmMiles": 118.6,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Cascadia State Park"
+    },
+    {
+      "name": "billings-park-green-peter",
+      "lat": 44.44948,
+      "lng": -122.54543,
+      "osrmMinutes": 156.7,
+      "osrmMiles": 115.6,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Billings Park (Green Peter Lake)"
+    },
+    {
+      "name": "south-santiam-canyon-creek",
+      "lat": 44.39706,
+      "lng": -122.44832,
+      "osrmMinutes": 157.6,
+      "osrmMiles": 120.2,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "South Santiam River Confluence Access"
+    },
+    {
+      "name": "below-green-peter-dam",
+      "lat": 44.44865,
+      "lng": -122.55047,
+      "osrmMinutes": 158.1,
+      "osrmMiles": 115.2,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Below Green Peter Dam"
+    },
+    {
+      "name": "riverside-campground-usfs",
+      "lat": 44.679,
+      "lng": -121.976,
+      "osrmMinutes": 165.2,
+      "osrmMiles": 117.4,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Riverside Campground (Upper North Santiam)"
+    },
+    {
+      "name": "marion-forks-campground",
+      "lat": 44.6115,
+      "lng": -121.9465,
+      "osrmMinutes": 166.1,
+      "osrmMiles": 121.7,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Marion Forks Campground (Upper North Santiam)"
+    },
+    {
+      "name": "thistle-creek-upper-ramp",
+      "lat": 44.48102,
+      "lng": -122.51699,
+      "osrmMinutes": 167.2,
+      "osrmMiles": 119.8,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Thistle Creek Upper Ramp"
+    },
+    {
+      "name": "dunlap-lake-willamette",
+      "lat": 44.8187,
+      "lng": -122.09581,
+      "osrmMinutes": 169,
+      "osrmMiles": 115.7,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Dunlap Lake (Willamette National Forest)"
+    },
+    {
+      "name": "upper-whitcomb-creek-park",
+      "lat": 44.49303,
+      "lng": -122.49004,
+      "osrmMinutes": 170.8,
+      "osrmMiles": 121.7,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Upper Whitcomb Creek Park"
+    },
+    {
+      "name": "house-rock-campground",
+      "lat": 44.39288,
+      "lng": -122.24522,
+      "osrmMinutes": 176.8,
+      "osrmMiles": 131.9,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "House Rock Campground (Upper South Santiam)"
+    },
+    {
+      "name": "elk-lake-campground-willamette",
+      "lat": 44.82243,
+      "lng": -122.12783,
+      "osrmMinutes": 177,
+      "osrmMiles": 117.6,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Elk Lake Campground (Willamette National Forest)"
+    },
+    {
+      "name": "whitcomb-creek-county-park",
+      "lat": 44.47787,
+      "lng": -122.50709,
+      "osrmMinutes": 178.3,
+      "osrmMiles": 122.6,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Whitcomb Creek County Park"
+    },
+    {
+      "name": "mcdowell-creek-county-park",
+      "lat": 44.4682,
+      "lng": -122.675,
+      "osrmMinutes": 179.5,
+      "osrmMiles": 112.8,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "McDowell Creek County Park"
+    },
+    {
+      "name": "shady-cove-campground",
+      "lat": 44.84616,
+      "lng": -122.29914,
+      "osrmMinutes": 185.5,
+      "osrmMiles": 98.5,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Shady Cove Campground (Little North Santiam)"
+    },
+    {
+      "name": "three-pools-day-use",
+      "lat": 44.84048,
+      "lng": -122.31417,
+      "osrmMinutes": 185.5,
+      "osrmMiles": 98.5,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Three Pools Day Use Area (Little North Santiam)"
+    },
+    {
+      "name": "jawbone-flat-opal-creek",
+      "lat": 44.8494,
+      "lng": -122.227,
+      "osrmMinutes": 196,
+      "osrmMiles": 87.9,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Jawbone Flat and Opal Creek (Little North Santiam)"
+    },
+    {
+      "name": "quartzville-creek-nf11",
+      "lat": 44.5728,
+      "lng": -122.266,
+      "osrmMinutes": 210.1,
+      "osrmMiles": 120.8,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Quartzville Creek at NF 11 bridge"
+    }
+  ],
+  "boatLaunchChecklist": [
+    {
+      "launch": "Hammond Park (North Santiam River, Mill City, Marion County, OR)",
+      "northSide": "City of Mill City hand-carry launch downstream of the pedestrian footbridge; Oregon Parklands lists zero off-street parking spaces (added inactive as north-santiam-hammond-park-bank).",
+      "southSide": "Opposite Linn County bank already mapped as active supported listing north-santiam-kimmel-park-bank."
+    },
+    {
+      "launch": "7th Street Ramp (North Santiam River, Mill City, Marion County, OR)",
+      "northSide": "Residential street approach with no verified public lot or clear casting margin beside the boat launch chute (kept unresolved).",
+      "southSide": "Opposite Linn County park shoreline mapped under active supported listing north-santiam-kimmel-park-bank."
+    },
+    {
+      "launch": "Big Cliff Reservoir hand-carry launch (Marion County, OR)",
+      "northSide": "Hand-carry launch with zero trailered ramp lanes; Highway 22 hugs steep canyon walls above fluctuating pool levels (added inactive as big-cliff-reservoir-hand-launch-bank).",
+      "southSide": "Steep forested canyon shore without road access."
+    },
+    {
+      "launch": "Big Cliff - Lower put-in (North Santiam River, Marion County, OR)",
+      "northSide": "Steep gorge drop off Highway 22 with no listed owner or manager and closure extending 400 feet below Big Cliff Dam (kept unresolved).",
+      "southSide": "Steep canyon wall without public parking."
+    },
+    {
+      "launch": "Upper Arm Day Use Area (Detroit Lake, Marion County, OR)",
+      "northSide": "Paved U.S. Forest Service double parking loop off Forest Road 46; closed for 2026 season, opening spring 2027 (added inactive as detroit-lake-upper-arm-day-use-bank).",
+      "southSide": "Quiet Breitenbush Arm cove bed exposed on September 2023 drawdown imagery with no visible intact fishing pier."
+    },
+    {
+      "launch": "Foster Reservoir adjacent ramps (Gedney Creek, Lewis Creek, Calkins Park, and Sunnyside Park, Linn County, OR)",
+      "northSide": "Sunnyside Park stays open (active supported listing foster-reservoir-sunnyside-bank); Lewis Creek is inactive blocked (foster-reservoir-lewis-creek-bank) and Gedney Creek is inactive unresolved (foster-reservoir-gedney-creek-bank) due to low winter water.",
+      "southSide": "Calkins Park is inactive unresolved (foster-reservoir-calkins-park-bank) due to low winter water; Shea Point peninsula lot is added inactive (foster-reservoir-shea-point-bank) pending winter gate and drawdown footing confirmation."
+    },
+    {
+      "launch": "North Santiam State Recreation Area (Oregon State Marine Board OBJECTID 1336, Marion County, OR)",
+      "westSide": "Legacy Oregon Parks and Recreation Department record 22 meters from Marion County park lot already tracked under inactive unresolved listing north-santiam-county-park-bank.",
+      "eastSide": "Reconciled as duplicate of north-santiam-county-park-bank."
+    }
+  ],
+  "limitations": [
+    "Marion County legacy ASPX pages https://www.co.marion.or.us/PW/Parks/descriptions/Pages/default.aspx and individual descriptions/Pages/*.aspx returned HTTP 401 Unauthorized to automated fetches and were omitted from new citations; live alternatives used were Marion County Parks Hub pages (https://park-marioncounty.hub.arcgis.com/pages/...), Marion County Parks Public Access FeatureServer layer 1, and Oregon Parklands.",
+    "City page https://www.ci.mill-city.or.us/parks returned HTTP 403 Forbidden to automated fetches and was omitted from new citations; alternatives used were Oregon State Marine Board OBJECTID 174, 1232, and 109, Oregon Parklands OBJECTID 14254 and 14256, Oregon Department of Fish and Wildlife Willamette Zone rules, and Esri World Imagery.",
+    "Linn County pages https://linnparks.com/parks/larwood-wayside/ and https://linnparks.com/parks/river-bend/ redirected to https://www.linncountyor.gov/parksrec and returned HTTP 403 Forbidden to automated fetches; all were omitted from new citations and replaced by Oregon State Marine Board Boating Access Sites, Oregon Department of Fish and Wildlife Willamette Zone rules, Oregon Health Authority layers, and Esri World Imagery.",
+    "U.S. Army Corps of Engineers project pages (https://www.nwp.usace.army.mil/Locations/Willamette-Valley/Detroit/ and https://www.nwp.usace.army.mil/Missions/Recreation/Willamette-Valley/) and U.S. Forest Service Pacific Northwest Region recreation pages (upper-arm-day-use-area, santiam-flats-campground, and humbug-campground) responded HTTP 200 to a standard browser user agent and are cited directly; note that U.S. Forest Service EDW_RecreationOpportunities_01 openstatus disagreed with the live Upper Arm HTML page (closed for the 2026 season, opening spring 2027), so the live HTML closure governs.",
+    "The Oregon Department of Fish and Wildlife printable stocking schedule https://myodfw.com/fishing/species/trout/stocking-schedule-print returned HTTP 403 to bare script fetches and HTTP 200 to a standard browser user agent, confirming the exact 16 Detroit Reservoir rows, 20 Foster Reservoir rows, and zero Big Cliff rows; original verified baseline retrieval dates (December 21, 2026 and December 12, 2026) were preserved unchanged. The non-print query for BIG CLIFF across 2025 through 2027 also returned HTTP 200 with zero rows.",
+    "The live Oregon Health Authority harmful algae layer confirms active microcystin precautions at Detroit Lake (OBJECTID 84, 0.44 micrograms per liter, updated December 19, 2026) and the North Fork Santiam River from Bennett Dam to Big Cliff Reservoir (OBJECTID 131, 0.3 micrograms per liter, issued July 2, 2026), and non-detect status below human recreational guidelines at Foster Lake (OBJECTID 120, updated August 6, 2026) and Green Peter Lake (OBJECTID 121, updated August 6, 2026). The Oregon Health Authority fishadvisories.aspx web page omits the Detroit Reservoir fish-consumption advisory, and the 2027 Oregon Sport Fishing Regulations PDF documents it.",
+    "All 55 screened candidates were queried directly against the non-live Open Source Routing Machine table API from Vancouver, Washington city center (45.6387, -122.6615) on December 29, 2026."
+  ],
+  "searchPasses": {
+    "pass1AgencyAndGisInventories": [
+      "Oregon State Marine Board Boating Access Sites (Boating_Access_Sites_OA FeatureServer layer 0, 93 corridor envelope records screened)",
+      "Oregon Shoreline Access Inventory (Shoreline_Access_Inventory FeatureServer layer 0, zero inland corridor records)",
+      "U.S. Forest Service Recreation Opportunities layer (EDW_RecreationOpportunities_01 MapServer layer 0) and live Pacific Northwest Region Willamette National Forest HTML pages",
+      "U.S. Army Corps of Engineers usace_recreation_areas FeatureServer layer 0 and live Willamette Valley recreation pages",
+      "Oregon Parklands layer, Marion County Parks Public Access FeatureServer layer 1, Oregon Department of Fish and Wildlife Willamette Zone eRegulations and December 18, 2026 updates, and Oregon Health Authority advisory data"
+    ],
+    "pass2OperatorAndLocalInventories": [
+      "Bureau of Land Management live Elkhorn Valley recreation site page",
+      "Marion County Parks ArcGIS Hub pages (Minto, Niagara, Bear Creek, Salmon Falls, and North Fork)",
+      "Baseline Detroit Reservoir and Foster Reservoir stocking schedules and Oregon Health Authority advisory records in data/spots.json",
+      "Prior data/coverage-audit.json Santiam, Detroit, Breitenbush, Foster, and Green Peter rows (18 updated in place)"
+    ],
+    "reconciliationSummary": "Cross-checking Pass 1 federal and state Geographic Information System and regulation inventories against Pass 2 county hub pages, land-manager pages, baseline stocking records, and prior audit entries reconciled 55 screened candidates (31 inside 150 minutes and 24 outside 150 minutes), updated 18 existing audit rows in place without dropping sourceUrls, appended 37 new audit rows, and added 13 Oregon listings (1 active supported, 11 inactive unresolved, and 1 inactive blocked)."
+  },
+  "auditTotalsAfterUpdate": {
+    "totalRecords": 1709,
+    "added": 607,
+    "existing": 169,
+    "excluded": 429,
+    "deferred": 152,
+    "outside-range": 217,
+    "unresolved": 107,
+    "duplicate": 28
+  }
+}

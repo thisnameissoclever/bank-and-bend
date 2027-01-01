@@ -2,7 +2,7 @@
 title: Research methodology
 type: guide
 created: 2026-12-19
-updated: 2026-12-27
+updated: 2026-12-30
 sources:
   - code: lib/model.ts
   - code: lib/seasonality.ts
@@ -53,21 +53,27 @@ Each process below has a skill in `.agents/skills` that runs it: [`refresh-stock
 
 An **active** spot is a current recommendation with directions to its supported pins. An **inactive** spot stays on the map and in the research with directions disabled and a stated reason. The default filter hides inactive spots, and visitors can include them.
 
-`availabilityFor` in `lib/model.ts` decides the state on each page load. It applies these checks in order:
+`availabilityFor` in `lib/model.ts` decides the state at the current Pacific date and time (and accepts an explicit `Date`, epoch ms, `YYYY-MM-DD`, or ISO timestamp with offset). It applies these checks in order:
 
 1. Take the saved shared record for the spot when one exists. Otherwise take `availability` from `data/spots.json`. A saved record replaces the file's record completely.
-2. If `accessAudit.status` is anything other than `supported`, or `routeVerified` is false, the spot is inactive. An active availability record cannot change that. The audit summary shows as the reason, unless the availability record is already inactive and its `checkedAt` is on or after the audit's. When you refresh an audit on such a spot, refresh the availability record's `checkedAt` too if its reason should keep showing.
-3. If today's Pacific date falls inside a `scheduledClosures` period, the spot is inactive and shows that closure's reason.
-4. If `inactiveFrom` is today or earlier, the spot is inactive.
-5. Otherwise the record's `active` value applies.
+2. If today's Pacific date falls inside a fixed `scheduledClosures` period, the spot is inactive and shows that closure's reason (even when `accessAudit` is unsupported, keeping posted park-closure notices visible).
+3. If `accessAudit.status` is anything other than `supported`, or `routeVerified` is false, the spot is inactive. An active availability record or a past `reactivateAt` cannot change that. The audit summary shows as the reason, unless the availability record is already inactive and its `checkedAt` is on or after the audit's. When you refresh an audit on such a spot, refresh the availability record's `checkedAt` too if its reason should keep showing.
+4. If `availability.reactivateAt` is set (and any `inactiveFrom` start date has arrived) and the current time is before `reactivateAt`, the spot is inactive.
+5. If today's Pacific date matches an annual entry in `availability.closureSchedules` or `Spot.recurringClosures`, the spot is inactive and shows that schedule's reason.
+6. If `availability.reactivateAt` has been reached or passed and no fixed or recurring closure includes now, the spot automatically becomes active (unless a newer `inactiveFrom` date strictly after `reactivateAt` has started; any strictly future `inactiveFrom` stays on the returned record). Its visitor-facing reason switches to `activeReason` when set, falling back to `reason` if `active` is already `true` or to the access audit summary so stale closure wording never appears under an Available heading.
+7. When `reactivateAt` is blank, null, or omitted, an `inactiveFrom` date on or before today makes the spot inactive; otherwise the record's `active` value applies.
 
-The data has no separate "temporarily restricted" state. A temporary closure is an inactive period recorded with one of the three mechanisms below. A restriction that leaves the bank open and legal to fish is recorded elsewhere and leaves availability alone.
+The data has no separate "temporarily restricted" state. A temporary closure is an inactive period recorded with one of the mechanisms below. A restriction that leaves the bank open and legal to fish is recorded elsewhere and leaves availability alone. Every deactivation and closure schedule requires an `internalNote` explaining why the spot is deactivated, the source or rule citation behind it, and where a future reviewer should start when confirming whether it still applies. Visitors never see `internalNote`.
 
 | What the evidence shows | Record it as | How it ends |
 | --- | --- | --- |
-| A closure with a confirmed first and last day | An entry in `scheduledClosures` | Automatically, the day after `through` |
-| A closure or loss of access with a known start and no confirmed end | `availability.inactiveFrom` for a future start, or `availability.active: false` | A new availability record backed by dated evidence |
+| A temporary closure with a confirmed reactivation date and optional time (such as park maintenance) | `availability.reactivateAt` (Pacific `YYYY-MM-DD` for `00:00` or ISO-8601 timestamp with offset), plus `activeReason` and `internalNote` | Automatically at `reactivateAt` unless a fixed or recurring closure includes now or `accessAudit` is unsupported |
+| A confirmed fixed single-year closure window | An entry in `scheduledClosures` with `internalNote` | Automatically, the day after `through` |
+| A confirmed annual seasonal closure (fixed `MM-DD` or floating weekday anchor, winter wrap-around allowed) or predictable full-day weekday closure within a season | An entry in `availability.closureSchedules` or `Spot.recurringClosures` (`startMonthDay`/`startAnchor` through `throughMonthDay`/`throughAnchor`, optional `wrapsYear` and full-day `daysOfWeek`, plus `internalNote`). Keep current-year `scheduledClosures` alongside newly added recurring entries until older mobile binaries age out. | Automatically outside the schedule window; recheck each year's rule |
+| A closure or loss of access with a known start and no confirmed end | `availability.inactiveFrom` for a future start, or `availability.active: false` with `internalNote` | A new availability record backed by dated evidence |
 | Legal parking, the route, or a usable bank is unsupported or blocked | `accessAudit.status` of `unresolved` or `blocked` | A corrected audit published in `data/spots.json`, then an active availability record |
+
+If both `reactivateAt` and a closure schedule are set and either includes now, the spot is inactive. Never use scheduled or recurring deactivations for daily time-of-day hours, such as parks closing at dusk or overnight ([ADR 0028](adr/0028-timed-and-recurring-spot-deactivations.md)). Anglers often browse at night while planning daytime trips; record daily hours in the spot's access notes instead.
 
 Recorded elsewhere: water advisories go in `waterQuality`, harvest and size limits go in `retentionNotes` and the prospects scores, stocking changes go in `stocking`, and a missing exact pin goes in `pinGaps`, which disables only that pin's button. Limit an "only" or "nothing" claim to the group of fish the rule covers, such as "hatchery steelhead are the only salmon or steelhead you may keep".
 
@@ -86,9 +92,11 @@ Recorded elsewhere: water advisories go in `waterQuality`, harvest and size limi
 | A general rule that allows fishing only in designated places, with no list of those places | Leave the spot off unless the manager promotes that site, or the one beside it, for fishing and no notice bars it. When both hold, it can be active, and the reason states the rule. A ban beside boat ramps or on docks still applies. |
 | Private land where permission was withdrawn or never documented | Set `accessAudit` to `blocked` when evidence shows the obstacle and `unresolved` when permission is an open question. A documented paid or member arrangement stays eligible and gets a `paidFishing` record. |
 | Stocking stopped, or a year passed with no plants | Update `stocking.status` and the monthly prospects. A stocking change alone never changes availability. |
-| Seasonal water levels, high river gauges, or modeled flood forecasts | Record river-level context in spot notes and keep an open public bank active. Never trigger an automated deactivation gate from modeled water levels ([[0012-no-automated-high-water-gate]](adr/0012-no-automated-high-water-gate.md)). |
+| High or low water, gauge readings, forecasts, or a lack of imagery at a particular water level | Record river-level context in the spot notes. Keep previously verified access and supported pins unless dated evidence confirms an actual obstacle at the bank or on its route. Follow [[0012-no-automated-high-water-gate]](adr/0012-no-automated-high-water-gate.md). |
+| Credible local estimates of deep snow at a previously verified spot | Marking the spot unavailable is justified when the estimates indicate that access is likely impractical. Explain what was measured, what was estimated, and how snow likely affects this access. Follow [[0027-deep-snow-and-access]](adr/0027-deep-snow-and-access.md). |
 | An unverified report, such as a forum post about a locked gate | Treat it as a lead and check the manager. Log it in `unknowns` or `researchLog` with a near `nextReviewAt`. Change the status when a manager source or direct evidence confirms it. |
-| A closure notice that expired | Look for a dated reopening notice or a current open status before reactivating. The expiry alone leaves the question open. |
+| Daily park hours, such as closing at dusk or overnight | Record them in the spot's access notes. Never use `reactivateAt`, `scheduledClosures`, `closureSchedules`, or `recurringClosures` to hide a spot based on time of day ([ADR 0028](adr/0028-timed-and-recurring-spot-deactivations.md)). |
+| A closure notice that expired, or a `reactivateAt` timestamp that passed | Start from the closure's `internalNote` and check the issuing manager source for extensions, early reopenings, or schedule changes. For open-ended notices without a confirmed end date, verify reopening before activating. |
 | A supported route with an unknown exact pin | The spot can be active. Keep the pin `null` with a `pinGaps` explanation. |
 | A new place with an open access question | Add it as an inactive general-area listing and state the question in the audit summary. See [Coverage](COVERAGE.md#how-to-decide-inclusion). |
 | A published spot that no longer qualifies | Keep the record and its ID and make it inactive with the reason. Journals and favorites are keyed to the ID. |
@@ -149,15 +157,15 @@ Goal: find deliveries, plans, and newly published schedules that the saved recor
 
 Candidates are all spots whose effective availability is inactive. Start with those whose `nextReviewAt` is due, those with a closure whose `through` date passed, and those whose season is about to open.
 
-1. Read the stated obstacle in `availability.reason`, `accessAudit.summary`, or the closure reason.
-2. Look for dated evidence that addresses that obstacle. Examples: a manager's reopening notice, a season rule now in effect with no emergency closure, a refill notice after a drawdown, or new evidence for a corrected route.
+1. Read the stated obstacle in `availability.reason`, `accessAudit.summary`, or the closure reason, and start from `internalNote` (when present) to see the governing source and where to verify whether the deactivation or closure schedule still applies and remains accurate.
+2. Look for dated evidence that addresses that obstacle. Sources include a manager's reopening notice, current season rules, or direct evidence that a blocked route is usable again. For a hold based only on water levels, recover the earlier supported access evidence and check current rules and notices. Restore that access when the check finds no confirmed barrier.
 3. Before reactivating, verify these again:
    - The access audit is `supported` with `routeVerified: true`, and each shown pin is verified.
-   - No other closure applies: scheduled closures, emergency rules, and the facility's own season.
+   - No other closure applies: fixed `scheduledClosures`, recurring `closureSchedules` or `recurringClosures`, emergency rules, and the facility's own season.
    - Fishing is legal at that bank today.
    - Parking is still legal, and any fee or pass is current.
-4. If the audit was the obstacle, correct `accessAudit` in `data/spots.json` and publish it first. The site rejects an active shared record while the published audit is unsupported.
-5. Write the availability record with `active: true`, a reason that states the evidence, `checkedAt`, `nextReviewAt`, and `sourceUrls`. Remove an obsolete `inactiveFrom`. Keep future scheduled closures. Fill `waterSpeed` if it is empty, because an active spot needs exactly one value (tested).
+4. If the audit was the obstacle, correct `accessAudit` in `data/spots.json` and publish it first. The site rejects an active shared record or a `reactivateAt` timestamp while the published audit is unsupported.
+5. Write the availability record with `active: true`, a reason that states the evidence, `checkedAt`, `nextReviewAt`, and `sourceUrls`. Remove an obsolete `inactiveFrom` or expired `reactivateAt`. Keep valid future fixed closures and accurate recurring closure schedules (updating each schedule's `internalNote` if the rule or source moved). Fill `waterSpeed` if it is empty, because an active spot needs exactly one value (tested).
 6. Update the record in `data/spots.json`. If the spot also has a saved shared record, add it to a dated proposal with its expected revision. The saved record governs the live site until the proposal is applied. See [Apply a shared availability proposal](UPDATE-PROTOCOL.md#apply-a-shared-availability-proposal).
 7. If the evidence falls short, leave the spot inactive. Tighten the reason to the exact remaining obstacle and set the next review date.
 
@@ -167,10 +175,10 @@ These signals are insufficient alone: an expired notice, a favorable seasonal sc
 
 Candidates are all active spots. Start with those whose `nextReviewAt` is due, facilities with seasonal schedules, reaches under emergency rules, and sites with construction or closure notices.
 
-1. Check the manager's notices and alerts, the state's emergency rules, and the facility's seasonal schedule.
-2. When the sources report nothing new and nothing casts doubt on the route, the spot is verified unchanged: save its new dates as the [freshness rules](DATA-MODEL.md#sources-dates-and-freshness) describe and move on. Otherwise decide what the new fact blocks: legal parking, the route, the usable bank, or all fishing at the bank. If it blocks none of these, record it where it belongs and leave availability alone.
-3. Choose the mechanism from the [table above](#active-inactive-and-temporarily-closed).
-4. Write the reason in plain sentences. Name the affected access and the obstacle, give the dates, and cite the sources.
+1. Check the manager's notices and alerts, the state's emergency rules, and the facility's seasonal schedule. For any existing deactivation, `reactivateAt` timestamp, fixed closure, or recurring closure schedule, start from its `internalNote` to confirm whether it still applies and remains accurate ([ADR 0028](adr/0028-timed-and-recurring-spot-deactivations.md)).
+2. If the sources report nothing new and the route remains supported, save new dates under the [freshness rules](DATA-MODEL.md#sources-dates-and-freshness) and move on. Otherwise identify the effect on legal parking, the route, the usable bank, or permission to fish there. For [water levels](adr/0012-no-automated-high-water-gate.md), require a confirmed obstacle at that access. For [deep snow](adr/0027-deep-snow-and-access.md), credible local estimates can justify deactivation when they indicate access is likely impractical. Explain the uncertainty. For other conditions, keep the spot active unless the evidence establishes an obstacle or restriction.
+3. Choose the mechanism from the [table above](#active-inactive-and-temporarily-closed). Never encode daily time-of-day park hours such as dusk closures as deactivations or schedules; keep daily hours in access notes.
+4. Write the visitor-facing reason in plain sentences naming the affected access, the obstacle, the dates, and the sources. Write `internalNote` with why the spot is deactivated or scheduled closed, the governing source or rule citation, and where the next reviewer should check whether it still applies. When setting `reactivateAt`, store the open-access visitor text in `activeReason`.
 5. Set `nextReviewAt` to when the obstacle could plausibly change.
 6. If a live access is closed now and the site still offers directions, tell the coordinator at once. The [closure procedure](ACCESS.md#application-behavior) covers the temporary shared pause.
 
@@ -201,7 +209,7 @@ pnpm typecheck
 pnpm build
 ```
 
-After they pass, end the commit subject with `[skip ci]`. That skips the hosted run of the same three checks, so the local run is the one that counts. Vercel still deploys `main`.
+After they pass, end the commit subject with `[skip ci]`. That skips the hosted run of the same three checks, so the local run is the one that counts. After merge, [publish the catalog](UPDATE-PROTOCOL.md#publish-the-catalog). Vercel handles website changes separately.
 
 While iterating on data, the tests that read `data/spots.json` run faster alone:
 

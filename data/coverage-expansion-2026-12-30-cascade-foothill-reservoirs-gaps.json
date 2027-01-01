@@ -1,0 +1,462 @@
+{
+  "checkedAt": "2026-12-30",
+  "baselineCommit": "6886b3e",
+  "baselinePR": "pull request #117",
+  "scope": "Sweep for omitted Cascade foothill, hydro-utility reservoir, and national-forest shore accesses inside the existing 43.8 to 48.0 degrees north, 125.0 to 120.0 degrees west bounds and 150-minute non-live Open Source Routing Machine road screening limit from Vancouver, Washington city center (45.6387, -122.6615) across PacifiCorp, Portland General Electric, Tacoma Power, Eugene Water and Electric Board, Mount Hood National Forest, and Gifford Pinchot National Forest waters, and recheck remaining unresolved rows where utility, U.S. Forest Service, or county parcel Geographic Information System layers clarify access.",
+  "counts": {
+    "baselineLocations": 768,
+    "addedLocations": 6,
+    "activeLocationsAdded": 0,
+    "inactiveLocationsAdded": 6,
+    "totalLocations": 774,
+    "countsByState": {
+      "WA": 276,
+      "OR": 498
+    },
+    "auditRowsBefore": 1867,
+    "auditRowsAfter": 1877,
+    "screenedCount": 31,
+    "reconciledBaselineRows": 21,
+    "reconciledLegacyOutsideRange": 16,
+    "recheckedUnresolvedRows": 5,
+    "appendedGapRows": 10,
+    "added": 674,
+    "existing": 302,
+    "excluded": 492,
+    "deferred": 0,
+    "outsideRange": 278,
+    "unresolved": 81,
+    "duplicate": 50
+  },
+  "searchPasses": {
+    "pass1UtilityForestAndStockingInventories": [
+      "Audited PacifiCorp 2026 Lewis River recreation brochure and live Washington recreation alerts (all 14 named Lewis River, Merwin, Yale, and Swift facilities already mapped; Speelyai Bay Park closed for seawall replacement, Swift Dam access closed, Yale Park launch projected reopening December 26).",
+      "Audited Portland General Electric 2025 activities chart, 2026 Park Rates PDF, and Timothy Lake map (identified unmapped Meditation Point Campground on Timothy Lake; confirmed Deschutes River reservoirs Pelton Park and Lake Simtustus exceed 150 minutes).",
+      "Audited Tacoma Power river-flows and Mayfield Lake Park pages (Mayfield Dam Overlook ruled out above closed tailrace waters; Kosmos and Taidnapam ordinary boat ramps already excluded; Alder Lake Park main entrance and Cowlitz Falls Day Use exceed 150 minutes).",
+      "Screened Eugene Water and Electric Board McKenzie River reservoirs (Walterville Pond 165.4 minutes, Trail Bridge Reservoir 204.8 minutes, Smith Reservoir 211.9 minutes, and Leaburg Lake / Lloyd Knox Park 225.6 minutes all exceed 150 minutes).",
+      "Queried U.S. Forest Service Enterprise Data Warehouse Recreation Opportunities (825 rows across Mount Hood, Gifford Pinchot, and Willamette National Forests) and Basic Ownership Geographic Information System layer, Oregon State Marine Board Boating Access Sites, live Washington Department of Fish and Wildlife 2021-2026 Fish Plants dataset and high-lakes pages, live Oregon Department of Fish and Wildlife 2026-2027 printable trout stocking schedules and Mid-Columbia high-lakes stocking list and coordinates PDF via headless Playwright, live Washington Administrative Code 220-312-030, 220-310-080, and 220-310-090, Oregon Central and Willamette Zone eRegulations, Oregon Health Authority fish consumption and live cyanobacteria layers, Washington State Department of Health and Washington State Toxic Algae listings, and Natural Resources Conservation Service Snow Telemetry stations.",
+      "Rechecked five unresolved rows against PortlandMaps Public Taxlots (Snuffin Road row 550 and River Mill row 776) and Washington Statewide Current Parcels (Bremer Bridge row 1583, Rainey Creek row 1584, and State Route 131 Randle row 1585)."
+    ],
+    "pass2AerialImageryAndPinVerification": [
+      "Downloaded and visually inspected centered 960x720 coordinate-gridded Esri World Imagery exports (wide views and close-ups) for Lost Lake Resort North Day Use (August 29, 2025), Timothy Lake West Shore Day Use parking lot (August 29, 2025), Timothy Lake Meditation Point and Forest Service Road 5890 spur (August 29, 2025), Black Lake Campground (September 21, 2019), Rainy Lake Campground (September 21, 2019), Lower Kingsley Access (August 5, 2025), Kinnikinnick Campground (August 12, 2025), Thomas Lake Trailhead and shoreline (July 25, 2025), Placid Lake Trailhead 29 and shoreline (October 2, 2024), Snuffin Road bridge (July 13, 2025), and Mayfield Dam Overlook (July 7, 2025).",
+      "Verified parking pins at Lost Lake North Day Use (45.49710, -121.81865), Timothy Lake West Shore Day Use serving Meditation Point (45.11692, -121.80484), Black Lake gravel turnaround (45.61517, -121.75980), Thomas Lake Trailhead (46.00580, -121.83920), and Placid Lake Trailhead 29 (46.04894, -121.80938). Left Rainy Lake parking and all six shoreline fishing pins null pending post-snowmelt field verification; zero waterbody centers substituted as standing positions."
+    ]
+  },
+  "additions": [
+    {
+      "spotId": "lost-lake-hood-river-north-day-use-bank",
+      "county": "Hood River",
+      "state": "OR",
+      "status": "inactive",
+      "accessAuditStatus": "unresolved",
+      "lat": 45.49685,
+      "lng": -121.8199,
+      "parking": {
+        "lat": 45.4971,
+        "lng": -121.81865
+      },
+      "fishing": null,
+      "osrmMinutes": 135.1,
+      "osrmMiles": 90.7,
+      "imageryDate": "2025-08-29",
+      "notes": "Winter closure and Architecture Decision Record (ADR) 0027 snowpack estimate; shares 25 scheduled 2026 and 2027 rainbow trout plants with South Day Use."
+    },
+    {
+      "spotId": "timothy-lake-meditation-point-bank",
+      "county": "Clackamas",
+      "state": "OR",
+      "status": "inactive",
+      "accessAuditStatus": "unresolved",
+      "lat": 45.1268,
+      "lng": -121.7932,
+      "parking": {
+        "lat": 45.11692,
+        "lng": -121.80484
+      },
+      "fishing": null,
+      "osrmMinutes": 136.1,
+      "osrmMiles": 83.7,
+      "imageryDate": "2025-08-29",
+      "notes": "Hike-in/bike-in/boat-in north peninsula campground accessed from West Shore Day Use lot; shares 22 Timothy Lake trout stocking events."
+    },
+    {
+      "spotId": "black-lake-mt-hood-campground-bank",
+      "county": "Hood River",
+      "state": "OR",
+      "status": "inactive",
+      "accessAuditStatus": "unresolved",
+      "lat": 45.61522,
+      "lng": -121.76092,
+      "parking": {
+        "lat": 45.61517,
+        "lng": -121.7598
+      },
+      "fishing": null,
+      "osrmMinutes": 132.7,
+      "osrmMiles": 85.5,
+      "imageryDate": "2019-09-21",
+      "notes": "Biennial Oregon Department of Fish and Wildlife Mid-Columbia high-lake brook trout stocking; gravel turnaround verified."
+    },
+    {
+      "spotId": "rainy-lake-mt-hood-campground-bank",
+      "county": "Hood River",
+      "state": "OR",
+      "status": "inactive",
+      "accessAuditStatus": "unresolved",
+      "lat": 45.6272,
+      "lng": -121.76115,
+      "parking": null,
+      "fishing": null,
+      "osrmMinutes": 132.7,
+      "osrmMiles": 85.5,
+      "imageryDate": "2019-09-21",
+      "notes": "Biennial Oregon Department of Fish and Wildlife Mid-Columbia high-lake brook trout stocking; dense canopy hides spur parking and east shore."
+    },
+    {
+      "spotId": "thomas-lake-indian-heaven-bank",
+      "county": "Skamania",
+      "state": "WA",
+      "status": "inactive",
+      "accessAuditStatus": "unresolved",
+      "lat": 46.00308,
+      "lng": -121.82992,
+      "parking": {
+        "lat": 46.0058,
+        "lng": -121.8392
+      },
+      "fishing": null,
+      "osrmMinutes": 135.4,
+      "osrmMiles": 76.5,
+      "imageryDate": "2025-07-25",
+      "notes": "6 confirmed Goldendale Hatchery fry deliveries (2021 through 2026); Trailhead 111 parking verified; likely deep snow under ADR 0027."
+    },
+    {
+      "spotId": "placid-lake-indian-heaven-bank",
+      "county": "Skamania",
+      "state": "WA",
+      "status": "inactive",
+      "accessAuditStatus": "unresolved",
+      "lat": 46.04322,
+      "lng": -121.81582,
+      "parking": {
+        "lat": 46.04894,
+        "lng": -121.80938
+      },
+      "fishing": null,
+      "osrmMinutes": 130.1,
+      "osrmMiles": 76.5,
+      "imageryDate": "2024-10-02",
+      "notes": "6 consecutive annual Goldendale Hatchery cutthroat fry deliveries (2021 through 2026); Trailhead 29 lot verified; likely deep snow under ADR 0027."
+    }
+  ],
+  "reconciledRows": [
+    {
+      "auditIndex": 163,
+      "name": "Coldwater Lake",
+      "state": "WA",
+      "previousStatus": "outside-range",
+      "status": "existing",
+      "matchedSpotId": "coldwater-lake-designated-shore"
+    },
+    {
+      "auditIndex": 165,
+      "name": "Kosmos / Taidnapam / Scanewa / upper Cowlitz",
+      "state": "WA",
+      "previousStatus": "outside-range",
+      "status": "duplicate",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 225,
+      "name": "Goose Lake",
+      "state": "WA",
+      "previousStatus": "outside-range",
+      "status": "existing",
+      "matchedSpotId": "goose-lake-skamania-day-use-bank"
+    },
+    {
+      "auditIndex": 226,
+      "name": "Council Lake",
+      "state": "WA",
+      "previousStatus": "outside-range",
+      "status": "outside-range",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 227,
+      "name": "Takhlakh Lake",
+      "state": "WA",
+      "previousStatus": "outside-range",
+      "status": "outside-range",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 231,
+      "name": "Blue Lake high-elevation Skamania",
+      "state": "WA",
+      "previousStatus": "outside-range",
+      "status": "outside-range",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 550,
+      "name": "Snuffin Road / Eagle Creek take-out",
+      "state": "OR",
+      "previousStatus": "unresolved",
+      "status": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 562,
+      "name": "Lake Harriet",
+      "state": "OR",
+      "previousStatus": "outside-range",
+      "status": "existing",
+      "matchedSpotId": "lake-harriet-day-use-bank"
+    },
+    {
+      "auditIndex": 716,
+      "name": "Rock Creek Reservoir CG",
+      "state": "OR",
+      "previousStatus": "outside-range",
+      "status": "existing",
+      "matchedSpotId": "rock-creek-reservoir-wasco-bank"
+    },
+    {
+      "auditIndex": 718,
+      "name": "Lower Kingsley Access",
+      "state": "OR",
+      "previousStatus": "outside-range",
+      "status": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 719,
+      "name": "Kinnikinnick Campground",
+      "state": "OR",
+      "previousStatus": "outside-range",
+      "status": "existing",
+      "matchedSpotId": "laurance-lake-kinnikinnick-bank"
+    },
+    {
+      "auditIndex": 720,
+      "name": "Lost Lake Boat Ramp",
+      "state": "OR",
+      "previousStatus": "outside-range",
+      "status": "existing",
+      "matchedSpotId": "lost-lake-hood-river-usfs-shore"
+    },
+    {
+      "auditIndex": 722,
+      "name": "Kinnikinnick Day Use",
+      "state": "OR",
+      "previousStatus": "outside-range",
+      "status": "existing",
+      "matchedSpotId": "laurance-lake-kinnikinnick-bank"
+    },
+    {
+      "auditIndex": 723,
+      "name": "Lost Lake Resort",
+      "state": "OR",
+      "previousStatus": "outside-range",
+      "status": "added",
+      "matchedSpotId": "lost-lake-hood-river-north-day-use-bank"
+    },
+    {
+      "auditIndex": 724,
+      "name": "Rainy Lake Campground",
+      "state": "OR",
+      "previousStatus": "outside-range",
+      "status": "added",
+      "matchedSpotId": "rainy-lake-mt-hood-campground-bank"
+    },
+    {
+      "auditIndex": 725,
+      "name": "Wahtum Lake Campground",
+      "state": "OR",
+      "previousStatus": "outside-range",
+      "status": "existing",
+      "matchedSpotId": "wahtum-lake-usfs-campground-shore"
+    },
+    {
+      "auditIndex": 733,
+      "name": "Black Lake",
+      "state": "OR",
+      "previousStatus": "outside-range",
+      "status": "added",
+      "matchedSpotId": "black-lake-mt-hood-campground-bank"
+    },
+    {
+      "auditIndex": 776,
+      "name": "River Mill north bank and Faraday powerhouse reach",
+      "state": "OR",
+      "previousStatus": "unresolved",
+      "status": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1583,
+      "name": "Bremer Bridge (State Route 508, Tilton River)",
+      "state": "WA",
+      "previousStatus": "unresolved",
+      "status": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1584,
+      "name": "Rainey Creek (mouth to United States Highway 12, Glenoma)",
+      "state": "WA",
+      "previousStatus": "unresolved",
+      "status": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1585,
+      "name": "State Route 131 Cowlitz River bridge right-of-way (Randle)",
+      "state": "WA",
+      "previousStatus": "unresolved",
+      "status": "unresolved",
+      "matchedSpotId": null
+    }
+  ],
+  "appendedGapRows": [
+    {
+      "auditIndex": 1867,
+      "name": "Timothy Lake · Meditation Point Campground",
+      "state": "OR",
+      "status": "added",
+      "matchedSpotId": "timothy-lake-meditation-point-bank"
+    },
+    {
+      "auditIndex": 1868,
+      "name": "Thomas Lake (Indian Heaven)",
+      "state": "WA",
+      "status": "added",
+      "matchedSpotId": "thomas-lake-indian-heaven-bank"
+    },
+    {
+      "auditIndex": 1869,
+      "name": "Placid Lake (Indian Heaven)",
+      "state": "WA",
+      "status": "added",
+      "matchedSpotId": "placid-lake-indian-heaven-bank"
+    },
+    {
+      "auditIndex": 1870,
+      "name": "Mayfield Dam Overlook (Tacoma Power)",
+      "state": "WA",
+      "status": "excluded",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1871,
+      "name": "Nottingham Campground (East Fork Hood River)",
+      "state": "OR",
+      "status": "excluded",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1872,
+      "name": "Paradise Creek Campground (Upper Wind River)",
+      "state": "WA",
+      "status": "excluded",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1873,
+      "name": "Hemlock Picnic Area (Trout Creek, Wind River)",
+      "state": "WA",
+      "status": "excluded",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1874,
+      "name": "Lazy Bend and Lockaby Campgrounds (Upper Clackamas River)",
+      "state": "OR",
+      "status": "excluded",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1875,
+      "name": "Eugene Water and Electric Board Carmen-Smith Reservoirs (Trail Bridge and Smith Reservoirs)",
+      "state": "OR",
+      "status": "outside-range",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1876,
+      "name": "Steamboat Lake and Chain of Lakes (Gifford Pinchot National Forest)",
+      "state": "WA",
+      "status": "outside-range",
+      "matchedSpotId": null
+    }
+  ],
+  "boatLaunchChecklist": [
+    {
+      "waterbody": "Merwin Reservoir",
+      "manager": "PacifiCorp",
+      "coverage": "All named sites mapped (Merwin Park, Speelyai Bay Park closed for seawall project, Cresap Bay, Yale Bridge stairs)."
+    },
+    {
+      "waterbody": "Yale Reservoir",
+      "manager": "PacifiCorp",
+      "coverage": "All named sites mapped (Yale Park south, Saddle Dam, Cougar Park peninsula, Beaver Bay day use)."
+    },
+    {
+      "waterbody": "Swift Reservoir",
+      "manager": "PacifiCorp",
+      "coverage": "All named sites mapped (Forest Camp day use, Eagle Cliff bridge, Power Canal pier; Swift Dam access closed)."
+    },
+    {
+      "waterbody": "Mayfield Lake",
+      "manager": "Tacoma Power and Washington State Parks",
+      "coverage": "Mayfield Lake Park, Ike Kinswa, Mossyrock Hatchery, and guest resorts mapped; Mayfield Dam Overlook excluded (row 1870)."
+    },
+    {
+      "waterbody": "Riffe Lake",
+      "manager": "Tacoma Power",
+      "coverage": "North Shore, Mossyrock Park, Taidnapam fishing bridge, and north fishing trail mapped; ordinary ramps excluded on rows 843 and 845."
+    },
+    {
+      "waterbody": "North Fork, Faraday, and Estacada Lakes",
+      "manager": "Portland General Electric and Oregon Parks and Recreation Department",
+      "coverage": "Timber Park, Faraday Lake, Promontory Park, Small Fry Lake, and McIver sites mapped; Tulip Road (row 546) and Estacada Lakeshore (row 547) excluded; River Mill (row 776) unresolved."
+    },
+    {
+      "waterbody": "Timothy Lake",
+      "manager": "Portland General Electric and U.S. Forest Service",
+      "coverage": "West Shore, Pine Point, Cove, Oak Fork, Stone Creek, North Arm, and new Meditation Point (row 1867) mapped; Gone Creek (1781) and Hoodview (1782) excluded (campers only)."
+    },
+    {
+      "waterbody": "Lake Harriet",
+      "manager": "Portland General Electric and U.S. Forest Service",
+      "coverage": "Active supported lake-harriet-day-use-bank confirmed; legacy outside-range row 562 reconciled to existing."
+    },
+    {
+      "waterbody": "Trillium, Frog, and Clear Lakes (Mount Hood)",
+      "manager": "U.S. Forest Service",
+      "coverage": "Trillium dam bank, Frog west bank, and Clear Lake day-use shore already mapped; Frog Lake Dam Access forebay (row 578) excluded."
+    },
+    {
+      "waterbody": "Laurance Lake",
+      "manager": "U.S. Forest Service and Hood River County",
+      "coverage": "Kinnikinnick Day Use mapped; legacy rows 719 and 722 reconciled to existing laurance-lake-kinnikinnick-bank."
+    },
+    {
+      "waterbody": "Lost Lake (Hood River)",
+      "manager": "U.S. Forest Service and Lost Lake Resort",
+      "coverage": "South Day Use mapped; North Day Use promoted from row 723 as lost-lake-hood-river-north-day-use-bank."
+    },
+    {
+      "waterbody": "Goose, Forlorn, Council, and Takhlakh Lakes",
+      "manager": "U.S. Forest Service",
+      "coverage": "Goose Lake (row 225 reconciled) and Forlorn Lakes mapped; Council Lake (226) and Takhlakh Lake (227) confirmed outside 150 minutes."
+    }
+  ],
+  "limitations": [
+    "Direct fs.usda.gov HTML pages returned service-unavailable responses on December 30, 2026; U.S. Forest Service status, fee, and site descriptions were verified through the live Enterprise Data Warehouse ArcGIS recreation and ownership map layers.",
+    "September 21, 2019 Esri World Imagery is the latest available imagery over Black Lake and Rainy Lake; both listings keep shoreline footing unresolved pending post-snowmelt field checks.",
+    "No on-site snow gauges exist at these lakes; high-elevation snowpack deactivations under Architecture Decision Record (ADR) 0027 estimate likely impassable road and trail conditions from nearby Natural Resources Conservation Service Snow Telemetry measurements.",
+    "All 768 baseline spot records from pull request #117 (6886b3e) stay byte-for-byte unchanged, and all prior sourceUrls prefixes across updated data/coverage-audit.json rows stay preserved verbatim."
+  ]
+}

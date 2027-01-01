@@ -12,6 +12,7 @@ import {
   type Statement,
 } from '../lib/database.ts';
 import {WEIGHTS, availabilityFor, fitAssessmentForDay, scoresForDay, type Spot} from '../lib/model.ts';
+import {notificationSnapshotPair} from '../lib/notification-snapshot.ts';
 import {createNotificationRoutes, verifyCronSecret} from '../lib/notification-routes.ts';
 import {projectSpotsForNotifications, runNotificationJob} from '../lib/notification-service.ts';
 import {createAvailabilityStore} from '../lib/availability-store.ts';
@@ -738,6 +739,42 @@ test('notification job lease prevents overlapping runs, preserves catch-and-rele
     {fetcher: async () => new Response(null, {status: 201})},
   );
   assert.equal(badSend.status, 'failed');
+  // 3. Projection strips internalNote and activeReason while preserving sub-day reactivateAt transitions.
+  const timed: Spot = {
+    ...allSpots[0],
+    id: 'timed-reopen-test',
+    accessAudit: {status: 'supported', checkedAt: '2026-12-28', summary: 'Open route.', parkingVerified: true, fishingVerified: true, routeVerified: true, sourceIds: [], findings: []},
+    availability: {
+      active: false,
+      reason: 'Closed for morning repair.',
+      activeReason: 'Open daily.',
+      checkedAt: '2026-12-29',
+      reactivateAt: '2026-12-29T08:00:00-08:00',
+      internalNote: 'Reviewer-only internal note.',
+      sourceUrls: ['https://example.gov/park'],
+      closureSchedules: [{startMonthDay: '07-16', throughMonthDay: '09-15', reason: 'Summer closure.', checkedAt: '2026-12-29', internalNote: 'Schedule internal note.'}],
+    },
+    recurringClosures: [{startMonthDay: '11-01', throughMonthDay: '11-02', reason: 'Annual closure.', checkedAt: '2026-12-29', internalNote: 'Corpus internal note.'}],
+  };
+  const [projTimed] = projectSpotsForNotifications([timed]);
+  assert.equal('internalNote' in (projTimed.availability ?? {}), false);
+  assert.equal('activeReason' in (projTimed.availability ?? {}), false);
+  assert.equal('internalNote' in (projTimed.availability?.closureSchedules?.[0] ?? {}), false);
+  assert.equal('internalNote' in (projTimed.recurringClosures?.[0] ?? {}), false);
+  assert.equal(availabilityFor(projTimed as unknown as Spot, '2026-12-29T07:59:00-08:00').active, false);
+  assert.equal(availabilityFor(projTimed as unknown as Spot, '2026-12-29T08:00:00-08:00').active, true);
+  const pair = notificationSnapshotPair(
+    [projTimed as unknown as Spot],
+    '2026-12-29',
+    [projTimed as unknown as Spot],
+    '2026-12-29',
+    WEIGHTS,
+    undefined,
+    '2026-12-29T07:59:00-08:00',
+    '2026-12-29T08:00:00-08:00',
+  );
+  assert.equal(pair.before['timed-reopen-test'].active, false);
+  assert.equal(pair.after['timed-reopen-test'].active, true);
 
   // 3. Concurrent job lease returns busy, 200-spot grouped Web Push stays under 4079 bytes, deleted account is not resurrected, and unauthenticated Expo POST cannot clear user_id.
   const {pg, db, addFavorite, getIdentity} = await setupDb();
@@ -867,6 +904,84 @@ test('notification job lease prevents overlapping runs, preserves catch-and-rele
     const userAAfterA = await pg.query<{baseline_json: string}>('SELECT baseline_json FROM notification_settings WHERE user_id = $1', [USER_A]);
     assert.deepEqual(stateAfterA.rows[0], stateAfterB.rows[0]);
     assert.equal(userAAfterA.rows[0].baseline_json, userAAfterB.rows[0].baseline_json);
+  } finally {
+    await pg.close();
+  }
+});
+
+test('notification_run_state stores exact afterAt timestamp so sub-day reactivateAt transitions are not skipped', async () => {
+  const {pg, db, addFavorite} = await setupDb();
+  try {
+    await addFavorite(USER_A, 'timed-lake');
+    const subKeys = makeWebSubKeys();
+    await db
+      .prepare("INSERT INTO push_subscriptions (id, channel, user_id, endpoint, p256dh, auth_secret) VALUES ('sub_t', 'web', $1, 'https://fcm.googleapis.com/fcm/send/t', $2, $3)")
+      .bind(USER_A, subKeys.publicKey, subKeys.auth)
+      .run();
+    await db
+      .prepare('INSERT INTO notification_settings (user_id, enabled, stocked, prospects, reopened, advisory, prospects_threshold, baseline_json, updated_at) VALUES ($1, true, false, false, true, false, 8, NULL, now())')
+      .bind(USER_A)
+      .run();
+
+    const timedSpot = createSampleSpot('timed-lake', 'Timed Lake', {
+      availability: {
+        active: false,
+        reason: 'Dock closed until 08:00 PT.',
+        activeReason: 'Dock reopened.',
+        checkedAt: '2026-03-01',
+        reactivateAt: '2026-03-01T08:00:00-08:00',
+        sourceUrls: [],
+      },
+    });
+    const sent: string[] = [];
+    const sendWeb = async (_sub: {endpoint: string; p256dh: string; auth: string}, payloadJson: string) => {
+      sent.push(payloadJson);
+      return {status: 'sent' as const, httpStatus: 201};
+    };
+
+    const snapshotAt = new Date('2026-03-01T07:59:00-08:00');
+    const init = await runNotificationJob({
+      db,
+      effectiveSpots: [timedSpot],
+      defaultWeights: WEIGHTS,
+      at: snapshotAt,
+      sendWeb,
+    });
+    assert.equal(init.status, 'initialized');
+    const rowAfterInit = await pg.query<{updated_at: Date | string}>("SELECT updated_at FROM notification_run_state WHERE id = 'singleton'");
+    assert.equal(new Date(rowAfterInit.rows[0].updated_at).toISOString(), snapshotAt.toISOString());
+
+    const afterReopen = new Date('2026-03-01T08:01:00-08:00');
+    const reopenRun = await runNotificationJob({
+      db,
+      effectiveSpots: [timedSpot],
+      defaultWeights: WEIGHTS,
+      at: afterReopen,
+      sendWeb,
+    });
+    assert.equal(reopenRun.status, 'completed');
+    assert.equal(reopenRun.sentWeb, 1);
+    assert.equal(sent.length, 1);
+    const rowAfterReopen = await pg.query<{updated_at: Date | string}>("SELECT updated_at FROM notification_run_state WHERE id = 'singleton'");
+    assert.equal(new Date(rowAfterReopen.rows[0].updated_at).toISOString(), afterReopen.toISOString());
+  } finally {
+    await pg.close();
+  }
+});
+
+test('runNotificationJob parses date-only at strings as Pacific midnight', async () => {
+  const {pg, db} = await setupDb();
+  try {
+    const init = await runNotificationJob({
+      db,
+      effectiveSpots: [],
+      defaultWeights: WEIGHTS,
+      at: '2026-03-01',
+    });
+    assert.equal(init.status, 'initialized');
+    assert.equal(init.day, '2026-03-01');
+    const row = await pg.query<{updated_at: Date | string}>("SELECT updated_at FROM notification_run_state WHERE id = 'singleton'");
+    assert.equal(new Date(row.rows[0].updated_at).toISOString(), '2026-03-01T08:00:00.000Z');
   } finally {
     await pg.close();
   }

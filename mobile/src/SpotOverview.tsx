@@ -5,6 +5,7 @@ import {
   SCORE_LABELS,
   availabilityFor,
   effectiveWeightShare,
+  formatRecurringClosureWindow,
   isStale,
   scoresFor,
   type ScoreKey,
@@ -96,6 +97,7 @@ export function SpotOverview({
   spot,
   allSpots,
   day,
+  nowMs,
   weights,
   onScore,
   onSection,
@@ -103,6 +105,7 @@ export function SpotOverview({
   spot: Spot;
   allSpots: Spot[];
   day: string;
+  nowMs?: number;
   weights: ScoreWeights;
   onScore: (key: ScoreKey) => void;
   onSection: (section: 'stocking' | 'sources', y: number | null) => void;
@@ -112,7 +115,7 @@ export function SpotOverview({
     wide = useResponsiveLayout().columns;
   const keys = Object.keys(SCORE_LABELS) as ScoreKey[],
     groups = wide ? [keys.slice(0, 4), keys.slice(4)] : [keys];
-  const availability = availabilityFor(spot),
+  const availability = availabilityFor(spot, nowMs ?? day),
     season = seasonPresentation(spot),
     water = spot.waterQuality;
   const accessData = accessPresentation(spot),
@@ -206,6 +209,11 @@ export function SpotOverview({
       {spot.scheduledClosures?.map((c, i) => (
         <Text key={i} style={d.paragraph}>
           {c.from} to {c.through}: {c.reason} · Checked {c.checkedAt}
+        </Text>
+      ))}
+      {[...(spot.availability?.closureSchedules ?? []), ...(spot.recurringClosures ?? [])].map((c, i) => (
+        <Text key={`recurring-${i}`} style={d.paragraph}>
+          {formatRecurringClosureWindow(c)}: {c.reason} · Checked {c.checkedAt}
         </Text>
       ))}
       <Disclosure label="Access evidence and route limits" expanded={accessExpanded} onExpandedChange={setAccessExpanded} onToggle={() => remeasure(['stocking', 'sources'])}>

@@ -1,0 +1,137 @@
+{
+  "checkedAt": "2026-12-27",
+  "priorLedger": "data/coverage-expansion-2026-12-26.json",
+  "report": "docs/research/2026-12-27-lincoln-bluegill-recheck.md",
+  "baselineCommit": "d72a4fd",
+  "baselineLocations": 656,
+  "scope": "A recheck of two of the 28 Salem additions: Lincoln Access and Bluegill Lake.",
+  "summary": "Lincoln Access was activated. Bluegill Lake stayed inactive because the city has closed the east side of Cascades Gateway Park.",
+  "privateDataChanged": false,
+  "availabilityProposalsModified": false,
+  "existingRecordsModified": [
+    {
+      "id": "willamette-lincoln-access-bank",
+      "reason": "Activated: a state day-use sign, a gate that appears to be swung open, a small lot, and a May 2025 photo from the water's edge support the access. The parking pin moved to the day-use lot. On December 27, 2026, the owner chose to activate Lincoln Access with this indirect fishing evidence."
+    },
+    {
+      "id": "bluegill-lake-cascades-gateway-bank",
+      "reason": "Kept inactive under the city closure. Added Google satellite imagery, the Fishbrain catch count, and a 2022 news report on the park closure."
+    }
+  ],
+  "addedIds": [],
+  "countsNote": "The counts below cover the 28 Salem additions after this recheck. This recheck added no locations.",
+  "newLocations": 28,
+  "totalLocations": 656,
+  "newActiveLocations": 25,
+  "newInactiveLocations": 3,
+  "newSupportedAccesses": 25,
+  "newUnresolvedAccesses": 1,
+  "newBlockedAccesses": 2,
+  "inactiveAdditionIds": [
+    "rickreall-dallas-city-park-bank",
+    "willamette-eola-bend-county-park-bank",
+    "bluegill-lake-cascades-gateway-bank"
+  ],
+  "unresolvedAdditionIds": [
+    "rickreall-dallas-city-park-bank"
+  ],
+  "blockedAdditionIds": [
+    "willamette-eola-bend-county-park-bank",
+    "bluegill-lake-cascades-gateway-bank"
+  ],
+  "salemSpots": [
+    {
+      "id": "willamette-lincoln-access-bank",
+      "name": "Willamette River · Lincoln Access side channel",
+      "waterType": "river",
+      "region": "North of Salem · Polk County",
+      "species": [
+        "smallmouth bass"
+      ],
+      "decision": "activated",
+      "previousActive": false,
+      "previousAuditStatus": "unresolved",
+      "active": true,
+      "auditStatus": "supported",
+      "hasParking": true,
+      "hasFishing": false,
+      "waterSpeed": [
+        "still"
+      ],
+      "nextReviewAt": "2027-01-26",
+      "reason": "This state Greenway day-use area has a signed entrance, a small lot, and a path to a side channel of the Willamette. A visitor photographed the channel from the water's edge in May 2025. No closure or fishing ban was found.",
+      "sourceUrls": [
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=194",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://people.wou.edu/~taylors/eisi/Willamette_River_Trail_Middle_Reach.pdf",
+        "http://www.casingoregon.com/2025/05/finding-oregons-roots-lincoln-and.html",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf",
+        "https://myodfw.com/articles/regulation-updates",
+        "https://myodfw.com/articles/warmwater-fishing-north-willamette-area",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "https://www.flashalert.net/id/CityofSalem",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13701918.69,5624907.00,-13699518.69,5627307.00&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13701358.11,5624597.47,-13700424.36,5625531.22&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13701915.05,5624861.41,-13699934.20,5626842.26&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=8ULwUksz0rfh2FHdm1YMBQ&heading=26&pitch=0&fov=80",
+        "https://www.google.com/maps/@45.02259,-123.07774,200m/data=!3m1!1e3",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2018/OSIP_2018_WM/ImageServer/exportImage?bbox=-13701005.19,5624965.72,-13700855.19,5625115.72&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2022/OSIP_2022_WM/ImageServer/exportImage?bbox=-13701005.19,5624965.72,-13700855.19,5625115.72&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://secure.sos.state.or.us/oard/displayDivisionRules.action?selectedDivision=3414",
+        "https://maps.co.polk.or.us/arcserv2/rest/services/Klop_core/Acct_35/FeatureServer/0",
+        "https://www.oregon.gov/OSMB/forms-library/Documents/Publications/WillametteRiverGuide07.pdf",
+        "https://nrimp.dfw.state.or.us/arcgis/rest/services/FHD/OregonFishHabitatDistribution/FeatureServer/89/query?geometry=-123.0768%2C45.0231&geometryType=esriGeometryPoint&inSR=4326&distance=30&units=esriSRUnit_Meter&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=false&f=json"
+      ]
+    },
+    {
+      "id": "bluegill-lake-cascades-gateway-bank",
+      "name": "Bluegill Lake · Cascades Gateway Park bank",
+      "waterType": "lake",
+      "region": "Salem · Marion County",
+      "species": [
+        "perch",
+        "crappie"
+      ],
+      "decision": "kept inactive",
+      "previousActive": false,
+      "previousAuditStatus": "blocked",
+      "active": false,
+      "auditStatus": "blocked",
+      "hasParking": true,
+      "hasFishing": false,
+      "waterSpeed": [
+        "still"
+      ],
+      "nextReviewAt": "2027-01-26",
+      "reason": "Salem has closed the east side of Cascades Gateway Park, including the Blue Gill Shelter beside this lake, for maintenance and repairs. No reopening date is posted.",
+      "sourceUrls": [
+        "https://www.cityofsalem.net/cascades-gateway-park",
+        "https://fishbrain.com/fishing-waters/V3rdu_z0/bluegill-lake",
+        "https://fishbyte.app/fishing/oregon/blue-gill-lake",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf",
+        "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2026-12-31&field_waterbody_name_value_1=BLUEGILL&field_zone_value=All",
+        "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2027-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=BLUEGILL&field_zone_value=All",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf#page=25",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13691893.60,5607682.73,-13691053.60,5608522.73&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13691282.58,5607966.85,-13691183.73,5608065.69&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://nrimp.dfw.state.or.us/arcgis/rest/services/FHD/OregonFishHabitatDistribution/FeatureServer/98/query?geometry=-122.9914%2C44.9142&geometryType=esriGeometryPoint&inSR=4326&distance=250&units=esriSRUnit_Meter&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=false&f=json",
+        "https://www.google.com/maps/@44.91424,-122.99132,200m/data=!3m1!1e3",
+        "https://www.google.com/maps/@44.9130,-122.9905,800m/data=!3m1!1e3",
+        "https://www.salemreporter.com/2022/07/29/cascades-gateway-park-to-reopen-monday-a-year-after-city-officially-ended-sanctioned-homeless-camping/"
+      ]
+    }
+  ],
+  "limitations": [
+    "No site was visited.",
+    "Trees hide the exact standing place at Lincoln Access, so its fishing pin stays withheld.",
+    "About the first 35 meters of the Lincoln Access lane are on a private parcel. No easement document was found.",
+    "No posted hours and no catch report were found for Lincoln Access.",
+    "The city gives no reopening date for the east side of Cascades Gateway Park.",
+    "Trees hide the shore at Bluegill Lake, and the capture date of the Google satellite imagery is unknown."
+  ]
+}

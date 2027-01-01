@@ -25,8 +25,8 @@ export function validateAvailabilityProposal(input: unknown, spots: readonly Spo
     const spot = byId.get(spotId);
     if (!spot) throw new AvailabilityMaintenanceError('The proposal contains an unknown fishing location ID.');
     if (seen.has(spotId)) throw new AvailabilityMaintenanceError(`Duplicate fishing location ID ${spotId}.`);
-    if (availability.active && !accessIsSupported(spot)) {
-      throw new AvailabilityMaintenanceError(`${spotId} needs a supported parking-to-bank route before it can become active.`);
+    if ((availability.active || Boolean(availability.reactivateAt)) && !accessIsSupported(spot)) {
+      throw new AvailabilityMaintenanceError(`${spotId} needs a supported parking-to-bank route before it can become active or be scheduled to reopen.`);
     }
     seen.add(spotId);
   }

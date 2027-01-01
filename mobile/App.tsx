@@ -5,7 +5,7 @@ import * as Notifications from 'expo-notifications';
 import Storage from 'expo-sqlite/kv-store';
 import {SafeAreaProvider, SafeAreaView} from 'react-native-safe-area-context';
 import {pacificDate} from '@bank-and-bend/core/seasonality';
-import {type Filters as FilterValues, type Spot} from '@bank-and-bend/core/model';
+import {nextAvailabilityTransitionMs, type Filters as FilterValues, type Spot} from '@bank-and-bend/core/model';
 import {DEFAULT_STOCKING, normalizeStocking, type StockingOptions} from '@bank-and-bend/core/stocking-view';
 import {ExploreList} from './src/ExploreList';
 import {ExploreHeader} from './src/ExploreHeader';
@@ -121,7 +121,8 @@ function Explore({account}: {account: MobileAccountRuntime}) {
   const [error, setError] = useState(false);
   const [preferencesLoaded, setPreferencesLoaded] = useState(false);
   const [preferencesWritable, setPreferencesWritable] = useState(false);
-  const [day, setDay] = useState(pacificDate);
+  const [nowMs, setNowMs] = useState(() => Date.now());
+  const day = useMemo(() => pacificDate(new Date(nowMs)), [nowMs]);
   const cacheRef = useRef<Cache | null>(null);
   const alive = useRef(true);
   const preferenceWrites = useRef<Promise<void>>(Promise.resolve());
@@ -234,7 +235,7 @@ function Explore({account}: {account: MobileAccountRuntime}) {
     });
     const app = AppState.addEventListener('change', (next) => {
       if (next === 'active') {
-        setDay(pacificDate());
+        setNowMs(Date.now());
         const cache = cacheRef.current;
         if (cache) {
           setSnapshot(cache.snapshot);
@@ -246,7 +247,7 @@ function Explore({account}: {account: MobileAccountRuntime}) {
         }
       }
     });
-    const timer = setInterval(() => setDay(pacificDate()), 60000);
+    const timer = setInterval(() => setNowMs(Date.now()), 60000);
     return () => {
       alive.current = false;
       tracker.dispose();
@@ -273,11 +274,24 @@ function Explore({account}: {account: MobileAccountRuntime}) {
     if (alive.current) setScoreSpacing(spacing);
   };
   const allSpots = useMemo(() => snapshot?.effectiveSpots ?? [], [snapshot]);
+  useEffect(() => {
+    const nextMs = nextAvailabilityTransitionMs(allSpots, nowMs);
+    if (nextMs === null) return;
+    const delay = Math.min(Math.max(nextMs - Date.now(), 0) + 50, 86400000);
+    const transitionTimer = setTimeout(() => setNowMs(Date.now()), delay);
+    return () => clearTimeout(transitionTimer);
+  }, [allSpots, nowMs]);
   const effectiveWeights = useMemo(
     () => (snapshot ? account.getEffectiveWeights(snapshot.list.weights, snapshot.list.weightsRevision) : null),
     [account, snapshot, favorites.userId, weightsVersion],
   );
   const travel = useTravel(allSpots, offline);
+  const [locationRevision, setLocationRevision] = useState(0);
+  const locate = async () => {
+    const fix = await travel.locate();
+    setLocationRevision(value => value + 1);
+    return fix;
+  };
   const explore = useMemo(
     () =>
       snapshot && effectiveWeights && tab === 'explore'
@@ -288,16 +302,17 @@ function Explore({account}: {account: MobileAccountRuntime}) {
             effectiveWeights,
             favorites.journal,
             travel.comparison,
+            nowMs,
           )
         : [],
-    [snapshot, effectiveWeights, tab, allSpots, state.filters, state.sort, day, travel.comparison, favorites.journal],
+    [snapshot, effectiveWeights, tab, allSpots, state.filters, state.sort, day, nowMs, travel.comparison, favorites.journal],
   );
   const stocked = useMemo(
     () =>
       snapshot && effectiveWeights && tab === 'stocking'
-        ? stockingResults(allSpots, state.filters, stocking, day, effectiveWeights, travel.comparison, favorites.journal)
+        ? stockingResults(allSpots, state.filters, stocking, day, effectiveWeights, travel.comparison, favorites.journal, nowMs)
         : [],
-    [snapshot, effectiveWeights, tab, allSpots, state.filters, stocking, day, travel.comparison, favorites.journal],
+    [snapshot, effectiveWeights, tab, allSpots, state.filters, stocking, day, nowMs, travel.comparison, favorites.journal],
   );
   const results = tab === 'stocking' ? stocked : explore;
   const species = useMemo(() => sheet === 'stocking' ? stockedSpecies(allSpots) : [], [sheet, allSpots]);
@@ -391,7 +406,7 @@ function Explore({account}: {account: MobileAccountRuntime}) {
   const highlighted = mapResults.find(spot => spot.id === highlightedId);
   const previewVisible = previewOpen && !!highlighted;
   const filtersActive = hasRefiningFilters(state.filters, tab === 'stocking' ? stocking : undefined);
-  const countFor = (filters: FilterValues, options: StockingOptions) => stockingResults(allSpots, filters, options, day, effectiveWeights ?? snapshot!.list.weights, travel.comparison, favorites.journal).length;
+  const countFor = (filters: FilterValues, options: StockingOptions) => stockingResults(allSpots, filters, options, day, effectiveWeights ?? snapshot!.list.weights, travel.comparison, favorites.journal, nowMs).length;
   if (!snapshot || !effectiveWeights || !preferencesLoaded)
     return (
       <View style={{flex: 1, backgroundColor: '#0c1b16', justifyContent: 'center', alignItems: 'center'}}>
@@ -440,7 +455,8 @@ function Explore({account}: {account: MobileAccountRuntime}) {
               onClosePreview={previewVisible ? () => { setPreviewOpen(false); setHighlightedId(null); setTemporaryPreview(null); } : undefined}
               weights={effectiveWeights} offline={offline} satellite={satellite} scoreSpacing={scoreSpacing}
               onSpot={(spot) => { if (spot.id !== temporaryPreview?.id) setTemporaryPreview(null); setHighlightedId(spot.id); setPreviewOpen(true); if (tab === 'stocking') setStockingView('map'); else setState(current => ({...current, view: 'map'})); }}
-              onLocation={travel.locate} locationRoute={`${tab}:${view}:${selectedId ?? ''}:${sheet ?? ''}`}
+              onLocation={locate} visible={!selected && !showSettings && !showNotifications && !sheet} locationRevision={locationRevision}
+              locationRoute={`${tab}:${view}:${selectedId ?? ''}:${sheet ?? ''}:${previewVisible}:${highlightedId ?? ''}:${showSettings}:${showNotifications}`}
               stocking={tab === 'stocking' ? {options: stocking, day} : undefined} />
           </View>
           {results.length === 0 && !previewVisible && <View style={{minHeight: 60, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between'}}>
@@ -453,13 +469,13 @@ function Explore({account}: {account: MobileAccountRuntime}) {
               <Pressable onPress={() => { const next = choices[(sortIndex + 1) % choices.length].value; if (tab === 'stocking') setStocking(current => ({...current, sort: next})); else setState(current => ({...current, sort: next})); }} accessibilityRole="button" accessibilityLabel={`Sort: ${choices[sortIndex]?.label}`} style={{flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 44}}><Text style={{color: '#c3d6c8'}}>{choices[sortIndex]?.label}</Text><Icon name="down" /></Pressable>
               <Pressable onPress={() => setView('map')} accessibilityRole="button" accessibilityLabel="Map" style={{backgroundColor: '#e7efb7', borderRadius: 10, paddingHorizontal: 16, minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 6}}><Icon name="map" color="#142c20"/><Text style={{color: '#142c20', fontWeight: '600'}}>Map</Text></Pressable>
             </View>
-            {tab === 'stocking' ? <StockingList spots={results} weights={effectiveWeights} day={day} options={stocking}
+            {tab === 'stocking' ? <StockingList spots={results} weights={effectiveWeights} day={day} nowMs={nowMs} options={stocking}
               onSpot={onSpot} onHistory={(spot) => onSpot(spot, true)} onShowMap={showOnMap} highlightedId={highlightedId}
-              travelLabel={travel.origin ? travel.description : undefined} /> : <ExploreList spots={results} weights={effectiveWeights}
+              travelLabel={travel.origin ? travel.description : undefined} /> : <ExploreList spots={results} weights={effectiveWeights} nowMs={nowMs}
               onSpot={onSpot} onShowMap={showOnMap} highlightedId={highlightedId} travelLabel={travel.origin ? travel.description : undefined} />}
           </View>
           {view === 'map' && previewVisible && highlighted && <ScrollView style={wide ? {width: '50%', maxHeight: '100%'} : {maxHeight: Math.max(100, Math.min(250, height * 0.34)), flexGrow: 0}} contentContainerStyle={{padding: 12}} keyboardShouldPersistTaps="handled">
-            <SpotPreview spot={highlighted} weights={effectiveWeights} onSpot={onSpot}
+            <SpotPreview spot={highlighted} weights={effectiveWeights} nowMs={nowMs} onSpot={onSpot}
               travelLabel={travel.origin ? travel.description(highlighted) : undefined}
               stocking={tab === 'stocking' ? {options: stocking, day} : undefined} />
           </ScrollView>}
@@ -476,6 +492,7 @@ function Explore({account}: {account: MobileAccountRuntime}) {
           backLabel={tab === 'stocking' ? 'Stocking' : 'Explore'}
           allSpots={allSpots}
           day={day}
+          nowMs={nowMs}
           weights={effectiveWeights}
           offline={offline}
           onClose={() => setSelectedId(null)}
@@ -527,13 +544,14 @@ function Explore({account}: {account: MobileAccountRuntime}) {
           drive={travel.comparison}
           hasLocation={!!travel.origin}
           onLocation={() => {
-            void travel.locate();
+            void locate();
           }}
           countFor={tab === 'stocking' ? (filters) => countFor(filters, draftStocking) : undefined}
           onApply={(filters) => {
             if (tab === 'stocking') { setDraftFilters(filters); setSheet('stocking'); }
             else { applyFilters(filters, draftStocking); setSheet(null); }
           }}
+          nowMs={nowMs}
           onClearOther={() => setDraftStocking(clearStockingFilters)}
           onClose={() => { if (tab === 'stocking') setDraftStocking(stockingBeforeShared.current); setSheet(tab === 'stocking' ? 'stocking' : null); }}
         />

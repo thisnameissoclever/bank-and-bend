@@ -6,7 +6,7 @@ export const INITIAL_REGION: Region = {
   latitudeDelta: 1.2,
   longitudeDelta: 1.2,
 };
-export function project(point: Point, region: Region, width: number, height: number) {
+export function project<T extends Pick<Point, 'lat' | 'lng'>>(point: T, region: Region, width: number, height: number) {
   return {
     x: width * (0.5 + (point.lng - region.longitude) / region.longitudeDelta),
     y: height * (0.5 - (point.lat - region.latitude) / region.latitudeDelta),

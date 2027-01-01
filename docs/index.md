@@ -41,7 +41,7 @@ Read these before designing or changing the apps, comments, accounts, notificati
 - [[0009-administrator-and-admin-panel]](adr/0009-administrator-and-admin-panel.md): the administrator account and its panel
 - [[0010-builds-testing-and-cost]](adr/0010-builds-testing-and-cost.md): build routes, test devices, and hosted cost
 - [[0011-store-requirements-and-listing]](adr/0011-store-requirements-and-listing.md): store rules and listing claims
-- [[0012-no-automated-high-water-gate]](adr/0012-no-automated-high-water-gate.md): availability is never gated on automated lidar or river-gauge high-water clearance checks
+- [[0012-no-automated-high-water-gate]](adr/0012-no-automated-high-water-gate.md) explains the evidence required to suspend verified bank access during high water.
 - [[0013-mobile-app-identity]](adr/0013-mobile-app-identity.md) records the store name and both app identifiers.
 - [[0014-open-explore-on-the-map]](adr/0014-open-explore-on-the-map.md) specifies which view opens on launch.
 - [[0015-mobile-spot-details-and-filters]](adr/0015-mobile-spot-details-and-filters.md) records the approved score breakdown and filters.
@@ -53,13 +53,17 @@ Read these before designing or changing the apps, comments, accounts, notificati
 - [[0020-first-launch-choice]](adr/0020-first-launch-choice.md) explains guest access and when the app opens straight to Explore Map.
 - [[0021-public-comment-screening]](adr/0021-public-comment-screening.md) records how public comments are checked before publication.
 - [[0022-credential-storage]](adr/0022-credential-storage.md) records how to issue and synchronize project credentials.
-- [[0023-mobile-position-at-launch]](adr/0023-mobile-position-at-launch.md) records reading the position when the app opens.
+- [[0023-mobile-position-at-launch]](adr/0023-mobile-position-at-launch.md) covers the launch location check and the blue dot on mobile maps.
 - [[0024-unsaved-notification-settings]](adr/0024-unsaved-notification-settings.md) records the prompt before leaving unsaved notification settings.
 - [[0025-mobile-map-and-menu]](adr/0025-mobile-map-and-menu.md) covers individual mobile markers and the collapsed menu.
 - [[0026-best-effort-parking-and-latest-imagery]](adr/0026-best-effort-parking-and-latest-imagery.md) records best-effort parking pins and inspection on the latest available imagery.
-- [[0027-mobile-map-score-spacing]](adr/0027-mobile-map-score-spacing.md) covers Comfy, Balanced, and Dense on the Explore and Stocking maps.
-- [[0028-mobile-settings-and-drive-filter]](adr/0028-mobile-settings-and-drive-filter.md) explains where app preferences and the drive filter belong.
-- [[0029-mobile-map-and-results]](adr/0029-mobile-map-and-results.md) covers spot selection, map framing, and clearing filters while keeping the search.
+- [[0027-deep-snow-and-access]](adr/0027-deep-snow-and-access.md) explains when estimated snow depth can justify marking a spot unavailable.
+- [[0028-timed-and-recurring-spot-deactivations]](adr/0028-timed-and-recurring-spot-deactivations.md) defines timed reactivations, recurring seasonal closures, the rule against daily-hour deactivations, and internal reviewer notes.
+- [[0029-manual-website-previews]](adr/0029-manual-website-previews.md) explains why website previews run on request.
+- [[0030-independent-catalog-publication]](adr/0030-independent-catalog-publication.md) explains how research reaches the site and mobile apps.
+- [[0031-mobile-map-score-spacing]](adr/0031-mobile-map-score-spacing.md) covers Comfy, Balanced, and Dense on the Explore and Stocking maps.
+- [[0032-mobile-settings-and-drive-filter]](adr/0032-mobile-settings-and-drive-filter.md) explains where app preferences and the drive filter belong.
+- [[0033-mobile-map-and-results]](adr/0033-mobile-map-and-results.md) covers spot selection, map framing, and clearing filters while keeping the search.
 
 ## History
 

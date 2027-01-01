@@ -2,7 +2,7 @@
 title: Application architecture
 type: reference
 created: 2026-11-02
-updated: 2026-12-27
+updated: 2026-12-30
 sources:
   - code: lib/auth
   - code: lib/database.ts
@@ -69,6 +69,10 @@ sources:
   - code: scripts/build-mobile-seed.ts
   - code: scripts/ignore-website-build.mjs
   - code: vercel.json
+  - code: tsconfig.web.json
+  - code: lib/research-snapshot.ts
+  - code: db/005-research-catalog.sql
+  - code: next.config.ts
 verified_at: 8c7b4f2
 ---
 
@@ -78,9 +82,23 @@ Next.js serves the public map and authenticated APIs on Vercel. Supabase Postgre
 
 ## Website deployments
 
-Vercel runs `node scripts/ignore-website-build.mjs` before installing dependencies. It skips the build when only mobile files, documentation, tests, design assets, or known maintenance files changed. Changes to the site, shared code, public files, deployment settings, or the three JSON files imported by `lib/corpus.ts` trigger a build. If the site starts reading another file, check its classification in `tests/ignore-website-build.test.mjs`.
+Vercel installs the website and its shared library with `pnpm --filter bank-and-bend... install --frozen-lockfile`. Next.js uses `tsconfig.web.json` to check the site without installing the mobile app. Keep the full workspace install and root `pnpm typecheck` for local verification of the app, scripts, and tests.
 
-The comparison starts at the [last successful deployment on the branch](https://vercel.com/docs/environment-variables/system-environment-variables#vercel_git_previous_sha). A first preview compares with main. Vercel builds if the comparison fails, a path is unknown, or someone redeploys the same revision. The [ignored build step](https://vercel.com/docs/project-configuration/project-settings#ignored-build-step) can leave a canceled entry in Vercel.
+Vercel automatically deploys Git pushes only from `main`. The [branch rules](https://vercel.com/docs/project-configuration/git-configuration#gitdeploymentenabled) in `vercel.json` disable automatic deployments for `**`, including branches with slashes. The explicit `main` rule takes precedence. Older branches need to incorporate these rules before their next push. See [[0029-manual-website-previews]](adr/0029-manual-website-previews.md) for the decision.
+
+For an approved, one-time preview, run `vercel deploy --scope tw-labs --project bank-and-bend --target=preview` from a clean checkout of the desired revision. Use an isolated database or leave the preview disconnected. Each preview uses build minutes.
+
+For eligible Git pushes, Vercel runs `node scripts/ignore-website-build.mjs` before installing dependencies. It skips changes confined to research JSON, the research date, mobile files, documentation, tests, design assets, and known maintenance files. Changes to the site, other shared code, public files, or deployment settings trigger a build. If the site starts reading another file, check its classification in `tests/ignore-website-build.test.mjs`.
+
+The comparison starts at the [last successful deployment on the branch](https://vercel.com/docs/environment-variables/system-environment-variables#vercel_git_previous_sha). Vercel builds if the comparison fails, a path is unknown, or someone redeploys the same revision. The [ignored build step](https://vercel.com/docs/project-configuration/project-settings#ignored-build-step) can leave a canceled entry in Vercel.
+
+## Published research
+
+> ⚠️ Before the first deployment that reads a database catalog, apply `db/005-research-catalog.sql` and [publish the current main catalog](UPDATE-PROTOCOL.md#publish-the-catalog) through the database readback in step 2. Confirm the saved digest and spot count match the dry run. An empty table prevents the home page from loading. Run step 3 against the live endpoints after deployment.
+
+Git holds the reviewed sources. The [publication procedure](UPDATE-PROTOCOL.md#publish-the-catalog) saves the spots, coverage audit, access audit, and research date together in one protected PostgreSQL row. Each revision carries its source commit and a digest of the uncompressed JSON. The server checks the current revision and reuses a decoded snapshot when the digest matches. A missing or damaged publication fails the read. Local development without a database reads the working files.
+
+The website and APIs use the published snapshot, then apply the existing privacy filters and live overrides. The mobile list and research export identify the snapshot in `X-Research-Revision` and `X-Research-Digest`. Availability and scoring revisions are independent. If an update lands between mobile requests, the existing detail hash checks protect the last complete offline copy.
 
 ## Data boundaries
 
@@ -151,7 +169,7 @@ Favorite notification preferences, push subscriptions, and the server run baseli
 
 Configure `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, optional `VAPID_SUBJECT`, and `CRON_SECRET` on the server before turning on push delivery. `GET` or `POST /api/notifications/run` requires `Authorization: Bearer <CRON_SECRET>` and executes once each Pacific day through the `vercel.json` cron entry (`15 14 * * *`). Saving an availability revision through `/api/availability` or `scripts/apply-availability.mjs --apply`, and running `npm run notifications:run` after a research publish, invoke the same job, which acquires a leased row in `notification_job_lock`, records `last_lock_token` alongside `run_version` on `notification_run_state` inside a single transaction, and guards every user baseline update and subscription deletion by `last_lock_token` so an expired run cannot overwrite newer state. Account deletion removes `notification_settings` and `push_subscriptions` rows belonging to the deleted account inside the same transaction while leaving unbound Expo tokens untouched; baseline updates during a job run never re-insert a deleted account's row.
 
-Website visitors manage browser push and favorite rules at `/account/notifications` using `public/sw.js` and verify endpoint ownership against `webEndpoints` returned for the signed-in account. Web sign-out and account deletion clean up and unsubscribe the active browser push endpoint (`lib/browser-push-cleanup.ts`). App users open [Settings](adr/0028-mobile-settings-and-drive-filter.md) from the menu or, when signed in, from **Account**. Each user's first server run records a baseline without sending earlier events, and turning a rule on or changing a threshold intersects the stored baseline flags so no backlog fires.
+Website visitors manage browser push and favorite rules at `/account/notifications` using `public/sw.js` and verify endpoint ownership against `webEndpoints` returned for the signed-in account. Web sign-out and account deletion clean up and unsubscribe the active browser push endpoint (`lib/browser-push-cleanup.ts`). App users open [Settings](adr/0032-mobile-settings-and-drive-filter.md) from the menu or, when signed in, from **Account**. Each user's first server run records a baseline without sending earlier events, and turning a rule on or changing a threshold intersects the stored baseline flags so no backlog fires.
 
 ### On-device nearby notifications and background refresh
 
@@ -187,7 +205,7 @@ When the app returns to the foreground, it shows the in-memory catalog immediate
 
 ## Mobile development
 
-The app stores [map score spacing](adr/0027-mobile-map-score-spacing.md) separately in SQLite under `map-score-spacing-v1`. Older preferences can supply the initial value from `mapScoreSpacing` in `explore-preferences`.
+The app stores [map score spacing](adr/0031-mobile-map-score-spacing.md) separately in SQLite under `map-score-spacing-v1`. Older preferences can supply the initial value from `mapScoreSpacing` in `explore-preferences`.
 
 For mobile sign-in, set `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in `mobile/.env.local` or in the environment that builds the app. Use the same project URL and publishable key as the website. Expo includes these values in the app, so never use a service key. Check both settings in the built app before distributing it.
 
@@ -203,7 +221,7 @@ The app reassembles each spot before it calculates scores or filters results. Ac
 
 Explore and Stocking draw local pins while Google loads the map. Panning, zooming, and selecting a spot work on this surface even on a first launch in airplane mode. When Google finishes loading, the map uses the current position and zoom. If the connection drops after that, the app keeps the loaded map in place so any imagery the SDK still holds can stay visible.
 
-Both maps read the same [[0027-mobile-map-score-spacing]](adr/0027-mobile-map-score-spacing.md) choice from the device's Explore preferences. Changing the spacing leaves the scoring weights and filters alone.
+Both maps read the same [[0031-mobile-map-score-spacing]](adr/0031-mobile-map-score-spacing.md) choice from the device's Explore preferences. Changing the spacing leaves the scoring weights and filters alone.
 
 After changing Expo plugins, run `pnpm exec expo prebuild --platform android --no-install --no-clean` from `mobile` to update an existing Android project in place. The catalog plugin tells Gradle to rebuild the bundle when the generated catalog or shared TypeScript changes.
 

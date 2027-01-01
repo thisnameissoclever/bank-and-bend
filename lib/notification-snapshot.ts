@@ -1,5 +1,5 @@
 import { availabilityFor, fitAssessmentForDay, scoresForDay } from './model.ts';
-import type { ScoreWeights, Spot } from './model.ts';
+import type { AvailabilityTime, ScoreWeights, Spot } from './model.ts';
 import { validSeasonDate } from './seasonality.ts';
 import type { NotificationSnapshot, NotificationSpot } from './notification-decisions.ts';
 import type { StockingEvent } from './stocking.ts';
@@ -10,8 +10,9 @@ export function deliveryIdentity(event: StockingEvent): string {
 }
 
 /** Pass effective catalog spots and the same weights for both sides of a comparison. */
-export function notificationSnapshot(spots: readonly Spot[], day: string, weights: ScoreWeights, previous?: NotificationSnapshot): NotificationSnapshot {
+export function notificationSnapshot(spots: readonly Spot[], day: string, weights: ScoreWeights, previous?: NotificationSnapshot, at?: AvailabilityTime): NotificationSnapshot {
   if (!validSeasonDate(day)) throw new Error('Invalid Pacific calendar day');
+  const availabilityAt = at ?? day;
   const result: Record<string, NotificationSpot> = Object.create(null);
   for (const spot of spots) {
     if (typeof spot.id !== 'string' || !spot.id.trim()) continue;
@@ -26,7 +27,7 @@ export function notificationSnapshot(spots: readonly Spot[], day: string, weight
     result[spot.id] = {
       stocking: [...ids].sort().map(id => ({ id, status: 'confirmed' as const })),
       waterQualityAdvisoryId: water && (water.status === 'caution' || water.status === 'active') ? JSON.stringify([water.category ?? null, water.status, water.mealAdvice ?? null, water.advisoryId ?? null]) : null,
-      active: availabilityFor(spot, day).active,
+      active: availabilityFor(spot, availabilityAt).active,
       seasonalScore: scoresForDay(spot, day).seasonalProspects,
       overallScore: fitAssessmentForDay(spot, weights, day).score,
     };
@@ -42,10 +43,12 @@ export function notificationSnapshotPair(
   afterDay: string,
   weights: ScoreWeights,
   seen?: NotificationSnapshot,
+  beforeAt?: AvailabilityTime,
+  afterAt?: AvailabilityTime,
 ): { before: NotificationSnapshot; after: NotificationSnapshot; seen: NotificationSnapshot } {
-  const before = notificationSnapshot(beforeSpots, beforeDay, weights, seen);
+  const before = notificationSnapshot(beforeSpots, beforeDay, weights, seen, beforeAt);
   const accumulated = Object.assign(Object.create(null), seen, before) as NotificationSnapshot;
-  const after = notificationSnapshot(afterSpots, afterDay, weights, accumulated);
+  const after = notificationSnapshot(afterSpots, afterDay, weights, accumulated, afterAt);
   for (const id of Object.keys(after)) {
     if (!Object.hasOwn(before, id) && seen && Object.hasOwn(seen, id)) after[id].previouslySeen = true;
   }

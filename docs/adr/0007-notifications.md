@@ -48,7 +48,7 @@ The project rule is that a person's location never reaches the database. The own
 - **A person's own changes.** A person's own change to weights, a threshold, or a distance sends nothing. Moving to a new place sends nothing either: a spot there first notifies on its next new event (owner, 2026-12-22).
 - **High water.** The first release leaves high-water notices out of the advisory notification. The owner decided this on 2026-12-22.
 - **Grouping.** One run that affects several spots produces one grouped notification.
-- **Settings page.** The website has a notification settings page. The mobile apps include alerts in [Settings](0028-mobile-settings-and-drive-filter.md).
+- **Settings page.** The website has a notification settings page. The mobile apps include alerts in [Settings](0032-mobile-settings-and-drive-filter.md).
 
 ## Location
 

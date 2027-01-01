@@ -2,7 +2,7 @@
 title: Lessons learned
 type: history
 created: 2026-11-23
-updated: 2026-12-27
+updated: 2026-12-30
 verified_at: 705a357
 ---
 
@@ -18,7 +18,7 @@ An underlined spot name made only the title look tappable. Check that taps on th
 
 The Settings mockup put “Stocked” under “Favorite spots.” Neither label said what the switch turned off. Name the alert in the switch label and identify the trigger in the same row. Scroll the heading out of view and check that each row still distinguishes alerts about favorites from alerts about nearby spots. Turn on each nearby alert and check that its distance and any minimum score appear beside it.
 
-Measure heading spacing from the card border to the visible letters. The font added space above “Map score spacing” even with equal padding. Compare the visible top gap with the side and bottom gaps at small, default, and large text sizes.
+Measure heading spacing from the card border to the visible letters. The font added space above “Map score spacing” even with equal padding. Compare the visible top gap with the side and bottom gaps at the default text size and one step larger.
 
 The notification permission card kept its space after the device granted access and its only button disappeared. Check the screen before and after granting permission. Remove the whole row and its gap after success. Recheck permission when the app resumes so people can restore access if they turned it off.
 
@@ -28,15 +28,34 @@ On an Android tablet, dragging the Overall fit thumb left the value at “Any.�
 
 ## Check the whole map marker
 
-Two nearby spots could hide each other's scores because the map reserved space around each dot before trying to place a number. Try the available positions first. Check the whole tap target, including transparent space between a score and its name, so a tap on a neighboring dot opens the right spot. Run `node --experimental-strip-types --test tests/marker-layout.test.ts` and check the same pair in each [spacing setting](adr/0027-mobile-map-score-spacing.md). With all scoring weights at zero, check that a lone Stocking spot still shows its flag next to the question mark.
+Two nearby spots could hide each other's scores because the map reserved space around each dot before trying to place a number. Try the available positions first. Check the whole tap target, including transparent space between a score and its name, so a tap on a neighboring dot opens the right spot. Run `node --experimental-strip-types --test tests/marker-layout.test.ts` and check the same pair in each [spacing setting](adr/0031-mobile-map-score-spacing.md). With all scoring weights at zero, check that a lone Stocking spot still shows its flag next to the question mark.
 
-On Android, automatic text fitting shrank some numbers and stocking ages inside normal-sized markers. Use explicit sizes and check the longest stocking age at small, default, and large text sizes on a device. When a delivery window crosses the 45-day cutoff, the compact label can read “44d-1mo” because the older date rounds down to a whole month. Use elapsed days for both ends of that range on the mobile map.
+On Android, automatic text fitting shrank some numbers and stocking ages inside normal-sized markers. Use explicit sizes and check the longest stocking age at the default text size and one step larger on a device. When a delivery window crosses the 45-day cutoff, the compact label can read “44d-1mo” because the older date rounds down to a whole month. Use elapsed days for both ends of that range on the mobile map.
 
 Google Maps can report the position of a nearby marker when someone taps a score beside its dot. Use the tap position to identify the visible score. At a crowded zoom, tap the number and the dot separately. Both must open the same spot, and returning to the map must preserve the view.
+## Update a shared audit guide at its source
+
+Editing the generated Claude copy of the spot audit made Agent Kit Sync treat it as independently maintained. It stopped tracking both files in that skill. Check the [copy list](../.agents/agent-kit-sync-copies.json) before editing a skill. Change the source, then verify after sync that both files still appear in the list and match their sources. Check relative links from both directories because the overdue audit lives only under `.agents/skills`.
+
+## Explain the evidence behind a snow decision
+
+The Coldwater Lake explanation described snow covering the trail as a fact. It cited a measurement four miles away and omitted the model's estimate at the shore. The reviewer had inferred conditions along the walk. Compare the explanation with the dated sources and check that it distinguishes the observation, the estimate, and the likely effect on access. Follow [the snow access decision](adr/0027-deep-snow-and-access.md).
+
+## Check what anglers can find after an access decision changes
+
+The December 21 review hid previously verified banks based on high-water readings. The December 23 correction covered the spots paused in that day's work, leaving earlier decisions in place. When an access rule changes, scan inactive records, unresolved audits, and shared availability for older decisions based on the same evidence. Review each affected bank and verify the published status and directions under the [high-water decision](adr/0012-no-automated-high-water-gate.md).
+
+Neither bank matched a search for “Daybreak Regional Park and Boat Launch” even with filters cleared. Check the full facility name in Explore on the website and mobile app. With filters cleared, each associated bank should appear. With default filters, check which banks qualify and why.
+
+## Verify the files written by a research update
+
+The December 27 availability review found question marks in place of apostrophes and separators after research prose was assembled into the catalog. Read generated records back as UTF-8. Check changed prose in the catalog, proposal, and ledger. Leave URL query strings and genuine questions intact.
+
+Compare the ledger's review dates with the file and the shared record that will govern the live spot. Record a completed source sweep in both places when a shared record exists. When a required source failed, retain the earlier date and name the missing evidence. If an applied proposal already uses the research date, follow the naming rule in [Data model](DATA-MODEL.md#access-audit-availability-and-closures).
 
 ## Check all changes since the last website deployment
 
-Documentation and mobile releases triggered website builds because Vercel processes Git pushes independently of the GitHub Actions skip marker. Comparing only the last commit could also hide an earlier website edit in the same push. Use the comparison in [[ARCHITECTURE]](ARCHITECTURE.md#website-deployments). Run `node --test tests/ignore-website-build.test.mjs` and check that a mobile-only change skips the build while a change to `data/spots.json` still builds.
+Documentation and mobile releases triggered website builds because Vercel processes Git pushes independently of the GitHub Actions skip marker. Comparing only the last commit could also hide an earlier website edit in the same push. Use the comparison in [[ARCHITECTURE]](ARCHITECTURE.md#website-deployments). Run `node --test tests/ignore-website-build.test.mjs` and check that mobile-only and research-only changes skip the build while a mixed change that includes website code still builds.
 
 ## Check the catalog on a clean build
 
@@ -114,6 +133,8 @@ Spot details also exposed the research log and showed request errors in access f
 
 On a fresh Android installation in airplane mode, Explore counted 169 spots and Stocking counted 56, yet both maps were blank. The app handed the pins to Google as soon as it found a configured key. A previous online session could hide the problem by leaving imagery on the device. Draw the stored pins independently until the native map finishes loading. Test a first launch in airplane mode, open a spot, switch tabs, and reconnect without moving the viewport.
 
+Test the blue dot after a cold start in airplane mode too. On the Android emulator, Google's map requested GPS fixes, but the balanced location watch on the offline map left GPS idle. Request high accuracy while the offline map is visible. Verify the dot moves between fresh fixes, then reconnect and check that the native map takes over without a second dot.
+
 ## Check closures that commit out of order
 
 The mobile catalog used the largest audit ID to decide which local copy had newer closures. A transaction with a smaller ID could commit later without changing that number. Count committed entries in the append-only audit in the same query that reads the overrides. In the database test, commit ID 2 before ID 1 and verify that the catalog revision advances after each commit.
@@ -126,9 +147,9 @@ The Vercel preview served a Brotli-compressed detail file with a weak ETag. The 
 
 Two queries in one transaction could return the old access records and the next audit revision if a closure took effect between queries. PostgreSQL uses a new snapshot for each statement at its default isolation level. Read both in one statement. Test an empty set of overrides with an existing audit history as well as several accesses with different revisions.
 
-## Check mobile tests with the website compiler
+## Check mobile tests with the root compiler
 
-The mobile type check and refresh tests passed while the website preview failed on an untyped setter in a test fixture. The website compiler includes the root `tests` directory. The mobile compiler checks the app, and the Node test runner strips TypeScript annotations before execution. When a mobile change touches root tests, run both type checks and the production website build before publishing it.
+The mobile type check and refresh tests passed while the website preview failed on an untyped setter in a test fixture. The Node test runner strips TypeScript annotations before execution. The root type check still covers `tests` and the mobile compiler checks the app. Run both when a mobile change touches root tests. The production website build now uses [a narrower configuration](ARCHITECTURE.md#website-deployments).
 
 ## Check catalog refreshes with separate readers
 
@@ -223,3 +244,9 @@ A device check tapped and scrolled on the owner's phone while the owner was usin
 ## Allow every Google Play signing certificate on the Maps key
 
 The first copy installed from Google Play showed markers on a blank map. Play Console listed three signing certificates for the app: a classical key, a post-quantum key, and a previous key. The Android Maps key allowed only one of them. Adding the other two fixed the map on the same phone without a new build. Follow the [mobile build configuration](ARCHITECTURE.md#mobile-development) when adding fingerprints, and check the App signing page again after a signing key changes. To verify, install the app from Google Play and confirm that map imagery loads; a locally signed build cannot show this fault.
+
+## Attach pull request screenshots with gh --attach
+
+Pull request #111 pushed an unmerged orphan branch (`twt3/pr-111-screenshots`) holding seven PNGs, matching an older leftover branch (`twt3/pr-57-screenshots`) and earlier repository screenshot commits. The installed `gh` CLI (v2.108.0) already supported native `user-attachments` uploads through `--attach`, added in v2.99.0. The mistake came from assuming `gh` lacked image upload support without checking `gh pr edit --help`, combined with the shared `pr` skill suggesting `docs/pr-screenshots/`.
+
+Never commit screenshots into the repository or push orphan screenshot commits or branches. Write relative Markdown image paths (such as `![After](./after.png)`) in `--body-file` and pass `--attach ./after.png` on `gh pr create`, `gh pr edit`, `gh pr comment`, `gh pr review`, `gh issue create`, `gh issue edit`, or `gh issue comment` (up to 50 files per command). Check the installed CLI's `--help` output and current docs before claiming a tool lacks a capability. To verify, read back the pull request body with `gh pr view --json body`, confirm every embedded image URL points to `https://github.com/user-attachments/assets/...` with zero `raw.githubusercontent.com` links, and confirm `git ls-remote --heads origin` lists zero screenshot branches.

@@ -29,8 +29,17 @@ function fixture({ previous = BASE, environment = 'production', paths = ['docs/a
 }
 
 test('classifies maintenance paths and leaves unknown or website inputs eligible', () => {
-  for (const path of ['docs/a.md', 'tests/a.ts', 'mobile/a', 'brand/a', '.agents/a', '.claude/a', '.github/a', 'README.md', '.env.example', 'scripts/android-emulator.mjs', 'scripts/run-notifications.ts', 'data/research-refresh-2026-12-21.json', 'data/coverage-followup-2026-12-13-or.json']) assert.equal(affectsWebsite(path), false, path);
-  for (const path of ['Docs/a.md', 'README.MD', 'new.md/other', 'app/a', 'components/a', 'hooks/a', 'lib/a', 'public/a', 'db/a', 'proxy.ts', 'package.json', 'scripts/ignore-website-build.mjs', 'scripts/new.mjs', 'data/spots.json', 'data/access-audit.json', 'data/coverage-audit.json', 'data/new-2026-12-21.json', 'unknown']) assert.equal(affectsWebsite(path), true, path);
+  for (const path of ['docs/a.md', 'tests/a.ts', 'mobile/a', 'brand/a', '.agents/a', '.claude/a', '.github/a', 'README.md', '.env.example', 'scripts/android-emulator.mjs', 'scripts/run-notifications.ts', 'data/research-refresh-2026-12-21.json', 'data/coverage-followup-2026-12-13-or.json', 'data/spots.json', 'data/access-audit.json', 'data/coverage-audit.json', 'data/new-2026-12-21.json', 'lib/corpus-date.ts', 'scripts/publish-research.ts']) assert.equal(affectsWebsite(path), false, path);
+  for (const path of ['Docs/a.md', 'README.MD', 'new.md/other', 'app/a', 'components/a', 'hooks/a', 'lib/a', 'public/a', 'db/a', 'proxy.ts', 'package.json', 'scripts/ignore-website-build.mjs', 'scripts/new.mjs', 'data/nested/file.json', 'data/file.JSON', 'data/file.txt', 'unknown']) assert.equal(affectsWebsite(path), true, path);
+});
+
+test('skips snapshot research changes while preserving website and unknown builds', () => {
+  const research = ['data/spots.json', 'data/access-audit.json', 'data/coverage-audit.json'];
+  assert.equal(fixture({ paths: research }).skip, true);
+  assert.equal(fixture({ paths: ['data/research-refresh-2026-12-21.json', 'lib/corpus-date.ts'] }).skip, true);
+  assert.equal(fixture({ paths: [...research, 'scripts/publish-research.ts'] }).skip, true);
+  assert.equal(fixture({ paths: [...research, 'app/page.tsx'] }).skip, false);
+  assert.equal(fixture({ paths: [...research, 'unknown'] }).skip, false);
 });
 
 test('uses a complete endpoint diff and handles names, deletions, renames and net reverts', () => {
@@ -69,7 +78,24 @@ test('builds on invalid identifiers, matching commits, command failures and miss
 test('preserves deployment settings and invokes the filter without dependencies', () => {
   const config = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
   assert.deepEqual(config.regions, ['pdx1']);
-  assert.deepEqual(config.git.deploymentEnabled, { 'migrate-supabase': false, 'twt3/stocking-display': false });
+  assert.deepEqual(config.git.deploymentEnabled, { '**': false, main: true });
   assert.deepEqual(config.crons, [{ path: '/api/notifications/run', schedule: '15 14 * * *' }]);
   assert.equal(config.ignoreCommand, 'node scripts/ignore-website-build.mjs');
+  assert.equal(config.installCommand, 'pnpm --filter bank-and-bend... install --frozen-lockfile');
+});
+
+
+test('web type checking inherits the root inputs and excludes non-web projects', () => {
+  const root = JSON.parse(readFileSync(new URL('../tsconfig.json', import.meta.url), 'utf8'));
+  const web = JSON.parse(readFileSync(new URL('../tsconfig.web.json', import.meta.url), 'utf8'));
+  const nextConfig = readFileSync(new URL('../next.config.ts', import.meta.url), 'utf8');
+  assert.match(nextConfig, /typescript:\s*\{\s*tsconfigPath:\s*["']tsconfig\.web\.json["']/);
+  assert.equal(web.extends, './tsconfig.json');
+  assert.equal(web.include, undefined);
+  assert.equal(web.compilerOptions, undefined);
+  for (const entry of ['next-env.d.ts', '**/*.ts', '**/*.tsx', '.next/types/**/*.ts', '.next/dev/types/**/*.ts', '**/*.mts']) {
+    assert.ok(root.include.includes(entry), entry);
+  }
+  assert.deepEqual(web.exclude, [...root.exclude, 'mobile', 'tests', 'scripts']);
+  for (const entry of ['mobile', 'tests', 'scripts']) assert.ok(!root.exclude.includes(entry), entry);
 });

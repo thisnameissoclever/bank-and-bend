@@ -1,0 +1,639 @@
+{
+  "checkedAt": "2026-12-28",
+  "sourceRetrievalWindow": "2026-12-28",
+  "baselineCommit": "60fa8b2",
+  "baselineLocations": 656,
+  "privateDataChanged": false,
+  "existingRecordsModified": 0,
+  "addedIds": [
+    "sunnyside-park-pond-sweet-home",
+    "thompsons-mill-calapooia-bank",
+    "adair-pond-bank",
+    "corvallis-shawala-point-bank",
+    "brownsville-pioneer-park-calapooia-bank",
+    "philomath-marys-river-park-bank",
+    "bowers-rock-state-park-bank",
+    "simpson-park-pond-albany",
+    "avery-park-marys-river-bank",
+    "south-santiam-claude-cox-ramp-bank"
+  ],
+  "newLocations": 10,
+  "totalLocations": 666,
+  "newActiveLocations": 3,
+  "newActiveCurrentlyClosedBySchedule": [
+    "thompsons-mill-calapooia-bank"
+  ],
+  "newInactiveLocations": 7,
+  "newSupportedAccesses": 3,
+  "newUnresolvedAccesses": 7,
+  "newBlockedAccesses": 0,
+  "countsByState": {
+    "WA": 239,
+    "OR": 427
+  },
+  "scope": "Corvallis, Albany, Brownsville, Philomath, Shedd, and Sweet Home corridor inside existing 43.8 to 48.0 north, 125.0 to 120.0 west bounds and the 150-minute Open Source Routing Machine road screening limit.",
+  "distanceMethod": "Planar distance check for duplicate detection within 1.5 miles of existing spots.",
+  "routeMethod": "Non-live Open Source Routing Machine table API driving duration from Vancouver, Washington city center (45.6387, -122.6615) to each parking pin or general-area coordinate.",
+  "borderCheck": [
+    {
+      "name": "sunnyside-park",
+      "lat": 44.429646,
+      "lng": -122.609169,
+      "mins": 146.5,
+      "mi": 111.7
+    },
+    {
+      "name": "thompsons-park",
+      "lat": 44.460149,
+      "lng": -123.081625,
+      "mins": 119.9,
+      "mi": 92.8
+    },
+    {
+      "name": "adair-park",
+      "lat": 44.669179,
+      "lng": -123.220608,
+      "mins": 112.8,
+      "mi": 82.1
+    },
+    {
+      "name": "shawala-park",
+      "lat": 44.558325,
+      "lng": -123.262315,
+      "mins": 119.5,
+      "mi": 92.7
+    },
+    {
+      "name": "brownsville-park",
+      "lat": 44.392601,
+      "lng": -122.988256,
+      "mins": 123.2,
+      "mi": 98.2
+    },
+    {
+      "name": "philomath-park",
+      "lat": 44.53556,
+      "lng": -123.371117,
+      "mins": 129.5,
+      "mi": 98.5
+    },
+    {
+      "name": "bowers-rock-area",
+      "lat": 44.6334,
+      "lng": -123.1389,
+      "mins": 104.3,
+      "mi": 80
+    },
+    {
+      "name": "simpson-park-area",
+      "lat": 44.656158,
+      "lng": -123.068554,
+      "mins": 96,
+      "mi": 75.5
+    },
+    {
+      "name": "avery-park-area",
+      "lat": 44.552761,
+      "lng": -123.269822,
+      "mins": 119.9,
+      "mi": 93.3
+    },
+    {
+      "name": "claude-cox-area",
+      "lat": 44.4974,
+      "lng": -122.8222,
+      "mins": 124.9,
+      "mi": 96.5
+    }
+  ],
+  "fullOsrmScreenCount": 43,
+  "screenedDispositionCounts": {
+    "added": 10,
+    "prior-excluded": 11,
+    "outside-range": 8,
+    "excluded": 9,
+    "existing": 2,
+    "prior-deferred": 1,
+    "prior-unresolved": 1,
+    "prior-existing": 1
+  },
+  "screenedCandidates": [
+    {
+      "name": "simpson-park-albany",
+      "lat": 44.6447,
+      "lng": -123.0741,
+      "osrmMinutes": 98.9,
+      "osrmMiles": 77.3,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "simpson-park-pond-albany"
+    },
+    {
+      "name": "bowers-rock-state-park",
+      "lat": 44.6334,
+      "lng": -123.1389,
+      "osrmMinutes": 104.3,
+      "osrmMiles": 80,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "bowers-rock-state-park-bank"
+    },
+    {
+      "name": "thompsons-mill-state-heritage",
+      "lat": 44.4597,
+      "lng": -123.0826,
+      "osrmMinutes": 119.5,
+      "osrmMiles": 92.7,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "thompsons-mill-calapooia-bank"
+    },
+    {
+      "name": "sunnyside-park-pond-sweet-home",
+      "lat": 44.405,
+      "lng": -122.7115,
+      "osrmMinutes": 138.6,
+      "osrmMiles": 105.7,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "sunnyside-park-pond-sweet-home"
+    },
+    {
+      "name": "river-bend-county-park-sweet-home",
+      "lat": 44.4095,
+      "lng": -122.5672,
+      "osrmMinutes": 150,
+      "osrmMiles": 113.8,
+      "within150Minutes": true,
+      "disposition": "prior-excluded",
+      "record": "River Bend County Park"
+    },
+    {
+      "name": "below-green-peter-dam",
+      "lat": 44.4487,
+      "lng": -122.5505,
+      "osrmMinutes": 158.1,
+      "osrmMiles": 115.2,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Below Green Peter Dam"
+    },
+    {
+      "name": "billings-park-green-peter",
+      "lat": 44.4495,
+      "lng": -122.5454,
+      "osrmMinutes": 156.7,
+      "osrmMiles": 115.6,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Billings Park (Green Peter Lake)"
+    },
+    {
+      "name": "thistle-creek-ramp-green-peter",
+      "lat": 44.481,
+      "lng": -122.517,
+      "osrmMinutes": 167.2,
+      "osrmMiles": 119.8,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Thistle Creek Ramp (Green Peter Lake)"
+    },
+    {
+      "name": "whitcomb-creek-green-peter",
+      "lat": 44.4779,
+      "lng": -122.5071,
+      "osrmMinutes": 178.3,
+      "osrmMiles": 122.6,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Whitcomb Creek County Park (Green Peter Lake)"
+    },
+    {
+      "name": "cascadia-state-park",
+      "lat": 44.3974,
+      "lng": -122.481,
+      "osrmMinutes": 155.3,
+      "osrmMiles": 118.5,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Cascadia State Park"
+    },
+    {
+      "name": "adair-county-park-pond",
+      "lat": 44.678,
+      "lng": -123.226,
+      "osrmMinutes": 112,
+      "osrmMiles": 81.6,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "adair-pond-bank"
+    },
+    {
+      "name": "claude-cox-day-use-ramp",
+      "lat": 44.4974,
+      "lng": -122.8222,
+      "osrmMinutes": 124.9,
+      "osrmMiles": 96.5,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "south-santiam-claude-cox-ramp-bank"
+    },
+    {
+      "name": "edgewater-marina-foster",
+      "lat": 44.4098,
+      "lng": -122.6642,
+      "osrmMinutes": 139.6,
+      "osrmMiles": 107.9,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Edgewater County Marina"
+    },
+    {
+      "name": "old-river-road-long-tom",
+      "lat": 44.3737,
+      "lng": -123.2612,
+      "osrmMinutes": 141.1,
+      "osrmMiles": 106.6,
+      "within150Minutes": true,
+      "disposition": "prior-excluded",
+      "record": "Old River Road Access (Long Tom River)"
+    },
+    {
+      "name": "bundy-road-bridge-long-tom",
+      "lat": 44.38,
+      "lng": -123.2489,
+      "osrmMinutes": 144.4,
+      "osrmMiles": 107.5,
+      "within150Minutes": true,
+      "disposition": "prior-excluded",
+      "record": "Bundy Road Bridge Access (Long Tom River)"
+    },
+    {
+      "name": "marys-river-harris-rd",
+      "lat": 44.5812,
+      "lng": -123.508,
+      "osrmMinutes": 157.6,
+      "osrmMiles": 108.7,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Marys River at Harris Road Bridge"
+    },
+    {
+      "name": "crabtree-creek-or226",
+      "lat": 44.6546,
+      "lng": -122.8513,
+      "osrmMinutes": 108.9,
+      "osrmMiles": 81.2,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Oregon 226 Bridge (Crabtree Creek)"
+    },
+    {
+      "name": "calapooia-rm48",
+      "lat": 44.3339,
+      "lng": -122.7541,
+      "osrmMinutes": 145.4,
+      "osrmMiles": 110.3,
+      "within150Minutes": true,
+      "disposition": "prior-excluded",
+      "record": "Calapooia River (RM 48)"
+    },
+    {
+      "name": "mcdowell-creek-county-park",
+      "lat": 44.4682,
+      "lng": -122.675,
+      "osrmMinutes": 179.5,
+      "osrmMiles": 112.8,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "McDowell Creek County Park"
+    },
+    {
+      "name": "kiger-island-landing",
+      "lat": 44.5052,
+      "lng": -123.2142,
+      "osrmMinutes": 139.4,
+      "osrmMiles": 98.6,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Kiger Island Landing"
+    },
+    {
+      "name": "truax-island-access",
+      "lat": 44.5836,
+      "lng": -123.1817,
+      "osrmMinutes": 111.4,
+      "osrmMiles": 84.3,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Truax Island Access"
+    },
+    {
+      "name": "half-moon-bend-landing",
+      "lat": 44.5918,
+      "lng": -123.1843,
+      "osrmMinutes": 123.3,
+      "osrmMiles": 88.9,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Half Moon Bend Landing"
+    },
+    {
+      "name": "riverside-landing-corvallis",
+      "lat": 44.6027,
+      "lng": -123.1931,
+      "osrmMinutes": 118.4,
+      "osrmMiles": 88,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Riverside Landing (Corvallis)"
+    },
+    {
+      "name": "tripp-greenway-corvallis",
+      "lat": 44.6096,
+      "lng": -123.1865,
+      "osrmMinutes": 112.8,
+      "osrmMiles": 82.5,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Tripp Greenway (Corvallis)"
+    },
+    {
+      "name": "black-dog-landing",
+      "lat": 44.703,
+      "lng": -123.1349,
+      "osrmMinutes": 101,
+      "osrmMiles": 75.3,
+      "within150Minutes": true,
+      "disposition": "prior-excluded",
+      "record": "Black Dog Landing"
+    },
+    {
+      "name": "spring-hill-albany",
+      "lat": 44.6836,
+      "lng": -123.1217,
+      "osrmMinutes": 107.2,
+      "osrmMiles": 82.2,
+      "within150Minutes": true,
+      "disposition": "prior-excluded",
+      "record": "Spring Hill Greenway parcel"
+    },
+    {
+      "name": "sidney-access",
+      "lat": 44.8065,
+      "lng": -123.0901,
+      "osrmMinutes": 92,
+      "osrmMiles": 71.1,
+      "within150Minutes": true,
+      "disposition": "prior-excluded",
+      "record": "Sidney Access"
+    },
+    {
+      "name": "american-bottom-landing",
+      "lat": 44.7971,
+      "lng": -123.1152,
+      "osrmMinutes": 107.6,
+      "osrmMiles": 73.3,
+      "within150Minutes": true,
+      "disposition": "prior-excluded",
+      "record": "American Bottom Landing"
+    },
+    {
+      "name": "buckskin-mary-landing",
+      "lat": 44.4174,
+      "lng": -123.2267,
+      "osrmMinutes": 152.5,
+      "osrmMiles": 105.9,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Buckskin Mary Landing"
+    },
+    {
+      "name": "sam-daws-landing",
+      "lat": 44.4112,
+      "lng": -123.227,
+      "osrmMinutes": 135.3,
+      "osrmMiles": 101.5,
+      "within150Minutes": true,
+      "disposition": "prior-excluded",
+      "record": "OPRD boat-in Willamette River Greenway parcels (12 corridor parcels: Buckskin Mary, Marshall Island Landing, Gravel Bar, Beacon, Harkens Lake North/South, Hoacum Island, Halsey, Willis Refuge, Blue Ruin Island/Landing, Sam Daws, Scandia)"
+    },
+    {
+      "name": "hoacum-island-landing",
+      "lat": 44.4468,
+      "lng": -123.2283,
+      "osrmMinutes": 146.5,
+      "osrmMiles": 103,
+      "within150Minutes": true,
+      "disposition": "prior-excluded",
+      "record": "OPRD boat-in Willamette River Greenway parcels (12 corridor parcels: Buckskin Mary, Marshall Island Landing, Gravel Bar, Beacon, Harkens Lake North/South, Hoacum Island, Halsey, Willis Refuge, Blue Ruin Island/Landing, Sam Daws, Scandia)"
+    },
+    {
+      "name": "halsey-willamette",
+      "lat": 44.4063,
+      "lng": -123.2236,
+      "osrmMinutes": 133.3,
+      "osrmMiles": 101.3,
+      "within150Minutes": true,
+      "disposition": "prior-excluded",
+      "record": "OPRD boat-in Willamette River Greenway parcels (12 corridor parcels: Buckskin Mary, Marshall Island Landing, Gravel Bar, Beacon, Harkens Lake North/South, Hoacum Island, Halsey, Willis Refuge, Blue Ruin Island/Landing, Sam Daws, Scandia)"
+    },
+    {
+      "name": "freeway-lakes-west",
+      "lat": 44.591,
+      "lng": -123.063,
+      "osrmMinutes": 99.1,
+      "osrmMiles": 79.7,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "freeway-lakes-east-park-bank"
+    },
+    {
+      "name": "willamette-avery-park-corvallis",
+      "lat": 44.56,
+      "lng": -123.278,
+      "osrmMinutes": 119.5,
+      "osrmMiles": 93.6,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "avery-park-marys-river-bank"
+    },
+    {
+      "name": "marys-river-natural-area",
+      "lat": 44.557,
+      "lng": -123.29,
+      "osrmMinutes": 120,
+      "osrmMiles": 94.1,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Marys River Natural Area (Corvallis)"
+    },
+    {
+      "name": "philomath-marys-river-park",
+      "lat": 44.539,
+      "lng": -123.368,
+      "osrmMinutes": 128,
+      "osrmMiles": 98.2,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "philomath-marys-river-park-bank"
+    },
+    {
+      "name": "albany-talking-water-gardens",
+      "lat": 44.647,
+      "lng": -123.094,
+      "osrmMinutes": 104.1,
+      "osrmMiles": 79.5,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Talking Water Gardens"
+    },
+    {
+      "name": "albany-cox-creek-pond",
+      "lat": 44.633,
+      "lng": -123.08,
+      "osrmMinutes": 98.1,
+      "osrmMiles": 77.2,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "timber-linn-lake-north-bank"
+    },
+    {
+      "name": "corvallis-riverfront-park",
+      "lat": 44.565,
+      "lng": -123.258,
+      "osrmMinutes": 117.9,
+      "osrmMiles": 92.3,
+      "within150Minutes": true,
+      "disposition": "prior-deferred",
+      "record": "Corvallis North Riverfront Park boat and shore margins"
+    },
+    {
+      "name": "corvallis-shawala-point",
+      "lat": 44.5603,
+      "lng": -123.2602,
+      "osrmMinutes": 118.9,
+      "osrmMiles": 92.6,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "corvallis-shawala-point-bank"
+    },
+    {
+      "name": "monroe-long-tom-park",
+      "lat": 44.316,
+      "lng": -123.295,
+      "osrmMinutes": 146.6,
+      "osrmMiles": 110.2,
+      "within150Minutes": true,
+      "disposition": "prior-unresolved",
+      "record": "Monroe City Park Launch (Long Tom River)"
+    },
+    {
+      "name": "tangents-calapooia-brownsville",
+      "lat": 44.3935,
+      "lng": -122.9845,
+      "osrmMinutes": 122.2,
+      "osrmMiles": 98,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "brownsville-pioneer-park-calapooia-bank"
+    },
+    {
+      "name": "harrisburg-riverfront-south",
+      "lat": 44.2735,
+      "lng": -123.1735,
+      "osrmMinutes": 132.7,
+      "osrmMiles": 105.3,
+      "within150Minutes": true,
+      "disposition": "prior-existing",
+      "record": "harrisburg-riverfront-park-bank"
+    }
+  ],
+  "outsideRangeLeads": [
+    "Buckskin Mary Landing",
+    "Cascadia State Park",
+    "Billings Park (Green Peter Lake)",
+    "Marys River at Harris Road Bridge",
+    "Below Green Peter Dam",
+    "Thistle Creek Ramp (Green Peter Lake)",
+    "Whitcomb Creek County Park (Green Peter Lake)",
+    "McDowell Creek County Park"
+  ],
+  "excludedLeads": [
+    {
+      "name": "Talking Water Gardens",
+      "reason": "Engineered wastewater treatment wetland managed by Albany and Millersburg; visitors must stay on walking paths and fishing is not permitted."
+    },
+    {
+      "name": "Edgewater County Marina",
+      "reason": "Private-slip marina on Foster Lake with no confirmed public bank-fishing area separate from existing Foster Reservoir park listings."
+    },
+    {
+      "name": "Oregon 226 Bridge (Crabtree Creek)",
+      "reason": "Oregon 2024 aerial imagery shows a two-lane highway bridge over Crabtree Creek with no boat ramp, no developed public parking lot, steep vegetated riprap shoulders, and private pasture or driveway southeast of the crossing; both north and south sides lack verified public access."
+    },
+    {
+      "name": "Kiger Island Landing",
+      "reason": "Oregon Parks and Recreation Department Willamette River Greenway inventory point (centroid only) with no developed public parking lot or verified land approach."
+    },
+    {
+      "name": "Truax Island Access",
+      "reason": "Oregon Parks and Recreation Department Willamette River Greenway road-entrance inventory point with no confirmed public parking lot, open-access sign, or bank-fishing route."
+    },
+    {
+      "name": "Half Moon Bend Landing",
+      "reason": "Oregon Parks and Recreation Department Willamette River Greenway inventory point with no notes, developed public parking lot, or verified land approach."
+    },
+    {
+      "name": "Riverside Landing (Corvallis)",
+      "reason": "Oregon Parks and Recreation Department Willamette River Greenway inventory point (centroid only) with no developed public parking lot or verified land approach."
+    },
+    {
+      "name": "Tripp Greenway (Corvallis)",
+      "reason": "Oregon Parks and Recreation Department Willamette River Greenway inventory point (centroid only) with no developed public parking lot or verified land approach."
+    },
+    {
+      "name": "Marys River Natural Area (Corvallis)",
+      "reason": "City of Corvallis describes this 74-acre riparian wetland off Southwest Brooklane Drive as a nature-walk site with an accessible boardwalk for birding and wetland plants; no fishing designation or bank-fishing opening is documented."
+    }
+  ],
+  "existingMatchedLeads": [
+    {
+      "name": "Freeway Lakes Middle and West Lakes",
+      "matchedSpotId": "freeway-lakes-east-park-bank",
+      "reason": "2024 aerial imagery confirms one public gravel lot off Three Lakes Road east of Interstate 5 serving the east and middle lakes; the west lake lies across Interstate 5 with no separate public parking lot."
+    },
+    {
+      "name": "Cox Creek Pond (Albany)",
+      "matchedSpotId": "timber-linn-lake-north-bank",
+      "reason": "Oregon 2024 aerial imagery at 44.633, -123.08 shows commercial buildings and apartments with no separate pond; Cox Creek is open to year-round trout fishing only inside Timber-Linn Park, already mapped as timber-linn-lake-north-bank."
+    }
+  ],
+  "boatLaunchChecklist": [
+    {
+      "launch": "Claude Cox Day Use Ramp (South Santiam River)",
+      "westSide": "Paved lot visible west of Gross Street bridge; dry casting bank clear of launch lane and Waterloo Falls unconfirmed (added inactive as south-santiam-claude-cox-ramp-bank).",
+      "eastSide": "Wooded steep bank upstream of falls; no verified public lot or route on the east shore."
+    },
+    {
+      "launch": "Freeway Lakes ramp (Three Lakes Road)",
+      "westSide": "No public parking lot west of Interstate 5.",
+      "eastSide": "Single gravel lot off Three Lakes Road already covered by existing freeway-lakes-east-park-bank."
+    },
+    {
+      "launch": "Edgewater County Marina (Foster Lake)",
+      "westSide": "Boat slips and marina facilities; excluded with no separate public bank area.",
+      "eastSide": "Covered separately by existing south-santiam-andrew-wiley-park-bank and foster-reservoir-gedney-creek-bank."
+    },
+    {
+      "launch": "Oregon 226 Bridge (Crabtree Creek)",
+      "westSide": "Two-lane highway crossing north bank shows steep vegetated riprap shoulders and no ramp or developed public parking lot on 2024 aerial imagery (excluded).",
+      "eastSide": "South bank borders highway shoulder and private pasture or driveway with no ramp or verified public parking lot (excluded)."
+    }
+  ],
+  "sunnysideStockingEventsAdded": 32,
+  "limitations": [
+    "Linn County Parks direct pages returned HTTP 403 on December 28, 2026; Sunnyside Park Pond relies on live Oregon State Marine Board status, live Oregon Department of Fish and Wildlife records, and centered 2024 aerial imagery.",
+    "City of Philomath parks pages returned HTTP 403 on December 28, 2026; Marys River Park is held inactive with walk.minutes null until city rules and closure status are verified live."
+  ]
+}

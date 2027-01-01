@@ -1,0 +1,66 @@
+# Upper Cowlitz corridor coverage expansion, December 28, 2026
+
+This report records a targeted Washington coverage expansion across the Upper Cowlitz River, Tilton River, Rainey Creek, Mayfield Lake, and Lake Scanewa corridor inside the existing bounds (`43.8` to `48.0` degrees north, `125.0` to `120.0` degrees west) and the 150-minute non-live Open Source Routing Machine (OSRM) road screening limit from Vancouver, Washington city center (`45.6387, -122.6615`). Starting from commit `d801e73` (`683` locations: `246` Washington and `437` Oregon), this expansion adds `3` distinct Washington listings (all inactive unresolved), bringing the catalog to `686` locations (`249` Washington and `437` Oregon). Existing bounds, drive filters, and all `683` baseline records stay unchanged.
+
+## Contents
+
+- [Summary of additions](#summary-of-additions)
+- [Aerial inspection and pin verification](#aerial-inspection-and-pin-verification)
+- [Stocking, regulations, and advisories](#stocking-regulations-and-advisories)
+- [Boat-launch checklist](#boat-launch-checklist)
+- [Non-added candidates and road screening](#non-added-candidates-and-road-screening)
+- [Two-pass search reconciliation](#two-pass-search-reconciliation)
+- [Source limitations](#source-limitations)
+
+Supporting structured data is in [data/coverage-expansion-2026-12-28-upper-cowlitz.json](../../data/coverage-expansion-2026-12-28-upper-cowlitz.json) and [data/coverage-audit.json](../../data/coverage-audit.json).
+
+## Summary of additions
+
+| ID | Water and place | Status | Access audit | Road estimate | Key finding |
+| --- | --- | --- | --- | ---: | --- |
+| `cowlitz-river-bud-allen-park-bank` | Upper Cowlitz River at Leonard Bud Allen Park (Cowlitz Falls Campground), Randle | Inactive | Unresolved | 148.5 min | Free day-use and boat-launch parking lot verified at 889 Peters Road (superseding an earlier 152.07-minute exclusion); park is closed outside May 15 through September 13, 2026, and riparian conifers hide both banks beside the ramp. |
+| `mayfield-harmony-lakeside-guest-bank` | Mayfield Lake at Harmony Lakeside Resort, Silver Creek | Inactive | Unresolved | 105.6 min | Private recreational vehicle and cabin resort advertising guest fishing and daily boat dock rentals on Mayfield Lake; upgraded from deferred audit status with 24 Mayfield Lake stocking events matched from sibling listings (22 confirmed rainbow trout deliveries, 1 confirmed tiger muskie delivery, and 1 scheduled annual-plan allocation). |
+| `cowlitz-river-maple-grove-guest-bank` | Upper Cowlitz River at Maple Grove Resort, Randle | Inactive | Unresolved | 143.3 min | Private membership recreational vehicle park and nine-hole golf course advertising 1,400 feet of Cowlitz River frontage south of the State Route 131 bridge; non-member access, parking, and wooded bank trail need confirmation. |
+
+## Aerial inspection and pin verification
+
+Every placed parking pin and candidate waterfront was inspected on centered Esri World Imagery exports (Vantor Vivid tiles) using the returned extent metadata and Esri `identify` capture dates:
+
+- **Leonard Bud Allen Park (`cowlitz-river-bud-allen-park-bank`, imagery captured `2025-07-05`):** Parking (`46.499673, -122.014972`) centers on the wide paved and gravel turnaround lot labeled Boat Launch Parking on the Lewis County Public Utility District site map (`148.5` minutes, `116.0` miles, snap `8` meters; entrance day-use lot sits at `146.0` minutes). The fishing pin and `walk.minutes` stay withheld because conifer canopy covers the riverbank on both sides of the boat ramp and dock.
+- **Harmony Lakeside Resort (`mayfield-harmony-lakeside-guest-bank`, imagery captured `2025-07-07`):** Centered crops south of State Route 122 show campground loops, gravel boat-launch parking with trailers, and three boat docks extending into Mayfield Lake. Both pins stay withheld because signage separating moored slip rentals from guest shore fishing is invisible on imagery and non-guest day access is unconfirmed.
+- **Maple Grove Resort (`cowlitz-river-maple-grove-guest-bank`, imagery captured `2022-09-30`):** Centered imagery east of the State Route 131 bridge shows the recreational vehicle loops and nine-hole golf course separated from the glacial-blue Cowlitz River bend by a dense riparian treeline. Both pins stay withheld pending operator confirmation of access terms and trails.
+- **Non-added imagery checks:** Centered views confirmed lily-pad marshland surrounding Davis Lake, dense conifers and neighboring homes around the inactive Chapman parcel, no cleared public park or easement at the Rainey Creek mouth flats, and narrow bridge-shoulder approaches at Bremer Bridge and State Route 131.
+
+## Stocking, regulations, and advisories
+
+- **Stocking:** Harmony Lakeside Resort shares all `24` Mayfield Lake stocking events (`22` confirmed rainbow trout deliveries, `1` confirmed tiger muskie delivery, and `1` scheduled annual-plan allocation) already verified on `mayfield-lake-park-bank`, `mayfield-ike-kinswa`, `mayfield-lake-resort-guest-bank`, and `mayfield-mossyrock-hatchery-bank` (`checkedAt: 2026-12-28`, `nextReviewAt: 2027-01-04`). Washington Department of Fish and Wildlife (WDFW) Fish Plants records confirm `202` total 2025-2026 rows in Lewis County, including 2025-2026 Mossyrock Hatchery catchable rainbow trout deliveries to Rainey Creek (`2,500` on June 23, 2026, and `2,750` on July 14, 2026; left off the map as `unresolved` pending public access confirmation). Lake Scanewa shows no WDFW Fish Plants rows after June 2023.
+- **Regulations:** Under Washington Administrative Code (WAC) `220-312-030(17)`, the upstream Lake Scanewa boundary on the Cowlitz arm is the posted Lewis County Public Utility District sign on Peters Road; WDFW states two-pole fishing is prohibited on Lake Scanewa, trout daily limit is 10 with an 8-inch minimum length (release wild rainbow and wild cutthroat trout), and hatchery Chinook and coho salmon allow 6 per day (minimum 12 inches, up to 2 adults). Upstream to Forest Road 1270 (`subsection (18)(e)`), the Upper Cowlitz River is closed to all angling within posted Closed Waters signs around the adult fish release site (`subsection (18)(e)(i)`), and otherwise stays open year-round with release of wild rainbow and wild cutthroat trout, hatchery Chinook and coho salmon (daily limit 6, up to 2 adults), and September 1 through October 31 anti-snagging and night closures. Mayfield Lake (`subsection (51)`) is open year-round from Mayfield Dam to Onion Rock Bridge (closed waters from Tacoma Power safety signs at Onion Rock Bridge to Mossyrock Dam), with trout daily limit 10 and 8-inch minimum length (release wild rainbow and wild cutthroat trout), two-pole fishing prohibited per WDFW, special bass, channel catfish, and walleye limits, and hatchery Chinook and coho salmon open September 1 through December 31 (daily limit 6, minimum length 12 inches, up to 2 adults). WDFW emergency rules checked December 28, 2026 list no closures for these waters.
+- **Water quality and fish advisories:** Lewis County Public Health, Washington State Toxic Algae, and Washington Department of Health (DOH) fish advisories were checked on December 28, 2026 with no local water advisory posted. All three additions carry `status: "none-found"`, matching 13 of the 14 baseline Cowlitz River listings (all except `cowlitz-mission-bar`, which carries an active statewide bass mercury advisory) and all four sibling Mayfield Lake listings, while noting DOH statewide mercury advice on bass and northern pikeminnow in the summary (trout and salmon are outside those limits). All three set `nextReviewAt` to January 11, 2027.
+
+## Boat-launch checklist
+
+- **Leonard Bud Allen Park / Cowlitz Falls Campground boat ramp:** Both west and east sides of the ramp apron and dock are shaded by riparian conifers with no cleared dry casting opening confirmed outside the launch lane (`cowlitz-river-bud-allen-park-bank`, inactive).
+- **Harmony Lakeside Resort launch and docks:** West cove shore shows wooded edges with no confirmed casting spot; east cove holds three moored boat docks rented daily (`mayfield-harmony-lakeside-guest-bank`, inactive).
+- **Kosmos boat launch:** Tacoma Power lists the launch and parking lot closed as of October 1, 2026, and the former Kosmos mill cleanup grounds remain closed per Washington Department of Ecology records (reconfirmed `excluded`).
+- **Cowlitz Falls Day Use Park launch:** Outside the 150-minute road screen at `154.8` minutes (`outside-range`).
+- **Taidnapam Park and Taidnapam North launches:** Tacoma Power lists both launches closed; shore approaches remain covered by `riffe-lake-taidnapam-fishing-bridge` and `riffe-lake-taidnapam-north-fishing-trail`.
+
+## Non-added candidates and road screening
+
+All `33` reconciled candidates (`10` inside 150 minutes, `1` duplicate typo reconciliation, and `22` outside 150 minutes) are listed in `data/coverage-expansion-2026-12-28-upper-cowlitz.json`:
+
+- **Added (`3`):** `cowlitz-river-bud-allen-park-bank`, `mayfield-harmony-lakeside-guest-bank`, and `cowlitz-river-maple-grove-guest-bank`.
+- **Newly recorded unresolved (`3`):** Bremer Bridge on State Route 508 (`119.2` min), Rainey Creek from mouth to United States Highway 12 (`125.0` min at highway; `132.4` min at mouth flats), and the State Route 131 Cowlitz River bridge right-of-way (`141.5` min). For all three, WDFW Water Access Sites, WDFW Shore Fishing Sites, Washington Department of Ecology Coastal Atlas, and Lewis County Public Utility District recreation pages (plus Tacoma Power park pages for Bremer Bridge and Rainey Creek) were checked with no public fishing lot or shoreline easement listed.
+- **Reconfirmed excluded (`3`):** Davis Lake (`119.2` min; almost nonexistent shoreline access per WDFW), Chapman WDFW parcel (`122.1` min; `WebReady=0`, `Launch=0`, removed from agency website in 2020), and Kosmos boat launch and former mill banks (`129.4` min; Tacoma Power closure and Ecology cleanup site).
+- **Reconciled existing or duplicate (`2`):** Taidnapam Park (`137.6` min; existing `riffe-lake-taidnapam-fishing-bridge`, normally active and closed December 20, 2026 through January 1, 2027) and WDFW Shore Fishing Sites OBJECTID `265` (Icehouse Lake stored one degree north at `46.661441` instead of `45.661441`; matches `icehouse-lake-roadside-bank`). Two stale December 12 unresolved audit duplicates (`Taidnapam Park fishing bridge` and `Lake Scanewa day-use bank`) were also reconciled to `existing` and `duplicate`.
+- **Outside 150-minute range (`22`):** Alder Lake Park Tacoma Power (`150.3` min), Woods Creek Watchable Wildlife Area (`151.8` min), Copper Canyon Creek Take-Out Site (`152.2` min), Silverbrook / United States Highway 12 (`153.6` min), Cowlitz Falls Day Use Park (`154.8` min), Iron Creek Campground (`156.4` min), Cora Bridge (`158.5` min), Cowlitz Falls Dam downstream fishing access (`160.4` min), Pipeline WDFW parcel (`160.7` min), Packwood (`164.0` min), Skate Creek / High Bridge (`169.9` min), La Wis Wis Campground (`176.1` min), North Fork Cispus Campground (`177.2` min), Tower Rock (`178.2` min), Ohanapecosh Campground (`183.5` min), Forest Road 25 Cispus River bridge (`186.3` min), Packwood Lake Trailhead (`188.4` min), Leech Lake in Yakima County (`195.7` min), Dog Lake in Yakima County (`196.0` min), Walupt Lake Campground (`210.8` min), Long Lake in Lewis County (`223.3` min), and Big Creek Campground (`239.4` min).
+
+Updated running totals in `data/coverage-audit.json` hold `1,606` records (`586` added, `168` existing, `407` excluded, `154` deferred, `165` outside-range, `103` unresolved, and `23` duplicate), preserving all seven historical summary keys inside `counts` and prior `sourceUrls` on updated entries.
+
+## Two-pass search reconciliation
+
+Pass 1 swept state Geographic Information System and stocking feeds (WDFW Water Access Sites, WDFW Shore Fishing Sites, WDFW Major Fishing Areas and AllLakes, WDFW 2025-2026 Fish Plants, and Washington Department of Ecology Coastal Atlas). Pass 2 independently swept operator, utility, resort, trail, and county health portals (Lewis County Public Utility District pages and PDFs, Tacoma Power park and flow pages, RV Inn Style Resorts, KM Resorts, Visit Rainier, Lewis County Public Health, DOH fish advisories, and Washington State Toxic Algae) alongside prior `data/coverage-audit.json` open and excluded rows. Reconciling both passes produced `33` distinct candidates, reconciled the Ecology Coastal Atlas OBJECTID 805 lead into the existing Alder Lake Park entrance entry, and closed two stale December 12 unresolved duplicates.
+
+## Source limitations
+
+WDFW Shore Fishing Sites OBJECTID `265` contains a one-degree latitude error placing Icehouse Lake inside Lewis/Skamania border queries. The Lewis County Public Utility District site map PDF is dated 2017 and omits the exact 2026 placement of the Peters Road fishing boundary sign. Tacoma Power moved its river-flows and lake-levels status page to `/community-environment-parks/parks-recreation/river-flows-lake-levels/`, and KM Resorts redirects `/resorts/maple-grove-rv-resort/` to HTTP 404 while serving `/maple-grove/`. Absence of a posted health advisory does not establish a recent toxin or contaminant sample.

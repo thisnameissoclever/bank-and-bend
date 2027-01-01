@@ -1,0 +1,434 @@
+{
+  "reportDate": "2026-12-29",
+  "baseCommit": "2759f63e6bd2695e8859623d7c61f2d5823008fb",
+  "scope": "Revisit 15 unresolved audit rows (all 13 pre-December-28 dated unresolved rows, Mill City 7th Street Ramp row 1685, and Jackson's Drift row 1809) plus 14 newly screened county, municipal, port, and state shore-access gaps inside the existing 43.8 to 48.0 degrees north, 125.0 to 120.0 degrees west bounds and 150-minute non-live Open Source Routing Machine road screening limit from Vancouver, Washington city center (45.6387, -122.6615).",
+  "catalogTotals": {
+    "before": {
+      "total": 742,
+      "WA": 265,
+      "OR": 477
+    },
+    "after": {
+      "total": 747,
+      "WA": 265,
+      "OR": 482
+    },
+    "addedSpotIds": [
+      "nestucca-three-rivers-boat-launch-bank",
+      "nehalem-bay-county-ramp-bank",
+      "nehalem-bay-wheeler-waterfront-park",
+      "nehalem-river-city-docks",
+      "columbia-astoria-east-basin-ramp-bank"
+    ],
+    "baselinePreservedCount": 742
+  },
+  "revisitedUnresolvedRows": [
+    {
+      "auditIndex": 787,
+      "name": "Chehalis River at Oakville",
+      "state": "WA",
+      "osrmMinutes": 117.5,
+      "osrmMiles": 99.6,
+      "disposition": "existing",
+      "matchedSpotId": "chehalis-oakville-downstream-bank"
+    },
+    {
+      "auditIndex": 788,
+      "name": "Tradewinds Road, Port of Kalama",
+      "state": "WA",
+      "osrmMinutes": 65.0,
+      "osrmMiles": 48.1,
+      "disposition": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 800,
+      "name": "Julia Butler Hansen Refuge Columbia wildlife drive bank",
+      "state": "WA",
+      "osrmMinutes": 99.0,
+      "osrmMiles": 70.2,
+      "disposition": "existing",
+      "matchedSpotId": "columbia-julia-butler-hansen-whitetail-bank"
+    },
+    {
+      "auditIndex": 801,
+      "name": "Julia Butler Hansen Refuge Brooks Slough pump pond and slough bank",
+      "state": "WA",
+      "osrmMinutes": 93.5,
+      "osrmMiles": 70.1,
+      "disposition": "existing",
+      "matchedSpotId": "brooks-slough-refuge-pump-pond"
+    },
+    {
+      "auditIndex": 804,
+      "name": "Wind River and Drano county launch banks",
+      "state": "WA",
+      "osrmMinutes": 73.7,
+      "osrmMiles": 51.3,
+      "disposition": "duplicate",
+      "matchedSpotId": null,
+      "pairedAuditIndices": [
+        179,
+        180
+      ]
+    },
+    {
+      "auditIndex": 806,
+      "name": "Fort Cascades public Columbia frontage",
+      "state": "WA",
+      "osrmMinutes": 63.9,
+      "osrmMiles": 44.7,
+      "disposition": "existing",
+      "matchedSpotId": "hamilton-island-launch-bank"
+    },
+    {
+      "auditIndex": 807,
+      "name": "Avery Park launch-side land access",
+      "state": "WA",
+      "osrmMinutes": 122.9,
+      "osrmMiles": 93.6,
+      "disposition": "existing",
+      "matchedSpotId": "columbia-avery-park-bank"
+    },
+    {
+      "auditIndex": 863,
+      "name": "Fort Cascades frontage",
+      "state": "WA",
+      "osrmMinutes": 63.9,
+      "osrmMiles": 44.7,
+      "disposition": "existing",
+      "matchedSpotId": "hamilton-island-launch-bank"
+    },
+    {
+      "auditIndex": 1001,
+      "name": "Nellie Corser Unit Duncan Creek loop",
+      "state": "WA",
+      "osrmMinutes": 47.4,
+      "osrmMiles": 34.3,
+      "disposition": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1004,
+      "name": "Corvallis Willamette Park Goodnight Avenue bank",
+      "state": "OR",
+      "osrmMinutes": 125.1,
+      "osrmMiles": 94.9,
+      "disposition": "existing",
+      "matchedSpotId": "willamette-park-goodnight-avenue-bank"
+    },
+    {
+      "auditIndex": 1005,
+      "name": "Corvallis Willamette Boat Landing at Crystal Lake Sports Fields",
+      "state": "OR",
+      "osrmMinutes": 122.4,
+      "osrmMiles": 93.8,
+      "disposition": "existing",
+      "matchedSpotId": "willamette-crystal-lake-boat-landing-bank"
+    },
+    {
+      "auditIndex": 1007,
+      "name": "Cook Creek Put-in",
+      "state": "OR",
+      "osrmMinutes": 155.3,
+      "osrmMiles": 88.0,
+      "disposition": "outside-range",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1008,
+      "name": "Packsaddle Park launch margins",
+      "state": "OR",
+      "osrmMinutes": 114.7,
+      "osrmMiles": 90.8,
+      "disposition": "existing",
+      "matchedSpotId": "north-santiam-packsaddle-park-bank"
+    },
+    {
+      "auditIndex": 1685,
+      "name": "7th Street Ramp (Mill City, North Santiam River)",
+      "state": "OR",
+      "osrmMinutes": 107.7,
+      "osrmMiles": 85.5,
+      "disposition": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1809,
+      "name": "Jackson's Drift (Nestucca River above Three Rivers confluence)",
+      "state": "OR",
+      "osrmMinutes": 144.1,
+      "osrmMiles": 101.2,
+      "disposition": "unresolved",
+      "matchedSpotId": null
+    }
+  ],
+  "newlyScreenedGaps": [
+    {
+      "auditIndex": 1810,
+      "name": "Three Rivers Boat Launch (Hanson Road, Nestucca River)",
+      "state": "OR",
+      "coordinates": {
+        "lat": 45.23436,
+        "lng": -123.87469
+      },
+      "osrmMinutes": 143.8,
+      "osrmMiles": 101.1,
+      "disposition": "added",
+      "matchedSpotId": "nestucca-three-rivers-boat-launch-bank"
+    },
+    {
+      "auditIndex": 1811,
+      "name": "Nehalem Bay County Boat Launch (Tideland Road)",
+      "state": "OR",
+      "coordinates": {
+        "lat": 45.70724,
+        "lng": -123.88721
+      },
+      "osrmMinutes": 126.6,
+      "osrmMiles": 93.2,
+      "disposition": "added",
+      "matchedSpotId": "nehalem-bay-county-ramp-bank"
+    },
+    {
+      "auditIndex": 1812,
+      "name": "Wheeler Waterfront Park (Nehalem Bay)",
+      "state": "OR",
+      "coordinates": {
+        "lat": 45.69033,
+        "lng": -123.882
+      },
+      "osrmMinutes": 127.1,
+      "osrmMiles": 93.5,
+      "disposition": "added",
+      "matchedSpotId": "nehalem-bay-wheeler-waterfront-park"
+    },
+    {
+      "auditIndex": 1813,
+      "name": "City of Nehalem H Street Dock (Nehalem River)",
+      "state": "OR",
+      "coordinates": {
+        "lat": 45.71767,
+        "lng": -123.89316
+      },
+      "osrmMinutes": 128.0,
+      "osrmMiles": 92.6,
+      "disposition": "added",
+      "matchedSpotId": "nehalem-river-city-docks"
+    },
+    {
+      "auditIndex": 1814,
+      "name": "Port of Astoria East Basin Boat Ramp (36th Street)",
+      "state": "OR",
+      "coordinates": {
+        "lat": 46.19467,
+        "lng": -123.80238
+      },
+      "osrmMinutes": 117.0,
+      "osrmMiles": 86.6,
+      "disposition": "added",
+      "matchedSpotId": "columbia-astoria-east-basin-ramp-bank"
+    },
+    {
+      "auditIndex": 1815,
+      "name": "City of Nehalem Tohls Street Dock (Nehalem River)",
+      "state": "OR",
+      "coordinates": {
+        "lat": 45.71671,
+        "lng": -123.89374
+      },
+      "osrmMinutes": 128.0,
+      "osrmMiles": 94.1,
+      "disposition": "existing",
+      "matchedSpotId": "nehalem-river-city-docks"
+    },
+    {
+      "auditIndex": 1816,
+      "name": "Port of Garibaldi Marina, Boat Ramp, and Public Piers",
+      "state": "OR",
+      "coordinates": {
+        "lat": 45.55441,
+        "lng": -123.91434
+      },
+      "osrmMinutes": 130.3,
+      "osrmMiles": 90.9,
+      "disposition": "excluded",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1817,
+      "name": "Netarts Landing Boat Launch (Netarts Bay)",
+      "state": "OR",
+      "coordinates": {
+        "lat": 45.43047,
+        "lng": -123.94618
+      },
+      "osrmMinutes": 124.1,
+      "osrmMiles": 87.7,
+      "disposition": "excluded",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1818,
+      "name": "Whalen Island Boat Launch (Sand Lake Estuary)",
+      "state": "OR",
+      "coordinates": {
+        "lat": 45.27315,
+        "lng": -123.94767
+      },
+      "osrmMinutes": 142.3,
+      "osrmMiles": 100.1,
+      "disposition": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1819,
+      "name": "Youngs Bay Yacht Club Boat Ramp (Astoria Yacht Club Park)",
+      "state": "OR",
+      "coordinates": {
+        "lat": 46.17076,
+        "lng": -123.8366
+      },
+      "osrmMinutes": 125.3,
+      "osrmMiles": 89.6,
+      "disposition": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1820,
+      "name": "Pacific City Landing (Tillamook County, Nestucca River)",
+      "state": "OR",
+      "coordinates": {
+        "lat": 45.19714,
+        "lng": -123.96534
+      },
+      "osrmMinutes": 152.3,
+      "osrmMiles": 97.4,
+      "disposition": "outside-range",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1821,
+      "name": "Maupin City Park (City of Maupin, Lower Deschutes River)",
+      "state": "OR",
+      "coordinates": {
+        "lat": 45.17347,
+        "lng": -121.07374
+      },
+      "osrmMinutes": 162.9,
+      "osrmMiles": 129.1,
+      "disposition": "outside-range",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1822,
+      "name": "South Fork Willapa WDFW Access (Pacific County)",
+      "state": "WA",
+      "coordinates": {
+        "lat": 46.65018,
+        "lng": -123.72136
+      },
+      "osrmMinutes": 161.8,
+      "osrmMiles": 127.4,
+      "disposition": "outside-range",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1823,
+      "name": "South Bend WDFW Access (Pacific County)",
+      "state": "WA",
+      "coordinates": {
+        "lat": 46.6716,
+        "lng": -123.81606
+      },
+      "osrmMinutes": 168.9,
+      "osrmMiles": 132.9,
+      "disposition": "outside-range",
+      "matchedSpotId": null
+    }
+  ],
+  "boatLaunchChecklist": [
+    {
+      "launch": "Three Rivers Boat Launch (Oregon State Marine Board object ID 1306, Tillamook County)",
+      "northSide": "Added as inactive unresolved nestucca-three-rivers-boat-launch-bank with verified gravel parking at 45.23402, -123.87502.",
+      "southSide": "Riparian canopy hides bank edges outside the drift-boat launch throat; private pastures border both sides of Hanson Road."
+    },
+    {
+      "launch": "Nehalem Bay County Ramp (Oregon State Marine Board object ID 1282, Tillamook County)",
+      "northSide": "Added as inactive unresolved nehalem-bay-county-ramp-bank with verified paved parking at 45.70705, -123.88718.",
+      "southSide": "Shore-casting rules on the boarding docks and high-tide footing along the south tidal beach clear of launch lanes need confirmation."
+    },
+    {
+      "launch": "Wheeler Waterfront Park (Oregon State Marine Board object ID 1214, City of Wheeler)",
+      "northSide": "Private marina slips adjoin the north boundary of the municipal park.",
+      "southSide": "Added as inactive unresolved nehalem-bay-wheeler-waterfront-park; live city rules are gated behind a Cloudflare anti-bot challenge."
+    },
+    {
+      "launch": "City of Nehalem H Street and Tohls Street Docks (Oregon State Marine Board object IDs 322 and 1307, City of Nehalem)",
+      "northSide": "H Street north dock paired with paved downtown parking and mapped as inactive unresolved nehalem-river-city-docks.",
+      "southSide": "Tohls Street south dock sits 360 feet south near restrooms and matches nehalem-river-city-docks on row 1815."
+    },
+    {
+      "launch": "Port of Astoria East Basin Boat Ramp (Oregon State Marine Board object ID 1621, Port of Astoria)",
+      "northSide": "Early 2025 causeway removal severed foot access to the offshore breakwater; new boarding docks finished December 9, 2026.",
+      "southSide": "Added as inactive unresolved columbia-astoria-east-basin-ramp-bank with verified paid launch parking at 46.19425, -123.80150; shore casting clear of ramp lanes and Riverwalk tracks needs confirmation."
+    },
+    {
+      "launch": "Port of Garibaldi Ramp and Marina (Oregon State Marine Board object IDs 68, 378, and 545, Port of Garibaldi)",
+      "northSide": "Excluded: March 11, 2026 Ordinance No. 15 Part XIII Section 24 prohibits fishing from Port walkways, wharves, docks, barges, and piers.",
+      "southSide": "Public Pier's End, 613 Commercial Street dock, and Cargo Dock (commercial permission only) open exclusively for crabbing."
+    },
+    {
+      "launch": "Netarts Landing Boat Launch (Oregon State Marine Board object ID 334, Tillamook County)",
+      "northSide": "Excluded: live ODFW Northwest Zone regulations close Netarts Bay and tributaries to salmon, steelhead, and trout angling.",
+      "southSide": "Marine-zone species only; no accepted freshwater or anadromous target fishery."
+    },
+    {
+      "launch": "Whalen Island Boat Launch (Oregon State Marine Board object ID 348, Tillamook County)",
+      "northSide": "Left off the map as unresolved: March 15, 2024 imagery shows broad shallow tidal mudflats across Sand Lake Estuary.",
+      "southSide": "Neither Tillamook County Parks nor ODFW documents an established shore-fishing bank at Whalen Island."
+    },
+    {
+      "launch": "Youngs Bay Yacht Club Boat Ramp (Oregon State Marine Board object ID 1041, City of Astoria)",
+      "northSide": "Left off the map as unresolved: City of Astoria owns the parklands parcel and maps a 1-lane fee ramp on Youngs Bay.",
+      "southSide": "Non-member public bank-fishing permission alongside the yacht club lease and dry shore footing need confirmation."
+    },
+    {
+      "launch": "7th Street Ramp (Oregon State Marine Board object ID 1232, City of Mill City)",
+      "northSide": "Refreshed as unresolved on row 1685: July 24, 2025 imagery shows a narrow residential street and wooded bank without an off-street public lot.",
+      "southSide": "Directly opposite active supported north-santiam-kimmel-park-bank (0.078 miles across the river)."
+    }
+  ],
+  "limitations": [
+    "Direct automated requests to https://www.ci.wheeler.or.us/ (redirecting to https://www.cityofwheeleror.gov/), https://www.nehalem.gov/, and https://www.ci.mill-city.or.us/ returned HTTP 403, and headless Playwright hit Cloudflare anti-bot verification challenges on all three municipal sites on December 29, 2026; challenges were not bypassed, keeping those municipal rules pending.",
+    "Direct automated requests to https://portofkalama.com/ failed with a closed connection; live /recreation/, /marina/, /recreation/marine-park/, and /recreation/louis-rasmussen-park/ pages were verified in headless Playwright and the July 2025 Parks and Recreation Rules PDF was read directly.",
+    "Port of Garibaldi Ordinance No. 15 (amended March 11, 2026, 54 pages) and Port of Astoria Ordinance No. 02-01 (adopted September 18, 2002, 3 pages) were published as image-only scanned PDFs; key sections (Part IV, Part XIII Section 24, Part XVIII, and all three pages of Ordinance No. 02-01) were inspected visually page by page.",
+    "All 742 baseline data/spots.json records from PR 1 (2759f63) stay byte-for-byte unchanged, and all prior sourceUrls on every updated data/coverage-audit.json row are preserved verbatim without removal.",
+    "Oregon Health Authority harmful algae bloom ArcGIS endpoint returned 64 records on December 29, 2026 with zero active cyanobacteria alerts naming the Nestucca River, Three Rivers, Nehalem Bay, Nehalem River, Tillamook Bay, or Astoria."
+  ],
+  "searchPasses": {
+    "pass1AgencyAndGisInventories": [
+      "Paginated the complete Oregon State Marine Board Boating_Access_Sites_OA layer (1,074 features inside 43.8 to 48.0 degrees north, 125.0 to 120.0 degrees west) and Washington Department of Fish and Wildlife LocatorsWM layer 10 (696 features) against all 742 catalog locations and 1,810 audit rows.",
+      "Screened all 15 revisited unresolved rows and 14 newly discovered county, municipal, port, and state shore-access gaps against non-live Open Source Routing Machine driving durations from Vancouver, Washington city center (45.6387, -122.6615).",
+      "Queried Oregon Shoreline Access Inventory and Oregon Parklands ownership layers for every in-range coastal, municipal, and port candidate.",
+      "Verified live Oregon Department of Fish and Wildlife Northwest Zone, Columbia River Zone, Willamette Zone, Regulation Updates, Easy Angling Northwest Zone, trout stocking schedule, Washington WAC 220-312-030, and Oregon Health Authority fish consumption and harmful algae bloom advisories on December 29, 2026."
+    ],
+    "pass2ManagerPdfsBrowserAndImagery": [
+      "Visually read scanned primary port ordinances: Port of Garibaldi Ordinance No. 15 (amended March 11, 2026, pages 1 through 5, 21 through 24, 33 through 40, and 51 through 54) and Port of Astoria Ordinance No. 02-01 (pages 1 through 3).",
+      "Read live Port of Astoria East Mooring Basin, Parking Information, East Basin Causeway Removal (January 1, 2025), and East Mooring Basin Dock Replacement Project Advances (December 9, 2026) pages, plus live Tillamook County Boat Launches and Day Use Access Parking Pass pages.",
+      "Parsed Tillamook Estuaries Partnership Nehalem River Water Guide Book (2024) and Nestucca and Sand Lake Water Guide Book (2023), and verified Port of Kalama recreation pages in headless Playwright alongside the July 2025 Parks and Recreation Rules PDF.",
+      "Inspected centered 2024 Oregon Statewide Imagery Program and 2024 through 2025 Esri World Imagery exports (with plotted coordinate overlays for Three Rivers Boat Launch, Nehalem Bay County Ramp, and Port of Astoria East Basin Boat Ramp)."
+    ],
+    "reconciliationSummary": "Revisited 15 unresolved audit rows in place (9 matched existing, 1 bundled duplicate on row 804 referencing rows 179 and 180, 1 moved outside-range on row 1007, and 4 refreshed unresolved on rows 788, 1001, 1685, and 1809) and appended 14 newly screened county, municipal, port, and state gap rows (5 added, 1 paired existing on row 1815, 2 excluded, 2 off-map unresolved, and 4 outside-range), growing data/spots.json from 742 to 747 locations (265 Washington and 482 Oregon) and data/coverage-audit.json from 1,810 to 1,824 rows while lowering unresolved entries from 93 to 84 with deferred staying at 0."
+  },
+  "auditTotalsAfterUpdate": {
+    "totalRecords": 1824,
+    "added": 647,
+    "existing": 290,
+    "excluded": 462,
+    "deferred": 0,
+    "outside-range": 299,
+    "unresolved": 84,
+    "duplicate": 42
+  }
+}
