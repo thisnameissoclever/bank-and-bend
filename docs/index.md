@@ -64,6 +64,9 @@ Read these before designing or changing the apps, comments, accounts, notificati
 - [[0034-mobile-map-score-spacing]](adr/0034-mobile-map-score-spacing.md) covers Comfy, Balanced, and Dense on the Explore and Stocking maps.
 - [[0035-mobile-settings-and-drive-filter]](adr/0035-mobile-settings-and-drive-filter.md) explains where app preferences and the drive filter belong.
 - [[0036-mobile-map-and-results]](adr/0036-mobile-map-and-results.md) covers spot selection, map framing, and clearing filters while keeping the search.
+- [[0031-private-paid-fisheries]](adr/0031-private-paid-fisheries.md) defines how Explore lists private paid fisheries and which waters get public stocking reviews.
+- [[0032-water-advisory-end-dates]](adr/0032-water-advisory-end-dates.md) defines when water hazards warn on spot cards and how the display date expires.
+- [[0033-website-display-density]](adr/0033-website-display-density.md) defines the website setting for interface spacing and map points.
 
 ## History
 

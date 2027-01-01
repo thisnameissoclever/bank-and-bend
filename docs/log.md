@@ -557,3 +557,12 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-31: coastal 2027 stocking schedule correction
 
 - The [December 31 stocking schedule correction](research/2026-12-31-stocking-schedule-correction.md) updates ten Tillamook-office stillwaters after a later reading of the ODFW 2027 printable schedule. Historical 2026 events stay. Club and Indian Springs stocking dates stay at the earlier check because member schedules and the farm site could not be read. The stocking run stays unfinished while those 15 records remain due.
+
+## 2027-01-01: private paid fisheries
+
+- [The private paid fisheries decision](adr/0031-private-paid-fisheries.md) puts Oregon Fishing Club waters, Indian Springs Trout Farm, and similar facilities in Explore's paid fishing filter. Updated the stocking review scope, evidence rules, and catalog fields.
+
+## 2027-01-01: advisory warnings and website density
+
+- [The advisory decision](adr/0032-water-advisory-end-dates.md) keeps meal limits in spot details and gives water advisory warnings an end date when the evidence supports one. The research procedure covers published and estimated dates.
+- [The website density decision](adr/0033-website-display-density.md) uses one setting for interface spacing and marker grouping on the Explore and Stocking maps.

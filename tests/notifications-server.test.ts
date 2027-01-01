@@ -12,7 +12,8 @@ import {
   type Statement,
 } from '../lib/database.ts';
 import {WEIGHTS, availabilityFor, fitAssessmentForDay, scoresForDay, type Spot} from '../lib/model.ts';
-import {notificationSnapshotPair} from '../lib/notification-snapshot.ts';
+import {notificationSnapshot, notificationSnapshotPair} from '../lib/notification-snapshot.ts';
+import {decideFavoriteNotifications} from '../lib/notification-decisions.ts';
 import {createNotificationRoutes, verifyCronSecret} from '../lib/notification-routes.ts';
 import {projectSpotsForNotifications, runNotificationJob} from '../lib/notification-service.ts';
 import {createAvailabilityStore} from '../lib/availability-store.ts';
@@ -704,6 +705,70 @@ test('Web Push encrypts RFC 8291 payloads, validates endpoints, and prunes HTTP 
   );
   assert.equal(expoResult.sent, 1);
   assert.deepEqual(expoResult.goneTokens, ['ExponentPushToken[deadToken123456]']);
+});
+
+test('notification projection preserves dated advisory decisions and legacy snapshot identity', () => {
+  const base = createSampleSpot('dated-advisory', 'Dated advisory', {
+    sources: [{id: 'water-source', title: 'Private source text', url: 'https://example.org/private', checkedAt: '2026-03-01', kind: 'health', supports: 'Private source details'}],
+    waterQuality: {
+      status: 'active', category: 'combined', advisoryKind: 'fish-consumption', mealAdvice: 'catch-and-release',
+      advisoryId: 'existing-advisory', summary: 'Private summary', checkedAt: '2026-03-01',
+      nextReviewAt: '2026-04-01', nextReviewAction: 'Private action', sourceIds: ['water-source'],
+      advisoryEnd: {through: '2026-03-10', basis: 'published', reason: 'Private reason'},
+    },
+  });
+  const water = base.waterQuality!;
+  const cases: Spot[] = [
+    base,
+    {...base, waterQuality: {...water, advisoryEnd: {...water.advisoryEnd!, basis: 'estimated'}}},
+    {...base, waterQuality: {...water, advisoryKind: 'bacteria'}},
+    {...base, waterQuality: {...water, category: 'cyanobacteria', advisoryKind: 'cyanobacteria', advisoryEnd: {...water.advisoryEnd!, includesMealAdvice: true}}},
+    {...base, waterQuality: {...water, category: 'bacteria', advisoryKind: undefined, advisoryEnd: {...water.advisoryEnd!, includesMealAdvice: false}}},
+    {...base, waterQuality: {...water, category: undefined, advisoryKind: undefined, advisoryEnd: {...water.advisoryEnd!, basis: 'estimated', includesMealAdvice: true}}},
+    {...base, waterQuality: {...water, advisoryEnd: {...water.advisoryEnd!, through: '2026-02-30'}}},
+    {...base, waterQuality: {...water, advisoryEnd: {...water.advisoryEnd!, includesMealAdvice: 'true'}}} as unknown as Spot,
+  ];
+  for (const spot of cases) {
+    const projected = JSON.parse(JSON.stringify(projectSpotsForNotifications([spot]))) as Spot[];
+    for (const day of ['2026-03-10', '2026-03-11']) {
+      assert.deepEqual(notificationSnapshot(projected, day, WEIGHTS), notificationSnapshot([spot], day, WEIGHTS));
+    }
+    assert.doesNotMatch(JSON.stringify(projected), /Private|private-history|45\.6543|122\.7123/);
+  }
+  const published = projectSpotsForNotifications([cases[0]]) as unknown as Spot[];
+  const estimated = projectSpotsForNotifications([cases[1]]) as unknown as Spot[];
+  const otherHazard = projectSpotsForNotifications([cases[2]]) as unknown as Spot[];
+  assert.equal(scoresForDay(published[0], '2026-03-11').seasonalProspects, 7);
+  assert.equal(scoresForDay(estimated[0], '2026-03-11').seasonalProspects, null);
+  assert.equal(scoresForDay(otherHazard[0], '2026-03-11').seasonalProspects, null);
+  const covered = JSON.parse(JSON.stringify(projectSpotsForNotifications([cases[3]]))) as Spot[];
+  assert.equal(covered[0].waterQuality?.advisoryEnd?.includesMealAdvice, true);
+  assert.equal(scoresForDay(covered[0], '2026-03-11').seasonalProspects, 7);
+  const uncovered = JSON.parse(JSON.stringify(projectSpotsForNotifications([cases[4]]))) as Spot[];
+  assert.equal(uncovered[0].waterQuality?.advisoryEnd?.includesMealAdvice, false);
+  assert.equal(scoresForDay(uncovered[0], '2026-03-11').seasonalProspects, null);
+  const legacy = createSampleSpot('dated-advisory', 'Dated advisory', {sources: base.sources, waterQuality: {...water, advisoryKind: undefined, advisoryEnd: undefined}});
+  const prior = JSON.parse(JSON.stringify(projectSpotsForNotifications([legacy]))) as Spot[];
+  const pair = notificationSnapshotPair(prior, '2026-03-10', published, '2026-03-10', WEIGHTS);
+  assert.equal(pair.before[base.id].waterQualityAdvisoryId, pair.after[base.id].waterQualityAdvisoryId);
+  const settings = {accountId: USER_A, favoriteIds: [base.id]};
+  assert.equal(decideFavoriteNotifications({snapshot: pair.before, settings}, {snapshot: pair.after, settings}), null);
+  const expired = notificationSnapshot(published, '2026-03-11', WEIGHTS);
+  assert.equal(expired[base.id].waterQualityAdvisoryId, pair.after[base.id].waterQualityAdvisoryId);
+  assert.equal(expired[base.id].waterQualityAdvisoryExpired, true);
+  const renewed = {...base, waterQuality: {...water, advisoryEnd: {...water.advisoryEnd!, through: '2026-04-10'}}};
+  const renewedSnapshot = notificationSnapshot([renewed], '2026-03-11', WEIGHTS);
+  const advisorySettings = {...settings, stocked: false, prospects: false, reopened: false};
+  const decide = (before: typeof expired, after: typeof expired) => decideFavoriteNotifications({snapshot: before, settings: advisorySettings}, {snapshot: after, settings: advisorySettings});
+  assert.equal(decide(expired, renewedSnapshot), null);
+  const newAlert = {...renewed, waterQuality: {...renewed.waterQuality, advisoryId: 'new-advisory'}};
+  const newSnapshot = notificationSnapshot([newAlert], '2026-03-11', WEIGHTS);
+  assert.deepEqual(decide(expired, newSnapshot)?.reasons, [{type: 'advisory', spotIds: [base.id]}]);
+  const newExpired = notificationSnapshot([{...base, waterQuality: {...water, advisoryId: 'new-expired'}}], '2026-03-11', WEIGHTS);
+  assert.equal(decide(expired, newExpired), null);
+  const legacySnapshot = notificationSnapshot([{...base, waterQuality: {...water, status: 'none-found'}}], '2026-03-11', WEIGHTS);
+  assert.equal(legacySnapshot[base.id].waterQualityAdvisoryExpired, undefined);
+  assert.deepEqual(decide(legacySnapshot, newSnapshot)?.reasons, [{type: 'advisory', spotIds: [base.id]}]);
 });
 
 test('notification job lease prevents overlapping runs, preserves catch-and-release advisories across all real spots, and isolates bad Web Push keys', async () => {

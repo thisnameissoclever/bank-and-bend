@@ -2,7 +2,7 @@
 title: Stocking view
 type: reference
 created: 2026-11-03
-updated: 2026-12-23
+updated: 2027-01-01
 sources:
   - code: lib/stocking-view.ts
   - code: app/StockingView.tsx
@@ -29,7 +29,7 @@ A passed plan counts as a delivery on its window's last day, under the condition
 
 ## Grouped markers
 
-Both tabs group map markers that would overlap at the current zoom. The spot the list ranks first leads its group and keeps its own score and flag; a selected spot always leads. A `+N` button after the flag counts the other spots. They leave the map and the tab order, and the list still shows each one. `lib/marker-groups.ts` holds the rules for both map providers.
+Both website tabs group map markers at the current zoom. The [Display density setting](adr/0033-website-display-density.md) adjusts grouping on both map providers. The spot the list ranks first leads its group and keeps its own score and flag. A selected spot always leads. A `+N` button after the flag counts the other spots. They leave the map and the tab order, and the list still shows each one. `lib/marker-groups.ts` holds the rules for both map providers.
 
 “Fit all visible spots” and `+N` choose the closest zoom step at which every spot is on the map and every drawn marker, with its flag, badge, and `+N`, is inside it and clear of the top controls, the active-filter bar, the map key, the map tools, the zoom buttons, the scale bar, the attribution, and the imagery note. From 761 px up, the side detail panel takes its width from the map, so the whole map and its controls, scale bar, attribution, and imagery note stay beside it. From 761 to 1100 px, the list also steps aside while the panel is open, and returns where it was when the panel closes. “Back to details” refits the inspected spot only when the returning panel or list would cut or cover its score or pins. When the map’s edge would cut a marker’s `+N` count or stocking tag, both are hidden, so neither reads as a smaller number or stands alone. A selected or unavailable marker without a stocking tag starts its count farther out, clear of its larger circle or dashed ring. A map under 260 px wide hides the key and the scale bar, and the Map and Satellite buttons stack under 160 px. The phone's detail sheet does not count. Each zoom is tried centered first, then shifted just enough to clear those controls. When no view qualifies, the map uses a plain bounds fit, and a map under 260 px wide then shows the selected marker, or else the one that stands for the most spots, centering the score of a marker too wide to fit. The Google map uses whole zooms.
 
@@ -37,7 +37,7 @@ Both tabs group map markers that would overlap at the current zoom. The spot the
 
 > ⚠️ The width `countWidth` gives a `+N` tab decides how many markers a regional view can hold. A few pixels wider folded the default desktop view from 19 markers to 15.
 
-Markers regroup when the zoom, the set of spots, the sort choice, the selection, the filters or stocking options, the scoring weights, or a flag changes. A pan or a reorder alone, such as an arriving road time, keeps the leaders. A road time that moves a spot past the drive filter changes the set of spots, so the map regroups.
+Markers regroup when display density, zoom, the set of spots, the sort choice, selection, filters or stocking options, scoring weights, or a flag changes. A pan or a reorder alone, such as an arriving road time, keeps the leaders. A road time that moves a spot past the drive filter changes the set of spots, so the map regroups.
 
 > ⚠️ `+N` is its own marker beside the leader. Both are buttons, and a button inside a button breaks keyboard and screen-reader use.
 
@@ -56,6 +56,8 @@ The key's header folds it to its title. It starts open on desktop and folded on 
 ## Inclusion and filters
 
 A spot qualifies with a delivery in the last 365 days or a current or upcoming stocking window that starts within the next year. The delivery can be confirmed or assumed under the [passed plan rules](STOCKING.md#evidence-and-fields). Zero quantities and discontinued programs are excluded. When an agency cancels or diverts a release, record that in the event notes. The app excludes that plan from upcoming stockings and assumed deliveries. Other qualifying events at the same spot still count.
+
+[Private paid fisheries](adr/0031-private-paid-fisheries.md) appear in Explore under the paid fishing filter.
 
 The date range alone cannot tell you whether fish remain or stocking will continue. Use Open access only to exclude inactive spots.
 

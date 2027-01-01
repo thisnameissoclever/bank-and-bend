@@ -6,7 +6,7 @@ export type SeasonalSpotLike={
  seasonality?:Seasonality|null;
  seasonalOverride?:SeasonalOverride|null;
  seasonalCheckedAt?:string;
- waterQuality?:Pick<WaterQuality,'status'|'mealAdvice'|'checkedAt'|'sourceIds'>|null;
+ waterQuality?:Pick<WaterQuality,'status'|'mealAdvice'|'checkedAt'|'sourceIds'|'category'|'advisoryKind'|'advisoryEnd'>|null;
  sources?:readonly Pick<Source,'id'|'title'|'url'>[];
  scores?:{seasonalProspects?:number|null};
  scoreReasons?:{seasonalProspects?:string};
@@ -63,6 +63,47 @@ export function validSeasonDate(value:unknown):value is string{
  if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;
  const parsed=new Date(value+'T00:00:00Z');
  return Number.isFinite(parsed.getTime())&&parsed.toISOString().slice(0,10)===value;
+}
+export function validAdvisoryEnd(value:unknown):value is NonNullable<WaterQuality['advisoryEnd']>{
+ if(!value||typeof value!=='object'||Array.isArray(value))return false;
+ const end=value as Record<string,unknown>;
+ return validSeasonDate(end.through)&&(end.basis==='published'||end.basis==='estimated')&&typeof end.reason==='string'&&end.reason.trim().length>0&&(end.includesMealAdvice===undefined||typeof end.includesMealAdvice==='boolean');
+}
+export function advisoryExpired(review:Pick<WaterQuality,'advisoryEnd'>,day:string):boolean{
+ return validSeasonDate(day)&&validAdvisoryEnd(review.advisoryEnd)&&day>review.advisoryEnd.through;
+}
+function mealAdviceExpired(review:Pick<WaterQuality,'advisoryEnd'|'advisoryKind'|'category'>,day:string):boolean{
+ const end=review.advisoryEnd;
+ return validAdvisoryEnd(end)&&end.basis==='published'&&advisoryExpired(review,day)
+  &&((review.advisoryKind??review.category)==='fish-consumption'||end.includesMealAdvice===true);
+}
+export function waterQualityCardVisible(review:WaterQuality,day:string):boolean{
+ if(review.status==='unavailable')return true;
+ if(review.status!=='active'&&review.status!=='caution')return false;
+ if(advisoryExpired(review,day))return false;
+ const kind=review.advisoryKind??review.category;
+ return kind!=='fish-consumption'&&kind!=='general';
+}
+export function waterQualityLabel(review:WaterQuality,day:string):string{
+ if((review.status==='active'||review.status==='caution')&&advisoryExpired(review,day)){
+  const kind=review.advisoryKind??review.category;
+  if(kind==='bacteria')return 'Previous bacteria warning';
+  if(kind==='cyanobacteria')return 'Previous algae warning';
+  if(kind==='fish-consumption')return mealAdviceExpired(review,day)?'Previous fish consumption limits':'Fish consumption limits';
+  if(review.mealAdvice==='catch-and-release'&&!mealAdviceExpired(review,day))return 'Catch-and-release advice';
+  return 'Previous water advisory';
+ }
+ if((review.advisoryKind??review.category)==='fish-consumption'&&review.status==='active')return 'Fish consumption limits';
+ if((review.advisoryKind??review.category)==='cyanobacteria'&&review.status==='caution')return 'Algae caution';
+ return {'none-reported':'No active advisory reported','none-found':'No active advisory found',caution:'Water quality caution',active:'Active water advisory',unavailable:'Advisory status unavailable'}[review.status];
+}
+export function advisoryEndLabel(review:WaterQuality,day:string):string|null{
+ if(!validAdvisoryEnd(review.advisoryEnd))return null;
+ const kind=review.advisoryKind??review.category;
+ const coversMealAdvice=review.advisoryEnd.basis==='published'&&(kind==='fish-consumption'||review.advisoryEnd.includesMealAdvice===true);
+ if(kind!=='bacteria'&&kind!=='cyanobacteria'&&!coversMealAdvice
+  &&(kind==='fish-consumption'||review.mealAdvice==='catch-and-release'))return null;
+ return (review.advisoryEnd.basis==='estimated'?'Expected through ':'Through ')+shortDate(review.advisoryEnd.through,day);
 }
 /** Accepts MM-DD with February 29 allowed so annual rules stay intact across leap years. */
 export function validMonthDay(value:unknown):value is string{
@@ -282,6 +323,7 @@ export function seasonAssessment(spot:SeasonalSpotLike,date:SeasonDate=new Date(
  };
  const advisory=wq;
  if(advisory?.status==='active'&&advisory.mealAdvice==='catch-and-release'
+  &&!mealAdviceExpired(advisory,asOf)
   &&validSeasonDate(advisory.checkedAt)&&advisory.checkedAt<=asOf
   &&validSources(advisory.sourceIds)&&advisory.sourceIds.length>0
   &&advisory.sourceIds.every(id=>spot.sources?.some(source=>source.id===id))){

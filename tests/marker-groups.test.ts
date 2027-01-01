@@ -1,4 +1,5 @@
 import {test} from 'node:test';
+import {normalizeDisplayDensity,DISPLAY_DENSITY_KEY} from '../lib/display-density.ts';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {supportedPin,type Spot} from '../lib/model.ts';
@@ -364,25 +365,89 @@ test('reduced motion leaves map markers without transitions, so a move can be me
  assert.match(css,/prefers-reduced-motion:reduce\)\{[^{}]*\.map-view \*:not\(\.leaflet-proxy\)\{transition:none!important\}/);
 });
 
+
+test('density derives nested groups and retains all IDs, including flags, rings and paid badges',()=>{
+ const items=[item('a',0,0,{flagWidth:24,paid:true,ring:5}),item('b',10),item('c',110),item('d',180),item('e',180)];
+ const balanced=groupMarkers(items,{selectedId:'b'}),comfy=groupMarkers(items,{selectedId:'b',density:'comfy'}),dense=groupMarkers(items,{selectedId:'b',density:'dense'});
+ const ids=items.map(i=>i.id).sort();
+ for(const groups of [balanced,comfy,dense])assert.deepEqual(every(groups),ids);
+ const owner=(groups:typeof balanced,id:string)=>groups.find(g=>g.id===id||g.memberIds.includes(id))!.id;
+ for(const group of balanced){
+  assert.ok(dense.some(g=>g.id===group.id));
+  for(const id of group.memberIds)assert.equal(owner(comfy,id),owner(comfy,group.id));
+ }
+ assert.equal(balanced[0].id,'b');assert.equal(comfy[0].id,'b');assert.equal(dense[0].id,'b');
+});
+test('dense can expose a hidden member and checks the changed count footprint',()=>{
+ const items=[item('a',0),item('near',10),item('edge',69)];
+ assert.deepEqual(leaders(groupMarkers(items)),['a']);
+ assert.deepEqual(leaders(groupMarkers(items,{density:'dense'})),['a','edge']);
+ const crowded=[item('a',0),...Array.from({length:10},(_,i)=>item('n'+i,0)),item('edge',76)];
+ const dense=groupMarkers(crowded,{density:'dense'});
+ const byId=new Map(crowded.map(i=>[i.id,i]));
+ for(let i=0;i<dense.length;i++)for(let j=i+1;j<dense.length;j++){
+  for(const a of footprint(byId.get(dense[i].id)!,dense[i].memberIds.length))for(const b of footprint(byId.get(dense[j].id)!,dense[j].memberIds.length))
+   assert.ok(!(a.left<b.right+1&&b.left<a.right+1&&a.top<b.bottom+1&&b.top<a.bottom+1));
+ }
+});
+test('density toggles retain the original baseline after reorder and pan',()=>{
+ const group=createGrouper(),view={zoom:9,selectedId:null,sort:'drive',weights:'w',filters:'f'};
+ const items=[item('a',0),item('near',10),item('edge',69)];
+ const baseline=group(items,view);
+ const moved=[...items].reverse().map(i=>({...i,x:i.x+200,y:i.y-100}));
+ assert.deepEqual(leaders(group(moved,{...view,density:'dense'})),['a','edge']);
+ assert.deepEqual(group(moved,{...view,density:'balanced'}),baseline);
+ assert.deepEqual(leaders(group(moved,{...view,density:'comfy'})),['a']);
+});
+test('all densities draw coincident points separately from split zoom',()=>{
+ const items=[item('a',0),item('b',0)];
+ for(const density of ['comfy','balanced','dense'] as const){
+  assert.deepEqual(leaders(groupMarkers(items,{zoom:18,density})),['a','b']);
+  assert.deepEqual(leaders(createGrouper()(items,{zoom:18,selectedId:null,sort:'x',weights:'',filters:'',density})),['a','b']);
+ }
+});
+
+
+test('display density defaults to balanced and accepts the three settings',()=>{
+ assert.ok(DISPLAY_DENSITY_KEY);
+ for(const density of ['comfy','balanced','dense'] as const)assert.equal(normalizeDisplayDensity(density),density);
+ for(const invalid of [null,undefined,'other',0])assert.equal(normalizeDisplayDensity(invalid),'balanced');
+});
+test('fit and inspection calculate safely for each density',()=>{
+ const items=[item('a',0,0,{flagWidth:40,ring:5,paid:true}),item('b',10),item('c',69),item('d',180,100)];
+ const options={zoom:9,width:500,height:400,obstacles:[],snap:1,minZoom:6,maxZoom:12,selectedId:'a'};
+ for(const density of ['comfy','balanced','dense'] as const){
+  const fit=fitMarkers(items,{...options,density});
+  const scale=2**(fit.zoom-options.zoom),screen=items.map(i=>({...i,x:(i.x-fit.x)*scale+250,y:(i.y-fit.y)*scale+200}));
+  const byId=new Map(screen.map(i=>[i.id,i]));
+  for(const group of groupMarkers(screen,{zoom:fit.zoom,selectedId:'a',density}))for(const box of footprint(byId.get(group.id)!,group.memberIds.length)){
+   assert.ok(box.left>=0&&box.right<=500&&box.top>=0&&box.bottom<=400);
+  }
+  const inspect=fitAccess(items,{id:'a',x:0,y:0},[{x:0,y:0},{x:1,y:1}],{...options,maxZoom:18,density});
+  assert.ok(Number.isFinite(inspect.x)&&Number.isFinite(inspect.y)&&Number.isFinite(inspect.zoom));
+ }
+});
+
 test('grid groupMarkers matches brute-force reference on all catalog spots across zooms',()=>{
  const data=JSON.parse(readFileSync(new URL('../data/spots.json',import.meta.url),'utf8')) as Spot[];
  assert.ok(data.length>500);
  const overlaps=(a:Box[],b:Box[],gap:number)=>a.some(r=>b.some(s=>r.left<s.right+gap&&s.left<r.right+gap&&r.top<s.bottom+gap&&s.top<r.bottom+gap));
+ const balancedBox=(item:MarkerItem,members:number)=>{const boxes=footprint(item,members);boxes[0]={left:item.x-21,top:item.y-21,right:item.x+21,bottom:item.y+21};return boxes};
  const brute=(items:MarkerItem[],selectedId:string|null,zoom:number,gap=3)=>{
   const ordered=[...items].sort((a,b)=>Number(b.id===selectedId)-Number(a.id===selectedId));
   if(zoom>=SPLIT_ZOOM)return ordered.map(item=>({id:item.id,memberIds:[]}));
   const leaders:{item:MarkerItem;members:string[];boxes:Box[]}[]=[];
   for(const item of ordered){
-   const boxes=footprint(item,0),leader=leaders.find(l=>overlaps(l.boxes,boxes,gap));
+   const boxes=balancedBox(item,0),leader=leaders.find(l=>overlaps(l.boxes,boxes,gap));
    if(leader)leader.members.push(item.id);else leaders.push({item,members:[],boxes});
   }
   for(let changed=true;changed;){
    changed=false;
-   for(const l of leaders)l.boxes=footprint(l.item,l.members.length);
+   for(const l of leaders)l.boxes=balancedBox(l.item,l.members.length);
    for(let i=0;i<leaders.length;i++)for(let j=i+1;j<leaders.length;j++){
     if(!overlaps(leaders[i].boxes,leaders[j].boxes,gap))continue;
     leaders[i].members.push(leaders[j].item.id,...leaders[j].members);
-    leaders[i].boxes=footprint(leaders[i].item,leaders[i].members.length);
+    leaders[i].boxes=balancedBox(leaders[i].item,leaders[i].members.length);
     leaders.splice(j--,1);changed=true;
    }
   }
@@ -406,4 +471,14 @@ test('grid groupMarkers matches brute-force reference on all catalog spots acros
    );
   }
  }
+});
+
+test('density results are cached across pans, reorders, and density toggles',()=>{
+ const group=createGrouper(),view={zoom:9,selectedId:null,sort:'drive',weights:'w',filters:'f'};
+ const items=[item('a',0),item('near',10),item('edge',69)];
+ const comfy=group(items,{...view,density:'comfy'}),dense=group(items,{...view,density:'dense'});
+ const moved=[...items].reverse().map(i=>({...i,x:i.x+200,y:i.y-100}));
+ assert.strictEqual(group(moved,{...view,density:'comfy'}),comfy);
+ assert.strictEqual(group(moved,{...view,density:'dense'}),dense);
+ assert.notStrictEqual(group(moved,{...view,density:'dense',filters:'changed'}),dense);
 });
