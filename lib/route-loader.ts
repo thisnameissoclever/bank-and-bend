@@ -1,5 +1,5 @@
 import type {Spot} from './model.ts';
-import {destination,directMiles,readRoutes,routeUrl} from './travel.ts';
+import {destination,destinationKey,directMiles,readRoutes,routeUrl} from './travel.ts';
 import type {Origin,TravelEstimate} from './travel.ts';
 
 export type SavedRoutes = {
@@ -12,7 +12,7 @@ export function estimatesFor(saved:SavedRoutes,origin:string,spots:Spot[]) {
  if(saved.origin!==origin)return estimates;
  for(const spot of spots){
   const route=saved.routes[spot.id];
-  if(route?.destination===JSON.stringify(destination(spot)))estimates[spot.id]=route.estimate;
+  if(route?.destination===destinationKey(spot))estimates[spot.id]=route.estimate;
  }
  return estimates;
 }
@@ -21,7 +21,7 @@ export function applyRouteBatch(saved:SavedRoutes,origin:string,batch:Spot[],res
  if(saved.origin!==origin)return saved;
  const routes={...saved.routes};
  for(const spot of batch){
-  const key=JSON.stringify(destination(spot)),previous=routes[spot.id],estimate=result[spot.id];
+  const key=destinationKey(spot),previous=routes[spot.id],estimate=result[spot.id];
   if(estimate.minutes===null&&previous?.destination===key&&previous.estimate.minutes!==null)continue;
   routes[spot.id]={destination:key,estimate};
  }

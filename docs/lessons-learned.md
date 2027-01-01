@@ -28,7 +28,7 @@ On an Android tablet, dragging the Overall fit thumb left the value at “Any.�
 
 ## Check the whole map marker
 
-Two nearby spots could hide each other's scores because the map reserved space around each dot before trying to place a number. Try the available positions first. Check the whole tap target, including transparent space between a score and its name, so a tap on a neighboring dot opens the right spot. Run `node --experimental-strip-types --test tests/marker-layout.test.ts` and check the same pair in each [spacing setting](adr/0031-mobile-map-score-spacing.md). With all scoring weights at zero, check that a lone Stocking spot still shows its flag next to the question mark.
+Two nearby spots could hide each other's scores because the map reserved space around each dot before trying to place a number. Try the available positions first. Check the whole tap target, including transparent space between a score and its name, so a tap on a neighboring dot opens the right spot. Run `node --experimental-strip-types --test tests/marker-layout.test.ts` and check the same pair in each [spacing setting](adr/0034-mobile-map-score-spacing.md). With all scoring weights at zero, check that a lone Stocking spot still shows its flag next to the question mark.
 
 On Android, automatic text fitting shrank some numbers and stocking ages inside normal-sized markers. Use explicit sizes and check the longest stocking age at the default text size and one step larger on a device. When a delivery window crosses the 45-day cutoff, the compact label can read “44d-1mo” because the older date rounds down to a whole month. Use elapsed days for both ends of that range on the mobile map.
 

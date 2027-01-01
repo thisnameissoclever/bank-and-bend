@@ -303,13 +303,13 @@ export default function NotificationSettings() {
     }
   }
 
-  const pushSummary: Record<BrowserPushState, string> = {
+  const pushSummary: Record<BrowserPushState, string | null> = {
     checking: 'Checking this browser',
     unsupported: 'This browser cannot receive notifications',
     'ios-home-screen': 'Add Bank & Bend to your Home Screen to enable notifications on iPhone',
     denied: 'Blocked in browser settings. Allow notifications for this site, then reload.',
-    off: 'Applies to this browser',
-    on: 'Applies to this browser',
+    off: null,
+    on: null,
     unavailable: 'Not available right now',
   };
 
@@ -369,15 +369,17 @@ export default function NotificationSettings() {
               <div className="notify-toggle-row">
                 <div className="notify-row-text">
                   <div className="notify-status-title">Browser notifications</div>
-                  <div
-                    className={
-                      pushState === 'denied'
-                        ? 'notify-status-sub notify-status-sub-blocked'
-                        : 'notify-status-sub'
-                    }
-                  >
-                    {pushSummary[pushState]}
-                  </div>
+                  {pushSummary[pushState] && (
+                    <div
+                      className={
+                        pushState === 'denied'
+                          ? 'notify-status-sub notify-status-sub-blocked'
+                          : 'notify-status-sub'
+                      }
+                    >
+                      {pushSummary[pushState]}
+                    </div>
+                  )}
                 </div>
                 {(pushState === 'on' || pushState === 'off') && (
                   <SwitchControl
@@ -414,13 +416,13 @@ export default function NotificationSettings() {
             <section className="notify-card">
               <div className="notify-toggle-row">
                 <div className="notify-card-head">
-                  <h2>Favorite spots</h2>
+                  <h2>Favorite spot notifications</h2>
                   <span className="notify-row-desc">Applies to your account across devices</span>
                 </div>
                 <SwitchControl
                   checked={draft.enabled}
                   disabled={saveBusy}
-                  label="Favorite notifications"
+                  label="Favorite spot notifications"
                   onToggle={() => {
                     setSaveNotice('');
                     setDraft((current) => ({...current, enabled: !current.enabled}));
@@ -432,13 +434,13 @@ export default function NotificationSettings() {
                 <div className="notify-indent">
                   <div className="notify-toggle-row">
                     <div className="notify-row-text">
-                      <span className="notify-row-label">Stocked</span>
+                      <span className="notify-row-label">Stocking alerts</span>
                       <span className="notify-row-desc">Confirmed fish deliveries</span>
                     </div>
                     <SwitchControl
                       checked={draft.stocked}
                       disabled={saveBusy}
-                      label="Stocked"
+                      label="Favorite spot stocking alerts"
                       onToggle={() => {
                         setSaveNotice('');
                         setDraft((current) => ({...current, stocked: !current.stocked}));
@@ -449,13 +451,13 @@ export default function NotificationSettings() {
                   <div className="notify-subgroup">
                     <div className="notify-toggle-row">
                       <div className="notify-row-text">
-                        <span className="notify-row-label">Current-season prospects</span>
-                        <span className="notify-row-desc">Score reaches minimum</span>
+                        <span className="notify-row-label">Seasonal score alerts</span>
+                        <span className="notify-row-desc">Current-season prospects reach your minimum score</span>
                       </div>
                       <SwitchControl
                         checked={draft.prospects}
                         disabled={saveBusy}
-                        label="Current-season prospects"
+                        label="Favorite spot seasonal score alerts"
                         onToggle={() => {
                           setSaveNotice('');
                           setDraft((current) => ({...current, prospects: !current.prospects}));
@@ -491,13 +493,12 @@ export default function NotificationSettings() {
 
                   <div className="notify-toggle-row">
                     <div className="notify-row-text">
-                      <span className="notify-row-label">Reopens</span>
-                      <span className="notify-row-desc">Spot changes from closed to open</span>
+                      <span className="notify-row-label">Reopening alerts</span>
                     </div>
                     <SwitchControl
                       checked={draft.reopened}
                       disabled={saveBusy}
-                      label="Reopens"
+                      label="Favorite spot reopening alerts"
                       onToggle={() => {
                         setSaveNotice('');
                         setDraft((current) => ({...current, reopened: !current.reopened}));
@@ -507,13 +508,13 @@ export default function NotificationSettings() {
 
                   <div className="notify-toggle-row">
                     <div className="notify-row-text">
-                      <span className="notify-row-label">Water-quality advisory</span>
+                      <span className="notify-row-label">Water quality alerts</span>
                       <span className="notify-row-desc">New caution or health advisory</span>
                     </div>
                     <SwitchControl
                       checked={draft.advisory}
                       disabled={saveBusy}
-                      label="Water-quality advisory"
+                      label="Favorite spot water quality alerts"
                       onToggle={() => {
                         setSaveNotice('');
                         setDraft((current) => ({...current, advisory: !current.advisory}));

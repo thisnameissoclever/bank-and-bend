@@ -13,18 +13,41 @@ function showKeyRows(view:Element|null,{pins,unavailable,noScore}:KeySymbols){
  * stands alone, and shows the key rows for the symbols in view. It runs after each move and redraw.
  */
 export function settleMarkers(container:HTMLElement){
- const area=container.getBoundingClientRect(),boxes=(selector:string)=>[...container.querySelectorAll<HTMLElement>(selector)].map(element=>({element,box:element.getBoundingClientRect()}));
+ const area=container.getBoundingClientRect();
  const sidebar=container.closest('.workspace')?.querySelector<HTMLElement>('.sidebar');
- const sidebarBox=sidebar&&getComputedStyle(sidebar).visibility!=='hidden'&&getComputedStyle(sidebar).display!=='none'?sidebar.getBoundingClientRect():null;
+ const sidebarStyle=sidebar?getComputedStyle(sidebar):null;
+ const sidebarBox=sidebar&&sidebarStyle&&sidebarStyle.visibility!=='hidden'&&sidebarStyle.display!=='none'?sidebar.getBoundingClientRect():null;
  const covered=(box:DOMRect)=>!!sidebarBox&&sidebarBox.width>0&&sidebarBox.height>0&&box.left<sidebarBox.right&&sidebarBox.left<box.right&&box.top<sidebarBox.bottom&&sidebarBox.top<box.bottom;
- // A count hides its whole button, so it takes no tap or Tab. A hidden element still measures, so it returns.
+ const measure=(selector:string)=>{
+  const nodes=container.querySelectorAll<HTMLElement>(selector);
+  const measured=new Array<{element:HTMLElement;box:DOMRect}>(nodes.length);
+  for(let i=0;i<nodes.length;i++){const element=nodes[i];measured[i]={element,box:element.getBoundingClientRect()};}
+  return measured;
+ };
+ const anyInView=(selector:string)=>{
+  const nodes=container.querySelectorAll<HTMLElement>(selector);
+  for(let i=0;i<nodes.length;i++){
+   if(isInView(nodes[i].getBoundingClientRect(),area))return true;
+  }
+  return false;
+ };
+ // Batch every layout read before mutating visibility or key attributes so Chromium resolves layout once.
+ const scores=measure('[data-spot]>span');
+ const flags=measure('[data-spot]>.stocking-flag');
+ const counts=measure('[data-count-for]>span');
+ const pinsInView=anyInView('.access-pin');
+ const unavailableInView=anyInView('.inactive-marker');
+ const noScoreInView=anyInView('.no-score');
  const cut=new Set<string>(),parts:{id:string;element:HTMLElement}[]=[];
- for(const {element,box} of boxes('[data-spot]>span')){const id=element.parentElement!.dataset.spot!;if(isCut(box,area)||covered(box))cut.add(id)}
- for(const {element,box} of boxes('[data-spot]>.stocking-flag')){const id=element.parentElement!.dataset.spot!;parts.push({id,element});if(isCut(box,area)||covered(box))cut.add(id)}
- for(const {element,box} of boxes('[data-count-for]>span')){const button=element.parentElement!,id=button.dataset.countFor!;parts.push({id,element:button});if(isCut(box,area)||covered(box))cut.add(id)}
- for(const {id,element} of parts)element.style.visibility=cut.has(id)?'hidden':'';
- const inView=(selector:string)=>boxes(selector).some(({box})=>isInView(box,area));
- showKeyRows(container.closest('.map-view'),{pins:inView('.access-pin'),unavailable:inView('.inactive-marker'),noScore:inView('.no-score')});
+ for(let i=0;i<scores.length;i++){const {element,box}=scores[i];const id=element.parentElement!.dataset.spot!;if(isCut(box,area)||covered(box))cut.add(id);}
+ for(let i=0;i<flags.length;i++){const {element,box}=flags[i];const id=element.parentElement!.dataset.spot!;parts.push({id,element});if(isCut(box,area)||covered(box))cut.add(id);}
+ for(let i=0;i<counts.length;i++){const {element,box}=counts[i];const button=element.parentElement!,id=button.dataset.countFor!;parts.push({id,element:button});if(isCut(box,area)||covered(box))cut.add(id);}
+ for(let i=0;i<parts.length;i++){
+  const {id,element}=parts[i];
+  const next=cut.has(id)?'hidden':'';
+  if(element.style.visibility!==next)element.style.visibility=next;
+ }
+ showKeyRows(container.closest('.map-view'),{pins:pinsInView,unavailable:unavailableInView,noScore:noScoreInView});
 }
 /**
  * The boxes drawn over the map. `expected` opens the key rows the next view may need before the key is measured, so the

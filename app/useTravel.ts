@@ -1,5 +1,5 @@
 'use client';
-import {useCallback,useEffect,useMemo,useState,useRef} from 'react';
+import {startTransition,useCallback,useEffect,useMemo,useState,useRef} from 'react';
 import type {Spot} from '../lib/model';
 import {comparisonMinutes,directMiles,destination,travelMinutes} from '../lib/travel';
 import type {Origin} from '../lib/travel';
@@ -26,14 +26,16 @@ export default function useTravel(spots:Spot[],priority?:()=>readonly string[]){
   setSaved(previous=>previous.origin===originKey?previous:{origin:originKey,routes:{}});
   setRoutingBusy(true);
   void loadRoutes(routeOrigin,spots,controller.signal,(batch,result)=>{
-   setSaved(previous=>controller.signal.aborted?previous:applyRouteBatch(previous,originKey,batch,result));
+   if(!controller.signal.aborted)startTransition(()=>{setSaved(previous=>controller.signal.aborted?previous:applyRouteBatch(previous,originKey,batch,result))});
   },priority).then(()=>{if(!controller.signal.aborted)setRoutingBusy(false)});
   return ()=>controller.abort();
  },[routeOrigin,originKey,spots,attempt,priority]);
  const minutes=useCallback((spot:Spot)=>travelMinutes(spot,routeOrigin,routes),[routeOrigin,routes]);
  const label='your location';
  const unknown=origin?spots.filter(s=>routes[s.id]?.minutes==null).length:0;
- const lat=unknown?origin?.lat:undefined,lng=unknown?origin?.lng:undefined;
+ // Quantize the fallback straight-line origin to ~11 m so minor GPS jitter does not re-sort the catalog.
+ const lat=unknown&&origin?Math.round(origin.lat*1e4)/1e4:undefined;
+ const lng=unknown&&origin?Math.round(origin.lng*1e4)/1e4:undefined;
  const comparison=useMemo(()=>{
   if(lat===undefined||lng===undefined)return minutes;
   const point={lat,lng};

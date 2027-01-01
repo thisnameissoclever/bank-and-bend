@@ -1,8 +1,8 @@
-import React from 'react';
+import React, {memo} from 'react';
 import {Pressable, Text, View} from 'react-native';
 import type {StockingOptions} from '@bank-and-bend/core/stocking-view';
 import {mapStockingMarker} from './map-stocking-marker';
-import {color, type Spot} from '@bank-and-bend/core/model';
+import {color, overall, type ScoreWeights, type Spot} from '@bank-and-bend/core/model';
 import Svg, {Line} from 'react-native-svg';
 import type {MarkerLayout} from './marker-layout';
 import {m} from './map-styles';
@@ -15,22 +15,26 @@ export function mapPinLabel(spot: Spot, stocking?: {options: StockingOptions; da
   return labelForMarker(spot, stocking && mapStockingMarker(spot.stocking, stocking.options, stocking.day));
 }
 
+export type PreparedPinData = {score: number | null; marker: ReturnType<typeof mapStockingMarker> | undefined; label: string};
+export function preparePinData(spot: Spot, weights: ScoreWeights, stocking?: {options: StockingOptions; day: string}, day?: string): PreparedPinData {
+  const marker = stocking ? mapStockingMarker(spot.stocking, stocking.options, stocking.day) : undefined;
+  return {score: overall(spot, weights, day ?? stocking?.day), marker, label: labelForMarker(spot, marker)};
+}
+
 function lightened(hex: string) {
   return '#' + [1, 3, 5].map(i => Math.round(parseInt(hex.slice(i, i + 2), 16) * 0.72 + 255 * 0.28).toString(16).padStart(2, '0')).join('');
 }
 
-export function MapPin({spot, layout, score, fontScale, onPress, stocking, hitSlop = 0, highlighted = false}: {
+export const MapPin = memo(function MapPin({spot, layout, pinData, fontScale, onPress, hitSlop = 0, highlighted = false}: {
   spot: Spot;
   layout: MarkerLayout;
-  score: number | null;
+  pinData: PreparedPinData;
   fontScale: number;
   onPress?: () => void;
   hitSlop?: number;
   highlighted?: boolean;
-  stocking?: {options: StockingOptions; day: string};
 }) {
-  const marker = stocking && mapStockingMarker(spot.stocking, stocking.options, stocking.day);
-  const label = labelForMarker(spot, marker);
+  const {marker, label, score} = pinData;
   const fill = color(score);
   const scale = Math.max(1, fontScale);
   const scoreText = score === null ? '?' : score.toFixed(1);
@@ -61,4 +65,6 @@ export function MapPin({spot, layout, score, fontScale, onPress, stocking, hitSl
   ) : (
     <View style={style} accessible accessibilityRole="button" accessibilityLabel={label}>{content}</View>
   );
-}
+}, (a, b) => a.spot === b.spot && a.pinData === b.pinData && a.fontScale === b.fontScale &&
+  a.onPress === b.onPress && a.hitSlop === b.hitSlop && a.highlighted === b.highlighted &&
+  JSON.stringify(a.layout) === JSON.stringify(b.layout));

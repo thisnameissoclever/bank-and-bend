@@ -1,13 +1,14 @@
-import React from 'react';
+import React, {memo, useCallback} from 'react';
 import {FlatList, Text} from 'react-native';
 import type {Spot, ScoreWeights} from '@bank-and-bend/core/model';
 import {ExploreCard} from './ExploreCard';
 import {s} from './explore-styles';
 
-export function ExploreList({
+export const ExploreList = memo(function ExploreList({
   spots,
   weights,
   nowMs,
+  day,
   onSpot,
   travelLabel,
   onShowMap,
@@ -16,23 +17,25 @@ export function ExploreList({
   spots: Spot[];
   weights: ScoreWeights;
   nowMs?: number;
+  day?: string;
   onSpot: (spot: Spot) => void;
   travelLabel?: (spot: Spot) => string;
   onShowMap: (spot: Spot) => void;
   highlightedId: string | null;
 }) {
+  const keyExtractor = useCallback((spot: Spot) => spot.id, []);
+  const renderItem = useCallback(({item}: {item: Spot}) => (
+    <ExploreCard spot={item} weights={weights} nowMs={nowMs} day={day} onSpot={onSpot}
+      onShowMap={onShowMap} highlighted={item.id === highlightedId}
+      travelLabel={travelLabel?.(item)} />
+  ), [weights, nowMs, day, onSpot, onShowMap, highlightedId, travelLabel]);
   return (
     <FlatList
       data={spots}
-      extraData={nowMs}
-      keyExtractor={(spot) => spot.id}
+      keyExtractor={keyExtractor}
       contentContainerStyle={s.list}
-      renderItem={({item}) => (
-        <ExploreCard spot={item} weights={weights} nowMs={nowMs} onSpot={onSpot}
-          onShowMap={onShowMap} highlighted={item.id === highlightedId}
-          travelLabel={travelLabel?.(item)} />
-      )}
+      renderItem={renderItem}
       ListEmptyComponent={<Text style={s.empty}>No spots found.</Text>}
     />
   );
-}
+});

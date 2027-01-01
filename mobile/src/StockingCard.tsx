@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {memo} from 'react';
 import {Alert, Linking, Pressable, Text, View} from 'react-native';
 import Svg, {Path} from 'react-native-svg';
 import {
@@ -62,11 +62,11 @@ type Props = {
   highlighted: boolean;
 };
 
-export function StockingCard({spot, weights, day, nowMs, options, onSpot, onHistory, travelLabel, onShowMap, highlighted}: Props) {
+export const StockingCard = memo(function StockingCard({spot, weights, day, nowMs, options, onSpot, onHistory, travelLabel, onShowMap, highlighted}: Props) {
   const summary = stockingSummary(spot.stocking, options, day, spot.state);
   const {delivery, previous, previousRows, nextRows} = summary;
   const plan = summary.plans[0];
-  const score = overall(spot, weights);
+  const score = overall(spot, weights, day);
   const at = nowMs ?? day;
   const availability = availabilityFor(spot, at);
   const parking = navigationFor(spot, 'parking', at);
@@ -161,4 +161,4 @@ export function StockingCard({spot, weights, day, nowMs, options, onSpot, onHist
         onPress={() => onShowMap(spot)}><Text style={s.actionText}>Show on map</Text></Pressable>
     </View>
   );
-}
+});

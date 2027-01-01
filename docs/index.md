@@ -61,9 +61,9 @@ Read these before designing or changing the apps, comments, accounts, notificati
 - [[0028-timed-and-recurring-spot-deactivations]](adr/0028-timed-and-recurring-spot-deactivations.md) defines timed reactivations, recurring seasonal closures, the rule against daily-hour deactivations, and internal reviewer notes.
 - [[0029-manual-website-previews]](adr/0029-manual-website-previews.md) explains why website previews run on request.
 - [[0030-independent-catalog-publication]](adr/0030-independent-catalog-publication.md) explains how research reaches the site and mobile apps.
-- [[0031-mobile-map-score-spacing]](adr/0031-mobile-map-score-spacing.md) covers Comfy, Balanced, and Dense on the Explore and Stocking maps.
-- [[0032-mobile-settings-and-drive-filter]](adr/0032-mobile-settings-and-drive-filter.md) explains where app preferences and the drive filter belong.
-- [[0033-mobile-map-and-results]](adr/0033-mobile-map-and-results.md) covers spot selection, map framing, and clearing filters while keeping the search.
+- [[0034-mobile-map-score-spacing]](adr/0034-mobile-map-score-spacing.md) covers Comfy, Balanced, and Dense on the Explore and Stocking maps.
+- [[0035-mobile-settings-and-drive-filter]](adr/0035-mobile-settings-and-drive-filter.md) explains where app preferences and the drive filter belong.
+- [[0036-mobile-map-and-results]](adr/0036-mobile-map-and-results.md) covers spot selection, map framing, and clearing filters while keeping the search.
 
 ## History
 

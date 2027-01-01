@@ -76,3 +76,18 @@ test('static detail tags change only for the affected shard',()=>{
  for(let i=0;i<original.length;i++)assert.equal(original[i].tag===updated[i].tag,i!==catalogShard(spots[0].id));
  const live=createCatalogFiles({...input,availabilityRevision:3},original);assert.deepEqual(live.shards,original);assert.notEqual(live.list.tag,createCatalogFiles(input,original).list.tag);
 });
+test('verifiedShards cache reuses unchanged part bodies and rejects corrupted bodies with the same tag',async()=>{
+ const files=createCatalogFiles(input), list=parse(files.list.body), bodies=files.shards.map(s=>s.body);
+ const verifiedShards=new Map<string,{shard:number;body:string;entries:any[]}>();
+ let hashCalls=0;
+ const countingHash=(body:string)=>{hashCalls++;return sha256(body);};
+ await reconstructCatalog(list,bodies,countingHash,verifiedShards);
+ assert.equal(hashCalls,32);
+ hashCalls=0;
+ await reconstructCatalog(list,bodies,countingHash,verifiedShards);
+ assert.equal(hashCalls,0);
+ const corrupted=[...bodies];
+ corrupted[0]=corrupted[0]+' ';
+ await assert.rejects(reconstructCatalog(list,corrupted,countingHash,verifiedShards),/Catalog part tag mismatch/);
+ assert.equal(hashCalls,1);
+});

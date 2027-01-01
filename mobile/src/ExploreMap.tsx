@@ -1,11 +1,11 @@
-import React, {useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
+import React, {memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
 import {AppState, PanResponder, Platform, Pressable, Text, View, useWindowDimensions, type GestureResponderEvent} from 'react-native';
 import * as Location from 'expo-location';
 import type {StockingOptions} from '@bank-and-bend/core/stocking-view';
 import MapView, {Marker, PROVIDER_GOOGLE} from 'react-native-maps';
 import Constants from 'expo-constants';
 import Storage from 'expo-sqlite/kv-store';
-import {overall, type ScoreWeights, type Spot} from '@bank-and-bend/core/model';
+import {type ScoreWeights, type Spot} from '@bank-and-bend/core/model';
 import {
   mapGesture,
   type MapGesture,
@@ -17,8 +17,8 @@ import {
   shouldSaveMapRegion,
   type Region,
 } from './map-layout';
-import {MapPin, mapPinLabel} from './MapPin';
-import {dotHitSlop, layoutMarkers, resolveNativePress} from './marker-layout';
+import {MapPin, preparePinData, type PreparedPinData} from './MapPin';
+import {dotHitSlops, layoutMarkers, resolveNativePress, type MarkerLayout} from './marker-layout';
 import type {MapScoreSpacing} from './map-score-spacing';
 import {projectNative, type NativeProjection} from './map-projection';
 import {m} from './map-styles';
@@ -41,12 +41,39 @@ function validRegion(value: unknown): value is Region {
     r.longitudeDelta <= 60
   );
 }
+const NativeSpotMarker = memo(function NativeSpotMarker({spot, index, layout, pinData, fontScale, highlighted, pressRef}: {
+  spot: Spot; index: number; layout: MarkerLayout; pinData: PreparedPinData; fontScale: number;
+  highlighted: boolean; pressRef: React.MutableRefObject<(index: number) => void>;
+}) {
+  const markerRef = useRef<React.ComponentRef<typeof Marker>>(null);
+  const [tracksViewChanges, setTracksViewChanges] = useState(true);
+  const visualKey = JSON.stringify([layout, pinData, fontScale, highlighted, spot.name]);
+  useEffect(() => {
+    setTracksViewChanges(true);
+    let inner = 0;
+    const outer = requestAnimationFrame(() => {
+      markerRef.current?.redraw();
+      inner = requestAnimationFrame(() => setTracksViewChanges(false));
+    });
+    return () => { cancelAnimationFrame(outer); if (inner) cancelAnimationFrame(inner); };
+  }, [visualKey]);
+  const coordinate = useMemo(() => ({latitude: spot.lat, longitude: spot.lng}), [spot.lat, spot.lng]);
+  const anchor = useMemo(() => ({x: layout.anchorX / layout.width, y: layout.anchorY / layout.height}), [layout.anchorX, layout.anchorY, layout.width, layout.height]);
+  const onPress = useCallback(() => pressRef.current(index), [index, pressRef]);
+  return <Marker ref={markerRef} coordinate={coordinate} anchor={anchor} tracksViewChanges={tracksViewChanges}
+    accessible accessibilityRole="button" accessibilityLabel={pinData.label} onPress={onPress}>
+    <MapPin spot={spot} layout={layout} pinData={pinData} fontScale={fontScale} highlighted={highlighted} />
+  </Marker>;
+}, (a, b) => a.spot === b.spot && a.index === b.index && a.pinData === b.pinData && a.fontScale === b.fontScale &&
+  a.highlighted === b.highlighted && a.pressRef === b.pressRef && JSON.stringify(a.layout) === JSON.stringify(b.layout));
+
 export function ExploreMap({
   spots,
   weights,
   onSpot,
   offline,
   stocking,
+  day,
   onLocation,
   origin,
   cameraRequest,
@@ -65,6 +92,7 @@ export function ExploreMap({
   onSpot: (spot: Spot) => void;
   offline: boolean;
   stocking?: {options: StockingOptions; day: string};
+  day?: string;
   onLocation: () => Promise<{lat: number; lng: number} | null>;
   origin: {lat: number; lng: number} | null;
   cameraRequest: (Omit<CameraRequest, 'spot'> & {spot?: Spot}) | null;
@@ -138,7 +166,9 @@ export function ExploreMap({
     usefulRestore = useRef(false),
     startupHandled = useRef(false),
     consumedRequest = useRef<number | null>(null),
-    pendingFocus = useRef<{id: string; width: number; height: number; kind: 'focus' | 'ensure'} | null>(null);
+    pendingFocus = useRef<{id: string; width: number; height: number; kind: 'focus' | 'ensure'} | null>(null),
+    pendingRegion = useRef<Region | null>(null),
+    gestureRaf = useRef(0);
   const update = (r: Region, save = false) => {
     current.current = r;
     setRegion(r);
@@ -147,6 +177,7 @@ export function ExploreMap({
         console.warn('Could not save map position'),
       );
   };
+  useEffect(() => () => { if (gestureRaf.current) cancelAnimationFrame(gestureRaf.current); }, []);
   useEffect(() => {
     let alive = true;
     Storage.getItem(KEY)
@@ -180,6 +211,13 @@ export function ExploreMap({
     handoff.current = current.current;
     map.current?.animateToRegion(current.current, 0);
   }, [nativeLoaded]);
+  const flushGesture = (save = false) => {
+    if (gestureRaf.current) cancelAnimationFrame(gestureRaf.current);
+    gestureRaf.current = 0;
+    const next = pendingRegion.current;
+    pendingRegion.current = null;
+    update(next ?? current.current, save);
+  };
   const pan = useRef(
     PanResponder.create({
       onStartShouldSetPanResponder: () => { touched.current = true; pendingFocus.current = null; locationEpoch.current++; return false; },
@@ -193,8 +231,8 @@ export function ExploreMap({
       onPanResponderStart: (e) => applyTouches(e.nativeEvent.touches),
       onPanResponderMove: (e) => applyTouches(e.nativeEvent.touches),
       onPanResponderEnd: (e) => applyTouches(e.nativeEvent.touches),
-      onPanResponderRelease: () => { gesture.current = null; update(current.current, true); },
-      onPanResponderTerminate: () => { gesture.current = null; update(current.current, true); },
+      onPanResponderRelease: () => { gesture.current = null; flushGesture(true); },
+      onPanResponderTerminate: () => { gesture.current = null; flushGesture(true); },
     }),
   ).current;
   function applyTouches(touches: readonly {identifier: number; pageX: number; pageY: number}[]) {
@@ -202,11 +240,21 @@ export function ExploreMap({
     if (!origin) return;
     const next = mapGesture(gesture.current, current.current, touches.map(t => ({id: t.identifier, x: t.pageX - origin.x, y: t.pageY - origin.y})), sizeRef.current.width, sizeRef.current.height);
     gesture.current = next;
-    if (next) update(next.region);
+    if (!next) return;
+    current.current = next.region;
+    pendingRegion.current = next.region;
+    if (!gestureRaf.current) gestureRaf.current = requestAnimationFrame(() => {
+      gestureRaf.current = 0;
+      const nextRegion = pendingRegion.current;
+      pendingRegion.current = null;
+      if (nextRegion) setRegion(nextRegion);
+    });
   }
   const sizeRef = useRef(size);
   sizeRef.current = size;
   function move(r: Region, save = false) {
+    if (gestureRaf.current) cancelAnimationFrame(gestureRaf.current);
+    gestureRaf.current = 0; pendingRegion.current = null;
     locationEpoch.current++;
     projectionReady.current = false;
     setNativeProjection(null);
@@ -289,7 +337,8 @@ export function ExploreMap({
   }
   useEffect(() => { if (layers.native && !handoff.current) void refreshProjection(); }, [layers.native, size.width, size.height]);
   const compactControls = Boolean(onClosePreview && size.height > 0 && size.height < 230);
-  const scores = useMemo(() => spots.map(spot => overall(spot, weights)), [spots, weights]);
+  const pinData = useMemo(() => spots.map(spot => preparePinData(spot, weights, stocking, day)), [spots, weights, stocking, day]);
+  const scores = useMemo(() => pinData.map(data => data.score), [pinData]);
   const points = useMemo(() => spots.map((spot, index) => ({
     id: spot.id,
     ...((layers.native && nativeProjection ? projectNative(spot, nativeProjection) : null) ?? project(spot, region, size.width, size.height)),
@@ -300,8 +349,8 @@ export function ExploreMap({
     [points, size.width, size.height, scoreSpacing, Boolean(stocking), fontScale, showListButton, onClosePreview, spots.length, compactControls],
   );
   const hitSlops = useMemo(
-    () => layers.local ? points.map((_, index) => dotHitSlop(index, points, layouts)) : [],
-    [layers.local, points, layouts],
+    () => layers.local ? dotHitSlops(points, layouts, size.width, size.height) : [],
+    [layers.local, points, layouts, size.width, size.height],
   );
   const hasVisibleSpots = points.some(point => pointInViewport(point, size.width, size.height));
   function startNativeTouch(event: GestureResponderEvent) {
@@ -351,6 +400,11 @@ export function ExploreMap({
     if (touch) touch.consumed = true;
     if (index !== null) selectSpot(spots[index]);
   }
+  const nativePressRef = useRef<(index: number) => void>(() => {});
+  nativePressRef.current = nativePress;
+  const selectRef = useRef(selectSpot);
+  selectRef.current = selectSpot;
+  const pressHandlers = useMemo(() => spots.map(spot => () => selectRef.current(spot)), [spots]);
   return (
     <View style={m.surface} onLayout={(e) => setSize(e.nativeEvent.layout)}>
       {layers.mountNative && (
@@ -408,20 +462,9 @@ export function ExploreMap({
             void refreshProjection();
           }}
         >
-          {layers.native && spots.map((spot, index) => {
-            const geometry = layouts[index];
-            return <Marker
-              key={spot.id}
-              coordinate={{latitude: spot.lat, longitude: spot.lng}}
-              anchor={{x: geometry.anchorX / geometry.width, y: geometry.anchorY / geometry.height}}
-              accessible
-              accessibilityRole="button"
-              accessibilityLabel={mapPinLabel(spot, stocking)}
-              onPress={() => nativePress(index)}
-            >
-              <MapPin spot={spot} layout={geometry} score={scores[index]} fontScale={fontScale} stocking={stocking} highlighted={spot.id === highlightedId} />
-            </Marker>;
-          })}
+          {layers.native && spots.map((spot, index) => <NativeSpotMarker key={spot.id} spot={spot} index={index}
+            layout={layouts[index]} pinData={pinData[index]} fontScale={fontScale} highlighted={spot.id === highlightedId}
+            pressRef={nativePressRef} />)}
         </MapView>
         </View>
       )}
@@ -433,7 +476,7 @@ export function ExploreMap({
             const geometry = layouts[index];
             return (
               <View key={spot.id} pointerEvents="box-none" style={{position: 'absolute', left: p.x - geometry.anchorX - 10, top: p.y - geometry.anchorY - 10, padding: 10}}>
-                <MapPin spot={spot} layout={geometry} score={scores[index]} fontScale={fontScale} stocking={stocking} hitSlop={hitSlops[index]} highlighted={spot.id === highlightedId} onPress={() => selectSpot(spot)} />
+                <MapPin spot={spot} layout={geometry} pinData={pinData[index]} fontScale={fontScale} hitSlop={hitSlops[index]} highlighted={spot.id === highlightedId} onPress={pressHandlers[index]} />
               </View>
             );
           })}

@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {dotHitSlop, hitTestMarker, layoutMarkers, resolveNativePress, type MarkerLayout, type Rect} from '../mobile/src/marker-layout.ts';
+import {dotHitSlop, dotHitSlops, hitTestMarker, layoutMarkers, resolveNativePress, type MarkerLayout, type Rect} from '../mobile/src/marker-layout.ts';
 
 type Point = {id: string; x: number; y: number; score: number | null};
 const layout = (points: Point[], mode: 'comfy' | 'balanced' | 'dense' = 'balanced', stocking = false, scale = 1) => layoutMarkers(points, 400, 600, mode, stocking, scale);
@@ -218,4 +218,17 @@ test('short map reserves the left legend and horizontal controls at large text s
   const markers = layoutMarkers(points, 390, 180, 'dense', true, 1.3, {list: true, close: true, compact: true});
   for (const [i, marker] of markers.entries()) for (const local of [marker.badge, marker.name]) if (local)
     assert.ok(fixed.every(rect => !collision(absolute(points[i], marker, local), rect, 3)));
+});
+
+
+test('indexed offline hit areas match the full scan for visible dots', () => {
+  const points = Array.from({length: 300}, (_, i) => ({id: String(i), x: (i * 79) % 600 - 100, y: (i * 137) % 800 - 100, score: i % 10}));
+  for (const mode of ['comfy', 'balanced', 'dense'] as const) {
+    const markers = layout(points, mode, true, 1.15);
+    const slops = dotHitSlops(points, markers, 400, 600);
+    for (const [i, point] of points.entries()) {
+      if (point.x >= 0 && point.x <= 400 && point.y >= 0 && point.y <= 600)
+        assert.equal(slops[i], dotHitSlop(i, points, markers));
+    }
+  }
 });
