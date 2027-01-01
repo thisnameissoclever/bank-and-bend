@@ -13,7 +13,7 @@ import {
   type Source,
   type Spot,
 } from '@bank-and-bend/core/model';
-import {advisoryEndLabel, MONTH_LABELS, MONTH_SHORT_LABELS} from '@bank-and-bend/core/seasonality';
+import {MONTH_LABELS, MONTH_SHORT_LABELS} from '@bank-and-bend/core/seasonality';
 import {ASSUMED_MARKER, LAST_CATCHABLE_LABEL, NONE_ANNOUNCED_TEXT, NONE_CONFIRMED_TEXT, NO_SCHEDULE_TEXT, stockingSourceLinks, stockingWrapText, type StockingDisplayDelivery, type StockingDisplayPlan} from '@bank-and-bend/core/stocking-display';
 import {d, scoreColor} from './detail-styles';
 import {
@@ -116,7 +116,7 @@ export function SpotOverview({
   const keys = Object.keys(SCORE_LABELS) as ScoreKey[],
     groups = wide ? [keys.slice(0, 4), keys.slice(4)] : [keys];
   const availability = availabilityFor(spot, nowMs ?? day),
-    season = seasonPresentation(spot, day),
+    season = seasonPresentation(spot),
     water = spot.waterQuality;
   const accessData = accessPresentation(spot),
     license = fishingLicenseText(spot);
@@ -251,10 +251,9 @@ export function SpotOverview({
   const quality = water && (
     <View style={d.section}>
       <Text style={d.heading}>Water quality</Text>
-      <Text style={d.text}>{waterQualityLabel(water, day)}</Text>
+      <Text style={d.text}>{waterQualityLabel(water)}</Text>
       <Text style={d.paragraph}>{water.summary}</Text>
       {!!water.limitation && <Text style={d.paragraph}>{water.limitation}</Text>}
-      {!!advisoryEndLabel(water, day) && <Text style={d.muted}>{advisoryEndLabel(water, day)}</Text>}
       <Text style={d.muted}>
         Checked {water.checkedAt}
         {isStale(water.checkedAt) ? ' · This check is more than 14 days old' : ''}
