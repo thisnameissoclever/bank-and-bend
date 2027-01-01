@@ -17,9 +17,14 @@ export function stockingDaysAgo(date:string,today:string):number|null{
  const days=Math.round((Date.parse(today)-Date.parse(date))/86400000);
  return days>=0?days:null;
 }
+const speciesCache=new Map<string,string>();
 export function stockingSpecies(species:string):string{
+ const cached=speciesCache.get(species);
+ if(cached!==undefined)return cached;
  const value=species.trim().toLowerCase();
- return ['rainbow','brown','cutthroat','brook','tiger'].includes(value)?value+' trout':value;
+ const result=['rainbow','brown','cutthroat','brook','tiger'].includes(value)?value+' trout':value;
+ if(speciesCache.size<512&&species.length<=80)speciesCache.set(species,result);
+ return result;
 }
 /** True when the words beside a weight say it is per fish: "1.5 lb each", "1.5 lb apiece", "1.5 lb per fish", "1.5 lb/fish", "1.5 lb average", "1.5 lb avg", or "average weight 1.5 lb". */
 function markedPerFish(before:string,after:string):boolean{
@@ -39,15 +44,20 @@ function statedWeight(text:string):boolean{
  }
  return false;
 }
+const sizeCache=new WeakMap<StockingEvent,{lifeStage:unknown;size:unknown;fishPerPound:unknown;value:StockingSize}>();
 // The size class comes from words in lifeStage and size. An event with none of them is 'unknown', which the default Catchable filter hides. See docs/DATA-MODEL.md#stocking.
 export function stockingSize(event:StockingEvent):StockingSize{
+ const cached=sizeCache.get(event);
+ if(cached&&cached.lifeStage===event.lifeStage&&cached.size===event.size&&cached.fishPerPound===event.fishPerPound)return cached.value;
  const text=`${event.lifeStage??''} ${event.size??''}`.toLowerCase();
- if(/fry|fingerling|smolt|juvenile|put,? grow,? (and|&) take/.test(text))return 'young';
+ let value:StockingSize='unknown';
+ if(/fry|fingerling|smolt|juvenile|put,? grow,? (and|&) take/.test(text))value='young';
  // A fish at 3 per pound or fewer (a third of a pound or more) is catchable, even when the record calls it a yearling.
- if(event.fishPerPound&&event.fishPerPound<=3)return 'catchable';
- if(/legal|catchable|jumbo|brood|adult|trophy|\bone-pound\b/.test(text)||statedWeight(text))return 'catchable';
- if(/yearling/.test(text))return 'young';
- return 'unknown';
+ else if(event.fishPerPound&&event.fishPerPound<=3)value='catchable';
+ else if(/legal|catchable|jumbo|brood|adult|trophy|\bone-pound\b/.test(text)||statedWeight(text))value='catchable';
+ else if(/yearling/.test(text))value='young';
+ sizeCache.set(event,{lifeStage:event.lifeStage,size:event.size,fishPerPound:event.fishPerPound,value});
+ return value;
 }
 function matchesEvent(event:StockingEvent,options:StockingOptions):boolean{
  return (!options.sizes.length||options.sizes.includes(stockingSize(event)))&&(!options.species.length||options.species.includes(stockingSpecies(event.species)));
@@ -59,17 +69,56 @@ function confirmedAge(event:StockingEvent,today:string):number|null{
 }
 
 
+const activeStockedCache=new WeakMap<StockingReview,{status:unknown;events:unknown;len:number;entries:Map<string,boolean>}>();
 /** A historical delivery alone never qualifies a discontinued stocking program. */
 export function activelyStocked(review:StockingReview|undefined,today:string):boolean{
  if(!review||review.status==='discontinued')return false;
- if(stockingAssumedPlans(review,today).some(plan=>{const days=stockingDaysAgo(eventEnd(plan),today);return days!==null&&days<=365;}))return true;
- return review.events.some(event=>{
-  if(event.quantity===0)return false;
-  if(event.status==='confirmed'){const days=confirmedAge(event,today);return days!==null&&days<=365;}
-  return !stockingPlanCancelled(event.notes)&&eventEnd(event)>=today&&event.date<=`${Number(today.slice(0,4))+1}${today.slice(4)}`;
- });
+ let cache=activeStockedCache.get(review);
+ if(!cache||cache.status!==review.status||cache.events!==review.events||cache.len!==review.events.length){
+  cache={status:review.status,events:review.events,len:review.events.length,entries:new Map()};
+  activeStockedCache.set(review,cache);
+ }
+ const cached=cache.entries.get(today);
+ if(cached!==undefined)return cached;
+ const result=stockingAssumedPlans(review,today).some(plan=>{const days=stockingDaysAgo(eventEnd(plan),today);return days!==null&&days<=365;})
+  ||review.events.some(event=>{
+   if(event.quantity===0)return false;
+   if(event.status==='confirmed'){const days=confirmedAge(event,today);return days!==null&&days<=365;}
+   return !stockingPlanCancelled(event.notes)&&eventEnd(event)>=today&&event.date<=`${Number(today.slice(0,4))+1}${today.slice(4)}`;
+  });
+ if(cache.entries.size>=4)cache.entries.clear();
+ cache.entries.set(today,result);
+ return result;
 }
-export function stockingSummary(review:StockingReview|undefined,options:StockingOptions,today:string,state?:string){
+type StockingSummaryResult={
+ delivery:ReturnType<typeof stockingDelivery>|null;
+ latest:StockingEvent[];
+ assumed:boolean;
+ plans:StockingEvent[];
+ previous:StockingEvent|null;
+ previousRows:ReturnType<typeof stockingOfficeRows>|null;
+ nextRows:ReturnType<typeof stockingOfficeRows>|null;
+ qualifies:boolean;
+};
+const summaryCache=new WeakMap<StockingReview,{status:unknown;events:unknown;len:number;entries:Map<string,StockingSummaryResult>}>();
+export function stockingSummary(review:StockingReview|undefined,options:StockingOptions,today:string,state?:string):StockingSummaryResult{
+ const key=`${today}\0${options.days}\0${options.sizes.join(',')}\0${options.species.join('\x01')}\0${state??''}`;
+ if(review){
+  let cache=summaryCache.get(review);
+  if(!cache||cache.status!==review.status||cache.events!==review.events||cache.len!==review.events.length){
+   cache={status:review.status,events:review.events,len:review.events.length,entries:new Map()};
+   summaryCache.set(review,cache);
+  }
+  const hit=cache.entries.get(key);
+  if(hit)return hit;
+  const result=computeStockingSummary(review,options,today,state);
+  if(cache.entries.size>=8)cache.entries.clear();
+  cache.entries.set(key,result);
+  return result;
+ }
+ return computeStockingSummary(review,options,today,state);
+}
+function computeStockingSummary(review:StockingReview|undefined,options:StockingOptions,today:string,state?:string):StockingSummaryResult{
  const events=(review?.events??[]).filter(e=>e.quantity!==0&&matchesEvent(e,options));
  // Passed plans are judged against every record, so a size or species filter never turns a covered plan into a delivery.
  const assumedPlans=new Set(review?stockingAssumedPlans(review,today):[]);

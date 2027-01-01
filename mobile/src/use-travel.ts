@@ -1,4 +1,4 @@
-import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
+import {startTransition, useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {Alert, AppState, Linking} from 'react-native';
 import * as Location from 'expo-location';
 import Storage from 'expo-sqlite/kv-store';
@@ -147,7 +147,7 @@ export function useTravel(spots: Spot[], offline: boolean) {
       controller.signal,
       (batch, result) => {
         if (!controller.signal.aborted)
-          setSaved((previous) => applyRouteBatch(previous, originKey, batch, result));
+          startTransition(() => setSaved((previous) => applyRouteBatch(previous, originKey, batch, result)));
       },
       () => priority.current,
     ).catch(() => {

@@ -1,5 +1,5 @@
 import {CATALOG_SHARDS, parseCatalogETag, reconstructCatalog} from '@bank-and-bend/core/catalog';
-import type {CatalogFiles, CatalogList} from '@bank-and-bend/core/catalog';
+import type {CatalogDetail, CatalogFiles, CatalogList} from '@bank-and-bend/core/catalog';
 import {resolveMobileApiOrigin} from './api-origin.ts';
 
 export type Hash = (body: string) => string | Promise<string>;
@@ -15,17 +15,18 @@ function newer(a: CatalogList, b: CatalogList): boolean {
   : a.weightsRevision > b.weightsRevision;
 }
 
-async function validate(files: CatalogFiles, hash: Hash): Promise<Snapshot> {
+async function validate(files: CatalogFiles, hash: Hash, verifiedShards?: Map<string, {shard: number; entries: CatalogDetail[]}>): Promise<Snapshot> {
  if (!files?.list || !tagPattern.test(files.list.tag) || await hash(files.list.body) !== files.list.tag || !Array.isArray(files.shards) || files.shards.length !== CATALOG_SHARDS) throw new Error('Invalid catalog files');
  const list = JSON.parse(files.list.body) as CatalogList;
  if (!list || typeof list !== 'object') throw new Error('Invalid catalog list');
  if (files.shards.some((part, i) => !part || part.tag !== list.detailTags?.[i])) throw new Error('Invalid catalog parts');
- const data = await reconstructCatalog(list, files.shards.map(part => part.body), hash);
+ const data = await reconstructCatalog(list, files.shards.map(part => part.body), hash, verifiedShards);
  return {files, list, ...data};
 }
 
 export async function createCatalogCache(options: Options) {
  const base = `${options.origin ?? resolveMobileApiOrigin()}/api/catalog/v1`;
+ const verifiedShards = new Map<string, {shard: number; entries: CatalogDetail[]}>();
  let current: Snapshot;
  let repair = !!options.repair;
  let preferredSeed = false;
@@ -41,17 +42,17 @@ export async function createCatalogCache(options: Options) {
   catch (error) { if (typeof error === 'object' && error !== null) transportFailures.add(error); throw error; }
  };
  if (options.saved) {
-  try { current = await validate(options.saved, options.hash); }
-  catch (error) { current = await validate(options.seed, options.hash); repair = true; status = 'storage-error'; lastError = error; }
+  try { current = await validate(options.saved, options.hash, verifiedShards); }
+  catch (error) { current = await validate(options.seed, options.hash, verifiedShards); repair = true; status = 'storage-error'; lastError = error; }
   // A header only decides whether the seed merits validation; it is never used as data.
   try {
    const header = JSON.parse(options.seed.list.body) as CatalogList;
    if (newer(header, current.list)) {
-    const bundled = await validate(options.seed, options.hash);
+    const bundled = await validate(options.seed, options.hash, verifiedShards);
     if (newer(bundled.list, current.list)) { current = bundled; repair = true; preferredSeed = true; }
    }
   } catch { /* The validated saved snapshot remains usable. */ }
- } else current = await validate(options.seed, options.hash);
+ } else current = await validate(options.seed, options.hash, verifiedShards);
  let reconciliationError: unknown = status === 'storage-error' ? lastError : null;
  let pending: Promise<Snapshot> | undefined;
  // Serialize baseline changes with saves, while leaving network requests independent.
@@ -67,7 +68,7 @@ export async function createCatalogCache(options: Options) {
    observed = await options.checkStorage?.();
    if (!observed) { if (options.checkStorage && !repair) reconciliationError = null; return current; }
    if (observed.winner === null) throw new Error('Catalog snapshot disappeared during read');
-   const winner = await validate(JSON.parse(observed.winner) as CatalogFiles, options.hash);
+   const winner = await validate(JSON.parse(observed.winner) as CatalogFiles, options.hash, verifiedShards);
    observed.accept();
    reconciliationError = null;
    const preserveCurrent = winner.list.availabilityRevision < current.list.availabilityRevision ||
@@ -132,7 +133,7 @@ export async function createCatalogCache(options: Options) {
      }
     };
     await Promise.all(Array.from({length: Math.max(1, Math.min(8, Math.floor(options.concurrency ?? 4) || 1))}, worker));
-    const candidate = await validate({list: {body, tag}, shards}, options.hash);
+    const candidate = await validate({list: {body, tag}, shards}, options.hash, verifiedShards);
     if (controller.signal.aborted) throw timedOut;
     // Compare against the baseline used for this request so concurrent reconciliation wins cleanly instead of tripping a false regression error.
     if (candidate.list.availabilityRevision < started.list.availabilityRevision) throw new Error('Catalog availability revision regressed');
@@ -158,7 +159,7 @@ export async function createCatalogCache(options: Options) {
         const observed = conflict;
         try {
          if (observed.winner === null) throw new Error('Catalog snapshot disappeared during save');
-         const winner = await validate(JSON.parse(observed.winner) as CatalogFiles, options.hash);
+         const winner = await validate(JSON.parse(observed.winner) as CatalogFiles, options.hash, verifiedShards);
          const candidateWins = winner.list.availabilityRevision < candidate.list.availabilityRevision ||
           (!changed && preferredSeed && newer(candidate.list, winner.list));
          if (candidateWins) {

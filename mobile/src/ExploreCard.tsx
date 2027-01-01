@@ -1,25 +1,28 @@
-import React from 'react';
+import React, {memo} from 'react';
 import {Pressable, Text, View} from 'react-native';
 import {overall, type Spot, type ScoreWeights} from '@bank-and-bend/core/model';
 import {MONTH_LABELS, pacificDate, seasonAssessment} from '@bank-and-bend/core/seasonality';
 import {Icon} from './ExploreIcons';
 import {s} from './explore-styles';
 
-export function ExploreCard({
+export const ExploreCard = memo(function ExploreCard({
   spot,
   weights,
   onSpot,
   travelLabel,
+  day,
 }: {
   spot: Spot;
   weights: ScoreWeights;
   onSpot: (spot: Spot) => void;
   travelLabel?: string;
+  day?: string;
 }) {
   const [name, ...detail] = spot.name.split('·').map((v) => v.trim());
+  const today = day ?? pacificDate();
   const fit = overall(spot, weights),
-    season = seasonAssessment(spot).score;
-  const month = MONTH_LABELS[Number(pacificDate().slice(5, 7)) - 1] ?? 'Current';
+    season = seasonAssessment(spot, today).score;
+  const month = MONTH_LABELS[Number(today.slice(5, 7)) - 1] ?? 'Current';
   const walk = spot.walk.minutes;
   return (
     <Pressable
@@ -53,8 +56,8 @@ export function ExploreCard({
           {month} prospects{' '}
           <Text style={s.scoreInline}>{season === null ? 'Unknown' : `${season}/10`}</Text>
         </Text>
-        <Text style={s.footerText}>{walk ? `${walk[0]}–${walk[1]} min walk` : 'Walk unknown'}</Text>
+        <Text style={s.footerText}>{walk ? `${walk[0]}-${walk[1]} min walk` : 'Walk unknown'}</Text>
       </View>
     </Pressable>
   );
-}
+});

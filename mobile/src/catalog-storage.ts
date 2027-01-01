@@ -3,42 +3,77 @@ import {createCatalogCache} from './catalog-cache.ts';
 import type {Options} from './catalog-cache.ts';
 
 // The single-row write is one SQLite statement, so readers see a complete snapshot.
+// Triggers track changes in a tiny metadata row so unchanged checks skip reading the 15 MB snapshot body.
 export type CatalogDatabase = {
  execAsync(sql: string): Promise<unknown>;
  runAsync(sql: string, ...params: (string | number | null)[]): Promise<{changes: number | bigint}>;
  getFirstAsync<T>(sql: string): Promise<T | null>;
 };
-const schema = 'CREATE TABLE IF NOT EXISTS catalog_snapshot (id INTEGER PRIMARY KEY CHECK (id = 1), body TEXT NOT NULL)';
+type MetaRow = {present: number | null; seq: number | null};
+type Baseline = {present: boolean; seq: number | null};
+const META_SQL = 'SELECT (SELECT 1 FROM catalog_snapshot WHERE id = 1) AS present, (SELECT seq FROM catalog_snapshot_meta WHERE id = 1) AS seq';
+const schema = [
+ 'CREATE TABLE IF NOT EXISTS catalog_snapshot (id INTEGER PRIMARY KEY CHECK (id = 1), body TEXT NOT NULL)',
+ 'CREATE TABLE IF NOT EXISTS catalog_snapshot_meta (id INTEGER PRIMARY KEY CHECK (id = 1), seq INTEGER NOT NULL)',
+ 'CREATE TRIGGER IF NOT EXISTS catalog_snapshot_ai AFTER INSERT ON catalog_snapshot BEGIN INSERT INTO catalog_snapshot_meta (id, seq) VALUES (1, 1) ON CONFLICT(id) DO UPDATE SET seq = seq + 1; END',
+ 'CREATE TRIGGER IF NOT EXISTS catalog_snapshot_au AFTER UPDATE OF body ON catalog_snapshot BEGIN INSERT INTO catalog_snapshot_meta (id, seq) VALUES (1, 1) ON CONFLICT(id) DO UPDATE SET seq = seq + 1; END',
+ 'CREATE TRIGGER IF NOT EXISTS catalog_snapshot_ad AFTER DELETE ON catalog_snapshot BEGIN INSERT INTO catalog_snapshot_meta (id, seq) VALUES (1, 1) ON CONFLICT(id) DO UPDATE SET seq = seq + 1; END',
+ 'INSERT INTO catalog_snapshot_meta (id, seq) SELECT 1, 1 WHERE EXISTS (SELECT 1 FROM catalog_snapshot WHERE id = 1) AND NOT EXISTS (SELECT 1 FROM catalog_snapshot_meta WHERE id = 1)',
+].join('; ');
+
+function metaToBaseline(meta: MetaRow | null): Baseline {
+ return {present: meta?.present === 1, seq: meta?.seq ?? null};
+}
+
+function sameBaseline(a: Baseline, b: Baseline): boolean {
+ return a.present === b.present && (!a.present || a.seq === b.seq);
+}
+
 export async function createStoredCatalogCache(options: Omit<Options, 'saved' | 'save' | 'initialStorageError' | 'repair'> & {database: CatalogDatabase}) {
  let saved: CatalogFiles | undefined;
  let initialStorageError: unknown;
  let repair = false;
- let baseline: string | null | undefined;
+ let baseline: Baseline | undefined;
+ const readWinner = async () => {
+  const row = await options.database.getFirstAsync<{body: string | null; present: number | null; seq: number | null}>(
+   'SELECT (SELECT body FROM catalog_snapshot WHERE id = 1) AS body, (SELECT 1 FROM catalog_snapshot WHERE id = 1) AS present, (SELECT seq FROM catalog_snapshot_meta WHERE id = 1) AS seq',
+  );
+  const meta = metaToBaseline(row);
+  return {winner: row?.body ?? null, accept: () => {baseline = meta;}};
+ };
  try {
   await options.database.execAsync(schema);
-  const row = await options.database.getFirstAsync<{body: string}>('SELECT body FROM catalog_snapshot WHERE id = 1');
-  baseline = row?.body ?? null;
-  if (row) { repair = true; saved = JSON.parse(row.body) as CatalogFiles; repair = false; }
+  const meta = metaToBaseline(await options.database.getFirstAsync<MetaRow>(META_SQL));
+  baseline = meta;
+  if (meta.present) {
+   const row = await options.database.getFirstAsync<{body: string}>('SELECT body FROM catalog_snapshot WHERE id = 1');
+   if (row) { repair = true; saved = JSON.parse(row.body) as CatalogFiles; repair = false; }
+   else baseline = {present: false, seq: meta.seq};
+  }
  } catch (error) { initialStorageError = error; repair = true; }
  const readConflict = async () => {
-  const row = await options.database.getFirstAsync<{body: string}>('SELECT body FROM catalog_snapshot WHERE id = 1');
-  const body = row?.body ?? null;
-  if (body === baseline) return;
-  return {winner: body, accept: () => {baseline = body;}};
+  const meta = metaToBaseline(await options.database.getFirstAsync<MetaRow>(META_SQL));
+  if (baseline !== undefined && sameBaseline(meta, baseline)) return;
+  return readWinner();
  };
  return createCatalogCache({...options, saved, initialStorageError, repair, checkStorage: readConflict, save: async files => {
   await options.database.execAsync(schema);
   if (baseline === undefined) {
-   const row = await options.database.getFirstAsync<{body: string}>('SELECT body FROM catalog_snapshot WHERE id = 1');
-   if (row) return {winner: row.body, accept: () => {baseline = row.body;}};
-   baseline = null;
+   const meta = metaToBaseline(await options.database.getFirstAsync<MetaRow>(META_SQL));
+   if (meta.present) return readWinner();
+   baseline = meta;
   }
   const body = JSON.stringify(files);
-  const result = baseline === null
+  const wasPresent = baseline.present;
+  const expectedSeq = baseline.seq;
+  const result = !wasPresent
    ? await options.database.runAsync('INSERT INTO catalog_snapshot (id, body) VALUES (1, ?) ON CONFLICT(id) DO NOTHING', body)
-   : await options.database.runAsync('UPDATE catalog_snapshot SET body = ? WHERE id = 1 AND body = ?', body, baseline);
-  if (Number(result.changes) === 1) { baseline = body; return; }
-  const row = await options.database.getFirstAsync<{body: string}>('SELECT body FROM catalog_snapshot WHERE id = 1');
-  return {winner: row?.body ?? null, accept: () => {baseline = row?.body ?? null;}};
+   : await options.database.runAsync('UPDATE catalog_snapshot SET body = ? WHERE id = 1 AND COALESCE((SELECT seq FROM catalog_snapshot_meta WHERE id = 1), -1) = ?', body, expectedSeq ?? -1);
+  if (Number(result.changes) === 1) {
+   if (wasPresent && expectedSeq !== null) baseline = {present: true, seq: expectedSeq + 1};
+   else baseline = metaToBaseline(await options.database.getFirstAsync<MetaRow>(META_SQL));
+   return;
+  }
+  return readWinner();
  }});
 }

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {memo} from 'react';
 import {Alert, Linking, Pressable, Text, View} from 'react-native';
 import Svg, {Path} from 'react-native-svg';
 import {
@@ -60,7 +60,7 @@ type Props = {
   travelLabel?: string;
 };
 
-export function StockingCard({spot, weights, day, nowMs, options, onSpot, onHistory, travelLabel}: Props) {
+export const StockingCard = memo(function StockingCard({spot, weights, day, nowMs, options, onSpot, onHistory, travelLabel}: Props) {
   const summary = stockingSummary(spot.stocking, options, day, spot.state);
   const {delivery, previous, previousRows, nextRows} = summary;
   const plan = summary.plans[0];
@@ -157,4 +157,4 @@ export function StockingCard({spot, weights, day, nowMs, options, onSpot, onHist
       </View>
     </View>
   );
-}
+});
