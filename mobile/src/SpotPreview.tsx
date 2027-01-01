@@ -41,7 +41,7 @@ export function SpotPreview({spot, weights, onSpot, travelLabel, stocking, nowMs
       </View>
       <View style={s.footer}>
         <Text style={s.footerText}>{month} prospects <Text style={s.scoreInline}>{season === null ? 'Unknown' : `${season}/10`}</Text></Text>
-        <Text style={s.footerText}>{walk ? `${walk[0]}–${walk[1]} min walk` : 'Walk unknown'}</Text>
+        <Text style={s.footerText}>{walk ? `${walk[0]}-${walk[1]} min walk` : 'Walk unknown'}</Text>
       </View>
     </Pressable>
   );
