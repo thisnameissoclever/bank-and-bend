@@ -1,0 +1,251 @@
+  {
+    "id": "rooster-rock-columbia-beach",
+    "name": "Rooster Rock · main Columbia beach",
+    "generalAreaName": "Rooster Rock",
+    "state": "OR",
+    "waterType": "river",
+    "waterSpeed": [
+      "slow"
+    ],
+    "waterSpeedNote": "Shallow shore margin with exposure to wind and boat wakes.",
+    "waterSpeedBasis": "inferred",
+    "waterSpeedCheckedAt": "2026-12-22",
+    "region": "Columbia Gorge and Hood River",
+    "lat": 45.54683,
+    "lng": -122.24068,
+    "driveMinutes": null,
+    "species": [
+      "smallmouth bass",
+      "salmon"
+    ],
+    "description": "A long public beach on the Columbia below the main day-use lot. High water can cover the sand.",
+    "scores": {
+      "seclusion": 4,
+      "bankQuantity": 9,
+      "bankQuality": 9,
+      "accessEase": 9,
+      "waterManageability": 7,
+      "scenery": 9,
+      "evidence": 8,
+      "seasonalProspects": null
+    },
+    "scoreReasons": {
+      "seclusion": "The main beach is broad enough for separation, but it faces an open recreation frontage beside park paths and large parking areas. The thin tree line interrupts some views without hiding a person at the exposed waterline.",
+      "bankQuantity": "The beach is long in summer and fall. High water covers it.",
+      "bankQuality": "The open beach allows an easy cast when it is dry.",
+      "accessEase": "Large parking areas sit directly behind the shore.",
+      "waterManageability": "The shore margin is slower than the channel, but Gorge wind and wakes can disturb a float.",
+      "scenery": "A wide Columbia panorama beneath the Gorge cliffs.",
+      "evidence": "State Parks and the Marine Board confirm the access, and the 2027 rules state the winter closure.",
+      "seasonalProspects": "Warm-season smallmouth and autumn coho are the useful targets. The Sand Island winter closure is a major seasonal constraint."
+    },
+    "sources": [
+      {"id":"rooster","title":"Rooster Rock State Park","url":"https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=126","checkedAt":"2026-10-28","kind":"official","supports":"Public park, Columbia beach, day-use parking and fishing."},
+      {"id":"marine-board","title":"Oregon State Marine Board access inventory","url":"https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0","checkedAt":"2026-10-27","kind":"official","supports":"Public launch locations, managers, parking and current facility notices."},
+      {"id":"columbia","title":"2026 Columbia River Zone rules","url":"https://www.eregulations.com/oregon/fishing/columbia-river-zone","checkedAt":"2026-10-27","kind":"official","supports":"Oregon shore license requirement, hook rules, retention and creek-mouth exceptions."},
+      {"id":"updates","title":"ODFW in-season regulation updates","url":"https://myodfw.com/articles/regulation-updates","checkedAt":"2026-10-27","kind":"official","supports":"Emergency rule changes, including October coho rules and steelhead release rules."},
+      {"id":"image-rooster","title":"USGS NAIP aerial view: rooster","url":"https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-13608427.950416999%2C5707302.7768717585%2C-13607027.950416999%2C5708702.7768717585&bboxSR=3857&imageSR=3857&size=1000%2C1000&format=jpg&f=image&bandIds=0%2C1%2C2","checkedAt":"2026-10-27","kind":"aerial imagery","supports":"Aerial imagery of the shore, vegetation, paths, and parking. The photo date is unknown."},
+      {"id":"marine-current-audit","title":"Oregon State Marine Board: October 28 access report","url":"https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx","checkedAt":"2026-10-28","kind":"official","supports":"Dalton boat ramp remains closed; Rooster access remains open with very low basin water. Ramp conditions do not establish a blanket beach closure."},
+      {"id":"audit-aerial-parking","title":"Esri aerial review: parking","url":"https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.2437627514585,45.54392,-122.2373372485415,45.54841999999999&bboxSR=4326&imageSR=4326&size=800,800&format=jpg&f=image","checkedAt":"2026-10-28","kind":"aerial imagery","supports":"Aerial imagery of the land, parking, path, and bank. The photo date is unknown."},
+      {"id":"audit-aerial-fishing","title":"Esri aerial review: fishing","url":"https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.24389278917977,45.54458,-122.23746721082023,45.54908&bboxSR=4326&imageSR=4326&size=800,800&format=jpg&f=image","checkedAt":"2026-10-28","kind":"aerial imagery","supports":"Aerial imagery of the land, parking, path, and bank. The photo date is unknown."},
+      {"id":"columbia-report-reviewed-20261030","title":"Oregon Department of Fish and Wildlife: October 29 Columbia report","url":"https://myodfw.com/recreation-report/fishing-report/columbia-zone","checkedAt":"2026-10-30","kind":"agency","supports":"Coho activity was tapering, with catches near Longview and the Sandy mouth. The detailed catch totals come from boats and give no bank catch rate.","publishedAt":"2026-10-29"},
+      {"id":"odfw-bass-season-reviewed-20261030","title":"Oregon Department of Fish and Wildlife: bass seasonal behavior","url":"https://myodfw.com/articles/all-about-bass","checkedAt":"2026-10-30","kind":"agency","supports":"Late-summer and early-fall feeding can be strong. Bass become less active below about 50 F. No current temperature at this exact fishing bank was established.","publishedAt":"2026-10-27"},
+      {"id":"columbia-season-updates-reviewed-20261030","title":"Oregon Department of Fish and Wildlife: current in-season updates","url":"https://myodfw.com/articles/regulation-updates","checkedAt":"2026-10-30","kind":"agency","supports":"The fall rules specify species and section-dependent retention. Hatchery steelhead retention returns November 1 below The Dalles Dam; any retained Chinook and wild-coho restrictions still require the relevant reach rule."},
+      {"id":"privacy-aerial-20261031","title":"Esri aerial imagery of the bank surroundings","url":"https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.24248,45.54563,-122.23888,45.54803&bboxSR=4326&imageSR=4326&size=600,400&format=jpg&f=image","kind":"map","checkedAt":"2026-10-31","supports":"Aerial imagery of the tree cover, open ground, public paths, and development near the fishing position. The photo date is unknown, and ground-level sightlines and visitor numbers are inferred."},
+      {"id":"oha-current-records-20261105","title":"OHA live cyanobacteria advisory records","url":"https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=false&f=json","checkedAt":"2026-11-05","kind":"agency","supports":"Oregon's cyanobacteria advisory records, including Blue Lake, Clackamas Cove, Oswego Lake, and the lifted Portland Willamette precaution. A water missing from the list may not have been tested recently."},
+      {"id":"columbia-november-rules-20261105","title":"Current November Columbia retention rules","url":"https://myodfw.com/articles/regulation-updates","checkedAt":"2026-11-05","kind":"agency","supports":"November 1-December 31: adult salmon/steelhead limit 2 combined; retain hatchery coho and hatchery steelhead. Release all Chinook. Follow barbless-hook rules and local closed-water boundaries."},
+      {"id":"oha-fish-meals-20261212","title":"Oregon Health Authority fish consumption advisories","url":"https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx","checkedAt":"2026-12-12","kind":"agency","supports":"OHA recommends up to two bass meals per month for children under six and anyone who is pregnant, may become pregnant, or is nursing, and up to six for everyone else."},
+      {"id":"oha-columbia-meal-table-20261213","title":"Oregon Health Authority current fish advisory table","url":"https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx","checkedAt":"2026-12-13","kind":"health authority","supports":"Current Oregon meal limits for lower Columbia sturgeon, Pacific lamprey from the Columbia River and its Oregon tributaries, and bass statewide."},
+      {"id":"oha-lower-columbia-sturgeon-202210","title":"Oregon Health Authority revised sturgeon advisory report","url":"https://sharedsystems.dhsoha.state.or.us/DHSForms/Served/le4089-102022.pdf#page=18","checkedAt":"2026-12-13","kind":"health authority","supports":"Revised October 2022 report. The lower Columbia white sturgeon advice runs from the river mouth to Bonneville Dam. Separate guidance applies to the Lower Willamette and Multnomah Channel."},
+      {"id":"oha-columbia-pacific-lamprey-20221005","title":"Oregon Health Authority Pacific lamprey advisory","url":"https://content.govdelivery.com/accounts/ORDHS/bulletins/330b555","checkedAt":"2026-12-13","kind":"health authority","supports":"Oregon meal limits for Pacific lamprey from the Columbia and its Oregon tributaries. The advisory describes how state permit rules and reserved tribal fishing rights differ.","publishedAt":"2022-10-05"},
+      {"id":"osp-rooster-rock-20261216","title":"Oregon State Parks Rooster Rock State Park profile","url":"https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=126","checkedAt":"2026-12-16","publishedAt":"2026-11-01","kind":"agency","supports":"Confirms park open with winter restroom limits and waterfowl hunting on river beaches through February 14, 2027"},
+      {"id":"odfw-columbia-sand-island-20261216","title":"ODFW Columbia River Zone Fishing Regulations","url":"https://www.eregulations.com/oregon/fishing/columbia-river-zone","checkedAt":"2026-12-16","kind":"agency","supports":"Closes all angling between Sand Island near Rooster Rock and the Oregon shore January 1 through April 30"},
+      {"id":"aerial-20261222","title":"Aerial imagery: Esri World Imagery","url":"https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13607996.34,5707829.81,-13607682.20,5708143.95&bboxSR=3857&imageSR=3857&size=760,760&format=jpg&f=image","kind":"aerial imagery","supports":"The October 3, 2024 image shows a narrow beach below a rock bank on the river side of the lot, when the river was several feet lower than in December 2026.","checkedAt":"2026-12-22"},
+      {"id":"rooster-park-20261222","title":"Oregon State Parks: Rooster Rock State Park","url":"https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=126","kind":"manager","supports":"The park has a lagoon at its west end for paddling and fishing and 3 miles of river beach. Waterfowl hunting is open on the river beaches at Rooster Rock and Dalton Point through February 14, 2027. A day-use permit is required at Rooster Rock.","checkedAt":"2026-12-22"},
+      {"id":"marine-board-20261222","title":"Oregon State Marine Board: boating opportunities and access report","url":"https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx","kind":"agency","supports":"Boating access at Rooster Rock State Park is open, with low water at the launch.","checkedAt":"2026-12-22"},
+      {"id":"bonneville-gauge-20261222","title":"USGS river gauge: Columbia River below Bonneville Dam","url":"https://waterdata.usgs.gov/monitoring-location/USGS-14128870/","kind":"river gauge","supports":"The river read 11.35 to 12.36 feet at the gauge on December 21, 2026, which is an elevation of up to 15.7 feet.","checkedAt":"2026-12-22"},
+      {"id":"ground-20261222","title":"USGS elevation service: ground height","url":"https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer","kind":"elevation","supports":"The beach is at about 11.9 feet elevation. The bank behind it rises steeply from 13 to 40 feet.","checkedAt":"2026-12-22"},
+      {"id":"oha-algae-20261222","title":"Oregon Health Authority: algae advisories","url":"https://www.oregon.gov/oha/ph/healthyenvironments/recreation/harmfulalgaeblooms/pages/blue-greenalgaeadvisories.aspx","kind":"agency","supports":"The state advisory list names no advisory for this water. A water missing from the list may not have been tested recently.","checkedAt":"2026-12-22"},
+      {"id":"oha-fish-20261222","title":"Oregon Health Authority: fish consumption advisories","url":"https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx","kind":"agency","supports":"Lists the meal limits for sturgeon and lamprey from the lower Columbia and the statewide bass limits.","checkedAt":"2026-12-22"},
+      {"id":"odfw-2027-regs-20261222","title":"Oregon Sport Fishing Regulations 2027","url":"https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf","kind":"regulation","supports":"All fishing is closed from January 1 through April 30 between Sand Island, near Rooster Rock, and the Oregon shore.","checkedAt":"2026-12-22"},
+      {"id":"odfw-updates-20261222","title":"ODFW: fishing regulation updates","url":"https://myodfw.com/articles/regulation-updates","kind":"regulation","supports":"Through December 31, 2026, hatchery coho and hatchery steelhead may be kept from Buoy 10 to Bonneville Dam, two fish a day. Release Chinook.","checkedAt":"2026-12-22"},
+      {"id":"rooster-rock-columbia-beach-access-review-2-20261227","url":"https://stateparks.oregon.gov/index.cfm?do=main.loadFile&load=_siteFiles%2Fpublications%2F%2FRoosterRockBW_074305.pdf#page=1","title":"Oregon State Parks Rooster Rock map","checkedAt":"2026-12-27","kind":"manager map","supports":"Access or fishing rules"},
+      {"id":"rooster-rock-columbia-beach-access-review-4-20261227","url":"https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf#page=76","title":"2027 Oregon Sport Fishing Regulations for the Columbia River","checkedAt":"2026-12-27","kind":"regulations","supports":"Access or fishing rules"}
+    ],
+    "parking": {
+      "lat": 45.546154,
+      "lng": -122.241072,
+      "label": "Rooster Rock main parking lot",
+      "confidence": "supported",
+      "notes": "A day-use permit is required. Most restrooms are closed until March 30.",
+      "sourceIds": [
+        "aerial-20261222",
+        "rooster-park-20261222",
+        "marine-board-20261222"
+      ]
+    },
+    "fishing": {
+      "lat": 45.54683,
+      "lng": -122.24068,
+      "label": "Supported shore position at Rooster Rock",
+      "confidence": "supported",
+      "notes": "Walk north from the parking row through the established beach opening to the sand.",
+      "sourceIds": [
+        "rooster",
+        "marine-current-audit",
+        "audit-aerial-parking",
+        "audit-aerial-fishing"
+      ]
+    },
+    "visualVerification": {
+      "status": "checked",
+      "method": "Aerial images compared with the manager’s information, mapped ground heights, and water levels.",
+      "notes": "The October 2024 image shows a narrow beach below a steep rock bank beside the lot.",
+      "sourceIds": [
+        "aerial-20261222",
+        "ground-20261222"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "From the main day-use parking row, walk north through the established beach opening onto the sand."
+    },
+    "accessNotes": "A day-use parking permit is required. Waterfowl hunting is open along the river beach through February 14. High Columbia levels and wind can reduce usable beach.",
+    "currentStatus": {
+      "label": "Available",
+      "summary": "Rooster Rock State Park’s main beach is open for day use. The established beach opening leads from the lot to the Columbia. The seasonal all-fishing closure begins January 1.",
+      "checkedAt": "2026-12-31"
+    },
+    "retentionNotes": "All fishing between Sand Island and the Oregon shore is closed from January 1 through April 30. Through December 31, 2026, keep up to two hatchery coho and hatchery steelhead combined per day, and release Chinook and wild coho. Use barbless hooks for salmon and steelhead. Salmon and steelhead require a Combined Angling Tag and a Columbia River Basin Endorsement. Smallmouth and other warmwater fish are open all year. An Oregon license is required from this shore.",
+    "seasonNotes": "Warm-season smallmouth and autumn coho are the useful targets. The Sand Island winter closure is a major seasonal constraint.",
+    "crowdNotes": "The long beach gives ample separation outside concentrated swimming areas. Interstate traffic and summer recreation reduce quiet.",
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "How much beach will be dry when the season reopens on May 1."
+    ],
+    "researchLog": [
+      "2026-10-27: Added after a geographic audit of official fishing, park and boat-launch inventories. Examined aerial access layout and current rules. Ratings are judgments and must be reconsidered as observations change.",
+      "Pins are approximate shore positions, not claims of exact present-day footing.",
+      "2026-10-28: Access audit: Move the parking pin out of the picnic lawn into the paved parking row. The fishing pin already lies on the broad public beach. Ratings remain judgments and should be reconsidered when the access or evidence changes.",
+      "2026-10-30: Compared the monthly pattern with the October 29 agency report and the applicable seasonal transition. Retained the ordinary seasonal estimate: late coho and autumn smallmouth remain possible, with declining winter activity. Boat catches and unmeasured bank temperature provide no basis for a new local override.",
+      "2026-10-31 privacy review: Judgment: The main beach is broad enough for separation, but it faces an open recreation frontage beside park paths and large parking areas. The thin tree line interrupts some views without hiding a person at the exposed waterline. This updates the privacy judgment only. The earlier physical-room assessment is retained separately for existing space constraints. Access, fishing and advisory dates are unchanged.",
+      "2026-11-05: Rechecked the linked public monitoring/advisory and fish-consumption sources. Retained source posting and sample dates separately. Missing recent testing does not establish an active advisory or clearance.",
+      "2026-11-05: Access/status review: The current access source still documents public use at this location. The previously audited parking-to-shore route is retained; this review found no notice closing that specific route.",
+      "2026-11-05: Reviewed November mainstem salmon rules. Tributary fisheries retain their separate rules; no tributary survey is substituted for this Columbia bank.",
+      "2026-12-16: Verified Oregon State Parks open status and added explicit scheduledClosures record for ODFW's January 1 through April 30 Sand Island winter angling closure.",
+      "2026-12-22: Read the State Parks, Marine Board, and rule pages, and compared ground heights with the river. The saved fishing spot was at 11.9 feet, about 2.5 feet below the river, so it was removed and the spot is unavailable until the fishing closure ends on April 30.",
+      "2026-12-22: Kept one source record where a page was listed more than once with the same finding. Removed records: OHA recreational algae advisory map, read 2026-10-27 (hab, kept as oha-algae-20261222); OHA fish-consumption advisories, read 2026-10-27 (consumption, kept as oha-fish-20261222).",
+      "2026-12-27. Restored the earlier verified beach pin. The current park page does not close the beach, and the Marine Board reports low water at the separate ramp. Kept the January 1 through April 30 all-fishing closure."
+    ],
+    "seasonality": {
+      "monthlyScores": [
+        1,
+        1,
+        1,
+        1,
+        7,
+        8,
+        8,
+        8,
+        7,
+        6,
+        4,
+        3
+      ],
+      "rationale": "Warm-season smallmouth and autumn coho are the useful targets. The Sand Island winter closure is a major seasonal constraint.",
+      "sourceIds": [
+        "rooster",
+        "marine-board",
+        "columbia",
+        "odfw-2027-regs-20261222",
+        "odfw-updates-20261222"
+      ],
+      "reviewedAt": "2026-12-31"
+    },
+    "seasonalCheckedAt": "2026-10-27",
+    "waterQuality": {
+      "status": "active",
+      "summary": "For children under 6 and people who are pregnant, may become pregnant, or are nursing, OHA recommends up to 4 white sturgeon meals and 2 Pacific lamprey meals per month from the lower Columbia. For everyone else, the monthly limits are 6 white sturgeon meals and 4 Pacific lamprey meals. Oregon’s statewide bass advice is 2 meals per month for children under 6 and people who are pregnant, may become pregnant, or are nursing and 6 for everyone else.",
+      "limitation": "These are meal limits for legally caught fish. The state algae list names no advisory for this water.",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-14",
+      "nextReviewAction": "Recheck fish meal limits and local algae notices before the trip.",
+      "sourceIds": [
+        "oha-algae-20261222",
+        "oha-fish-20261222"
+      ],
+      "category": "fish-consumption"
+    },
+    "availability": {
+      "active": true,
+      "reason": "Rooster Rock State Park’s main beach is open for day use. The established beach opening leads from the lot to the Columbia. The seasonal all-fishing closure begins January 1.",
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-02",
+      "sourceUrls": [
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=126",
+        "https://stateparks.oregon.gov/index.cfm?do=main.loadFile&load=_siteFiles%2Fpublications%2F%2FRoosterRockBW_074305.pdf#page=1",
+        "https://www.eregulations.com/oregon/fishing/columbia-river-zone",
+        "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf#page=76",
+        "https://myodfw.com/articles/regulation-updates"
+      ]
+    },
+    "checkedAt": "2026-12-27",
+    "accessAudit": {
+      "status": "supported",
+      "checkedAt": "2026-12-27",
+      "summary": "Rooster Rock State Park’s main beach is open for day use. The established beach opening leads from the lot to the Columbia. The seasonal all-fishing closure begins January 1.",
+      "parkingVerified": true,
+      "fishingVerified": true,
+      "routeVerified": true,
+      "sourceIds": [
+        "aerial-20261222",
+        "rooster-park-20261222",
+        "marine-board-20261222",
+        "bonneville-gauge-20261222",
+        "ground-20261222",
+        "rooster",
+        "marine-current-audit",
+        "audit-aerial-parking",
+        "audit-aerial-fishing",
+        "rooster-rock-columbia-beach-access-review-2-20261227",
+        "columbia",
+        "rooster-rock-columbia-beach-access-review-4-20261227",
+        "updates"
+      ],
+      "findings": [
+        "Move the parking pin out of the picnic lawn into the paved parking row. The fishing pin already lies on the broad public beach.",
+        "Walk north from the parking row through the established beach opening to the sand.",
+        "The manager posts seasonal waterfowl hunting below high water. Water level and wind change how much shore is usable."
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-22",
+      "sourceIds": [
+        "aerial-20261222",
+        "rooster-park-20261222",
+        "marine-board-20261222"
+      ],
+      "limitations": [
+        "Brush, leaf cover, and visitor numbers change how well the spot is screened."
+      ],
+      "physicalSpaceScore": 9,
+      "physicalSpaceReason": "The long beach gives ample separation in summer and fall, outside the busy swimming areas."
+    },
+    "fishingBackground": "Rocky edges and mainstem salmon passage provide real opportunities, with smallmouth the simpler warm-season target.",
+    "scheduledClosures": [
+      {
+        "from": "2027-01-01",
+        "through": "2027-04-30",
+        "checkedAt": "2026-12-22",
+        "reason": "ODFW closes all angling in the Columbia River between Sand Island (near Rooster Rock) and the Oregon shoreline from January 1 through April 30.",
+        "sourceIds": [
+          "odfw-2027-regs-20261222"
+        ],
+        "internalNote": "Closed from 2027-01-01 through 2027-04-30 because: ODFW closes all angling in the Columbia River between Sand Island (near Rooster Rock) and the Oregon shoreline from January 1 through April 30. Recheck https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf."
+      }
+    ],
+    "pinGaps": {}
+  },
