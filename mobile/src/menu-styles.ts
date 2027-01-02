@@ -25,7 +25,6 @@ export const menu = StyleSheet.create({
   label: {color: '#d5e1db', fontSize: 14},
   styleSegment: {flex: 1},
   spacingTitle: {fontSize: 16, lineHeight: 20, includeFontPadding: false, fontWeight: '700', color: '#eef5f0'},
-  spacingSegment: {marginTop: 10},
   links: {marginTop: 16, paddingTop: 8, borderTopWidth: 1, borderTopColor: '#355047'},
   link: {minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 3},
   linkText: {flex: 1, color: '#eff6f0', fontSize: 15, fontWeight: '600'},

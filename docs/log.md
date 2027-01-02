@@ -570,3 +570,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2027-01-01: interface spacing review
 
 - Added [rendered spacing checks](adr/0037-interface-spacing-review.md) for the coordinator and both interface reviewers, including measurements from the last visible action to the card edge.
+
+## 2027-01-01 Native display density
+
+- [The native display density decision](adr/0038-native-display-density.md) applies the existing map preference to app spacing and records how Settings previews and saves a choice. The [water advisory decision](adr/0032-water-advisory-end-dates.md) records where the through date appears in native spot details.

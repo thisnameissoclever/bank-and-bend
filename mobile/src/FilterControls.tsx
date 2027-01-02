@@ -3,6 +3,7 @@ import {Pressable, Text, View} from 'react-native';
 import {rangeValue} from './filter-draft';
 import {useSliderGesture} from './use-slider-gesture';
 import {styles as s} from './filter-styles';
+import {useDisplayDensity} from './DisplayDensity';
 
 type Option = {value: string; label: string};
 
@@ -17,10 +18,11 @@ export function Choices({
   value: string[];
   onChange: (v: string[]) => void;
 }) {
+  const density = useDisplayDensity();
   return (
-    <View style={s.group}>
+    <View style={[s.group, {marginTop: density.itemGap}]}>
       <Text style={s.label}>{label}</Text>
-      <View style={s.row}>
+      <View style={[s.row, {rowGap: density.bodyGap}]}>
         {options.map((option) => {
           const selected = value.includes(option.value);
           return (
@@ -132,8 +134,9 @@ export function Select({
   onChange: (v: string) => void;
 }) {
   const [open, setOpen] = useState(false);
+  const density = useDisplayDensity();
   return (
-    <View style={s.group}>
+    <View style={[s.group, {marginTop: density.itemGap}]}>
       <Text style={s.label}>{label}</Text>
       <Pressable
         style={s.select}

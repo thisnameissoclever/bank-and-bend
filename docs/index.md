@@ -68,6 +68,7 @@ Read these before designing or changing the apps, comments, accounts, notificati
 - [[0032-water-advisory-end-dates]](adr/0032-water-advisory-end-dates.md) defines when water hazards warn on spot cards and how the display date expires.
 - [[0033-website-display-density]](adr/0033-website-display-density.md) defines the website setting for interface spacing and map points.
 - [[0037-interface-spacing-review]](adr/0037-interface-spacing-review.md) defines the rendered checks for alignment, visual balance, and wasted space.
+- [[0038-native-display-density]](adr/0038-native-display-density.md) defines the shared density setting for native screens and map scores.
 
 ## History
 

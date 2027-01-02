@@ -2,7 +2,7 @@
 title: Application architecture
 type: reference
 created: 2026-11-02
-updated: 2026-12-30
+updated: 2027-01-01
 sources:
   - code: lib/auth
   - code: lib/database.ts
@@ -205,7 +205,7 @@ When the app returns to the foreground, it shows the in-memory catalog immediate
 
 ## Mobile development
 
-The app stores [map score spacing](adr/0034-mobile-map-score-spacing.md) separately in SQLite under `map-score-spacing-v1`. Older preferences can supply the initial value from `mapScoreSpacing` in `explore-preferences`.
+The app stores [Display density](adr/0038-native-display-density.md) in the existing `map-score-spacing-v1` SQLite entry. When that entry is missing, it reads `mapScoreSpacing` from `explore-preferences`.
 
 For mobile sign-in, set `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in `mobile/.env.local` or in the environment that builds the app. Use the same project URL and publishable key as the website. Expo includes these values in the app, so never use a service key. Check both settings in the built app before distributing it.
 
@@ -221,7 +221,7 @@ The app reassembles each spot before it calculates scores or filters results. Ac
 
 Explore and Stocking draw local pins while Google loads the map. Panning, zooming, and selecting a spot work on this surface even on a first launch in airplane mode. When Google finishes loading, the map uses the current position and zoom. If the connection drops after that, the app keeps the loaded map in place so any imagery the SDK still holds can stay visible.
 
-Both maps read the same [[0034-mobile-map-score-spacing]](adr/0034-mobile-map-score-spacing.md) choice from the device's Explore preferences. Changing the spacing leaves the scoring weights and filters alone.
+Both maps use the saved display density to [place score labels](adr/0034-mobile-map-score-spacing.md).
 
 After changing Expo plugins, run `pnpm exec expo prebuild --platform android --no-install --no-clean` from `mobile` to update an existing Android project in place. The catalog plugin tells Gradle to rebuild the bundle when the generated catalog or shared TypeScript changes.
 

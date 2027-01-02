@@ -23,6 +23,7 @@ import {
   stockingWrapText,
   type StockingDisplayRow,
 } from '@bank-and-bend/core/stocking-display';
+import {useDisplayDensity} from './DisplayDensity';
 import {s} from './stocking-styles';
 
 function ActionIcon({name, disabled = false}: {name: 'history' | 'directions'; disabled?: boolean}) {
@@ -63,6 +64,7 @@ type Props = {
 };
 
 export const StockingCard = memo(function StockingCard({spot, weights, day, nowMs, options, onSpot, onHistory, travelLabel, onShowMap, highlighted}: Props) {
+  const density = useDisplayDensity();
   const summary = stockingSummary(spot.stocking, options, day, spot.state);
   const {delivery, previous, previousRows, nextRows} = summary;
   const plan = summary.plans[0];
@@ -89,10 +91,10 @@ export const StockingCard = memo(function StockingCard({spot, weights, day, nowM
     : '';
 
   return (
-    <View style={[s.card, highlighted && s.highlighted]}>
-      <Pressable style={{flexGrow: 1}} onPress={() => onSpot(spot)} accessibilityRole="button"
+    <View style={[s.card, {paddingHorizontal: density.cardPadding, marginBottom: density.itemGap}, highlighted && s.highlighted]}>
+      <Pressable style={{flexGrow: 1, paddingTop: density.cardPadding}} onPress={() => onSpot(spot)} accessibilityRole="button"
         accessibilityHint="Opens spot details">
-        <View style={s.top}>
+        <View style={[s.top, {gap: density.topGap}]}>
           <View style={s.info}>
             <Text style={s.name}>{name}</Text>
             <Text style={s.sub}>{[...detail, spot.region, spot.state].filter(Boolean).join(' · ')}</Text>
@@ -104,7 +106,7 @@ export const StockingCard = memo(function StockingCard({spot, weights, day, nowM
           </View>
           <Text style={s.arrow}>›</Text>
         </View>
-        <View style={s.body}>
+        <View style={[s.body, {marginTop: density.footerTop, gap: density.bodyGap}]}>
           <View style={s.recency}>
             <Text style={s.age}>{stockingRecency(summary)}</Text>
             {delivery && <>
@@ -116,7 +118,7 @@ export const StockingCard = memo(function StockingCard({spot, weights, day, nowM
           </View>
           {delivery && <OfficeRows rows={delivery.rows} />}
           {plan && (
-            <View style={s.line}>
+            <View style={[s.line, {gap: density.lineGap}]}>
               <Text style={s.lineLabel}>Next planned</Text>
               <View style={{flex: 1}}>
                 <Text style={s.lineText}>{stockingPlanDateText(plan, day)}{planFish}</Text>
@@ -125,7 +127,7 @@ export const StockingCard = memo(function StockingCard({spot, weights, day, nowM
             </View>
           )}
           {previous && (
-            <View style={s.line}>
+            <View style={[s.line, {gap: density.lineGap}]}>
               <Text style={s.lineLabel}>Previous</Text>
               <View style={{flex: 1}}>
                 <Text style={s.lineText}>
@@ -142,7 +144,7 @@ export const StockingCard = memo(function StockingCard({spot, weights, day, nowM
           )}
         </View>
       </Pressable>
-      <View style={s.footer}>
+      <View style={[s.footer, {marginTop: density.footerTop}]}>
         <Text style={s.walk}>{walk ? `${walk[0]} to ${walk[1]} min walk` : 'Walk unknown'}</Text>
         <Pressable style={s.action} accessibilityRole="button" accessibilityLabel={`Stocking history for ${spot.name}`}
           onPress={() => onHistory(spot)}>

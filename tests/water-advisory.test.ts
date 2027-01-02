@@ -6,6 +6,7 @@ import type {Spot, WaterQuality} from '../lib/model.ts';
 import {WEIGHTS} from '../lib/model.ts';
 import {notificationSnapshot} from '../lib/notification-snapshot.ts';
 import {advisoryEndLabel, advisoryExpired, pacificDate, seasonAssessment, validAdvisoryEnd, waterQualityCardVisible, waterQualityLabel} from '../lib/seasonality.ts';
+import {waterQualityLabel as mobileLabel} from '../mobile/src/spot-presentation.ts';
 
 const review:WaterQuality={status:'active',category:'combined',summary:'A review',checkedAt:'2026-10-01',nextReviewAt:'2026-11-01',nextReviewAction:'Check',sourceIds:['source']};
 const end={through:'2026-10-31',basis:'estimated' as const,reason:'Seasonal estimate'};
@@ -30,6 +31,7 @@ test('end dates are inclusive in Pacific time and appear as neutral history afte
  assert.equal(waterQualityCardVisible(dated,before),true);
  assert.equal(waterQualityCardVisible(dated,after),false);
  assert.equal(waterQualityLabel(dated,after),'Previous water advisory');
+ assert.equal(mobileLabel(dated,after),waterQualityLabel(dated,after));
  assert.match(advisoryEndLabel(dated,after)!,/^Expected through /);
  assert.match(advisoryEndLabel({...dated,advisoryEnd:{...end,basis:'published'}},after)!,/^Through /);
 });
@@ -61,7 +63,19 @@ test('expired labels identify the warning while ongoing meal advice remains curr
  ];
  for(const [waterQuality,label] of cases){
   assert.equal(waterQualityLabel(waterQuality,day),label);
+  assert.equal(mobileLabel(waterQuality,day),label);
   assert.equal(waterQualityCardVisible(waterQuality,day),false);
+ }
+});
+
+test('mobile labels match shared labels for current and expired dated advisories',()=>{
+ for(const basis of ['estimated','published'] as const){
+  for(const day of ['2026-10-31','2026-11-01']){
+   for(const waterQuality of [
+    {...review,advisoryEnd:{...end,basis}},
+    {...review,advisoryKind:'bacteria' as const,mealAdvice:'catch-and-release' as const,advisoryEnd:{...end,basis}},
+   ]) assert.equal(mobileLabel(waterQuality,day),waterQualityLabel(waterQuality,day));
+  }
  }
 });
 
