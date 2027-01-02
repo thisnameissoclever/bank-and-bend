@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { clearedFilters, filterSpots, sortSpots, WEIGHTS, type Spot } from '../lib/model.ts';
 import { publicSpot } from '../lib/public-research.ts';
-import { exploreResults, initialExploreState } from '../mobile/src/explore-model.ts';
+import { exploreResults, initialExploreState, mapPreviewResults, retainedHighlight } from '../mobile/src/explore-model.ts';
 
 const spots = (JSON.parse(readFileSync(new URL('../data/spots.json', import.meta.url), 'utf8')) as Spot[]).map(publicSpot);
 const unknownDrive = () => null;
@@ -48,4 +48,21 @@ test('paid and score filters, weighted sorting, and supplied drive lookup match 
  const weights = {...WEIGHTS, accessEase:100};
  const expected = sortSpots(filterSpots(spots, filters, {}, weights, drive), 'overall', {}, weights, drive);
  assert.deepEqual(exploreResults(spots, filters, 'overall', weights, {}, drive), expected);
+});
+
+test('a notification preview adds its spot only to the map and only while open', () => {
+ const filtered = [{id: 'match'}];
+ const outside = {id: 'notification'};
+ assert.deepEqual(mapPreviewResults(filtered, outside, true), [filtered[0], outside]);
+ assert.deepEqual(filtered, [{id: 'match'}]);
+ assert.equal(mapPreviewResults(filtered, outside, false), filtered);
+ assert.equal(mapPreviewResults(filtered, filtered[0], true), filtered);
+});
+
+test('a filtered-out highlight is cleared unless details or the temporary preview still own it', () => {
+ assert.equal(retainedHighlight('spot', ['other'], null, false), null);
+ assert.equal(retainedHighlight('spot', ['spot'], null, false), 'spot');
+ assert.equal(retainedHighlight('spot', ['other'], 'spot', false), 'spot');
+ assert.equal(retainedHighlight('spot', ['other'], null, true), 'spot');
+ assert.equal(retainedHighlight(null, ['spot'], null, false), null);
 });

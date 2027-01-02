@@ -12,3 +12,14 @@ export function initialExploreState(preferences?: unknown): ExploreState {
 export function exploreResults(spots: Spot[], filters: Filters, sort: string, weights: ScoreWeights, journal: Journal = {}, drive: DriveLookup = () => null, at?: AvailabilityTime): Spot[] {
  return sortSpots(filterSpots(spots, filters, journal, weights, drive, at), sort, journal, weights, drive);
 }
+
+// A spot opened from a notification may be outside the current result set.
+export function mapPreviewResults<T extends {id: string}>(results: T[], temporary: T | null, previewOpen: boolean): T[] {
+ if (!previewOpen || !temporary || results.some(spot => spot.id === temporary.id)) return results;
+ return [...results, temporary];
+}
+
+export function retainedHighlight(id: string | null, resultIds: readonly string[], temporaryId: string | null, detailsOpen: boolean): string | null {
+ if (!id || detailsOpen || id === temporaryId || resultIds.includes(id)) return id;
+ return null;
+}

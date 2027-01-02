@@ -406,6 +406,15 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 - The status text at Luckiamute West Pond carries the reported request to keep back from the turtle-nesting area. The listing stays active.
 - The [Salem coverage expansion](research/2026-12-26-salem-coverage-expansion.md) counts 17 older audit rows updated. The expansion ledger gives 20.08 miles for Sheridan Pond and 20.11 miles for Lafayette Locks.
 
+## 2026-12-27: mobile map score spacing
+
+- [[0034-mobile-map-score-spacing]](adr/0034-mobile-map-score-spacing.md) describes the shared Explore and Stocking setting and how each choice affects crowded maps.
+
+## 2026-12-27: mobile Settings review
+
+- [[lessons-learned]](lessons-learned.md#read-each-alert-switch-without-its-heading) covers alert switches, permission actions, heading spacing, and slider gestures.
+- [[0035-mobile-settings-and-drive-filter]](adr/0035-mobile-settings-and-drive-filter.md) records the new Settings page and the position of Maximum drive in Filters.
+- [[0036-mobile-map-and-results]](adr/0036-mobile-map-and-results.md) records the connected map and list, the selected spot preview, and the empty results bar.
 ## 2026-12-27: Lincoln Access activated
 
 - [[COVERAGE]](COVERAGE.md) counts 28 Salem additions, 25 active and 3 inactive, and 656 locations. The three inactive additions are Dallas City Park, Bluegill Lake, and Eola Bend. The [Lincoln Access and Bluegill Lake recheck](research/2026-12-27-lincoln-bluegill-recheck.md) records the entrance, lot, and path evidence for Lincoln Access, its new parking pin, and why Bluegill Lake stays inactive. The [follow-up ledger](../data/coverage-followup-2026-12-27-lincoln-bluegill.json) holds both decisions and the current counts.

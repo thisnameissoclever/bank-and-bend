@@ -1,23 +1,20 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {WEIGHTS, type Spot} from '../lib/model.ts';
+import {WEIGHTS, overall, type Spot} from '../lib/model.ts';
 import {publicSpot} from '../lib/public-research.ts';
 import {DEFAULT_STOCKING} from '../lib/stocking-view.ts';
 import {exploreResults, initialExploreState} from '../mobile/src/explore-model.ts';
 import {stockingResults} from '../mobile/src/stocking-model.ts';
+import {layoutMarkers} from '../mobile/src/marker-layout.ts';
 import {
   mapGesture,
   mapLayers,
-  markerAppearances,
-  markerGeometry,
   pointInViewport,
   project,
   zoomRegion,
   INITIAL_REGION,
-  regionForResults,
   shouldSaveMapRegion,
-  searchViewportKey,
 } from '../mobile/src/map-layout.ts';
 
 test('map region saves only when requested outside a private location region', () => {
@@ -25,76 +22,30 @@ test('map region saves only when requested outside a private location region', (
   assert.equal(shouldSaveMapRegion(false, false), false);
   assert.equal(shouldSaveMapRegion(true, true), false);
 });
-test('search viewport key ignores result ordering and distinguishes query and result changes', () => {
-  const ids = ['b', 'a'];
-  assert.equal(searchViewportKey(' lake ', ids), searchViewportKey('lake', ['a', 'b']));
-  assert.deepEqual(ids, ['b', 'a']);
-  assert.notEqual(searchViewportKey('lake', ['a', 'b']), searchViewportKey('pond', ['a', 'b']));
-  assert.notEqual(searchViewportKey('lake', ['a', 'b']), searchViewportKey('lake', ['a', 'c']));
-});
-test('inactive search states share a sentinel and returning results becomes active', () => {
-  const active = searchViewportKey('lake', ['a']);
-  assert.equal(searchViewportKey('', ['a']), '');
-  assert.equal(searchViewportKey('lake', []), '');
-  assert.equal(searchViewportKey('lake', Array.from({length: 11}, (_, i) => String(i))), '');
-  assert.notEqual(searchViewportKey('lake', ['a']), '');
-  assert.notEqual(searchViewportKey('lake', ['b']), active);
-});
 test('projection places the region center in the center of the viewport', () => {
   assert.deepEqual(project({id: 'a', lat: 45.86, lng: -122.65}, INITIAL_REGION, 400, 600), {
     x: 200,
     y: 300,
   });
 });
-test('marker geometry anchors the score tip and centers dots for both map layers', () => {
-  for (const stocking of [false, true]) {
-    for (const appearance of ['dot', 'badge', 'name'] as const) {
-      const geometry = markerGeometry(appearance, stocking);
-      assert.ok(geometry.width > 0 && geometry.height >= geometry.anchorY);
-      assert.equal(geometry.anchorY, appearance === 'dot' ? geometry.height / 2 : 41);
-    }
-    assert.ok(markerGeometry('badge', stocking).width >= 74);
-  }
+test('viewport edges and empty dimensions are handled consistently', () => {
   assert.equal(pointInViewport({x: 0, y: 600}, 400, 600), true);
   assert.equal(pointInViewport({x: -1, y: 300}, 400, 600), false);
   assert.equal(pointInViewport({x: 0, y: 0}, 0, 0), false);
 });
 
-test('dense and edge points retain an individual appearance at every zoom', () => {
-  const points = Array.from({length: 100}, (_, i) => ({id: String(i), lat: 45.86 + i / 1000, lng: -122.65 + i / 1000}));
-  points.push({id: 'edge', lat: 46.46, lng: -122.65});
+test('zoom levels retain each dot in its projected position', () => {
+  const points = Array.from({length: 100}, (_, i) => ({id: String(i), lat: 45.86 + i / 1000, lng: -122.65 + i / 1000, score: 10 - i / 10}));
   for (const factor of [0.001, 1, 10]) for (const stocking of [false, true]) {
-    const result = markerAppearances(points, zoomRegion(INITIAL_REGION, factor), 400, 600, stocking);
-    assert.equal(result.length, points.length);
-    assert.ok(result.every(item => ['dot', 'badge', 'name'].includes(item)));
-  }
-});
-
-test('colliding spots become separate dots while isolated spots show their score and name', () => {
-  const region = {latitude: 0, longitude: 0, latitudeDelta: 10, longitudeDelta: 10};
-  const at = (id: string, x: number, y: number) => ({id, lat: (0.5 - y / 600) * 10, lng: (x / 400 - 0.5) * 10});
-  const points = [at('a', 200, 250), at('b', 210, 250), at('alone', 200, 100), at('edge', 2, 300)];
-  assert.deepEqual(markerAppearances(points, region, 400, 600), ['dot', 'dot', 'name', 'dot']);
-  assert.deepEqual(project(points[0], region, 400, 600), {x: 200, y: 250});
-});
-
-test('names leave room for legends and controls in Explore and Stocking', () => {
-  const region = {latitude: 0, longitude: 0, latitudeDelta: 10, longitudeDelta: 10};
-  const at = (x: number, y: number) => ({id: 'p', lat: (0.5 - y / 600) * 10, lng: (x / 400 - 0.5) * 10});
-  assert.equal(markerAppearances([at(100, 460)], region, 400, 600)[0], 'badge');
-  assert.equal(markerAppearances([at(300, 100)], region, 400, 600, true)[0], 'badge');
-  assert.equal(markerAppearances([at(100, 250)], region, 400, 600, true)[0], 'name');
-});
-
-test('result framing centers a distant match and contains multiple matches', () => {
-  const one = regionForResults([{id: 'a', lat: 47, lng: -121}]);
-  assert.equal(one.latitude, 47);
-  assert.equal(one.longitude, -121);
-  const points = [{id: 'a', lat: 46, lng: -123}, {id: 'b', lat: 47, lng: -122}];
-  const many = regionForResults(points);
-  for (const point of points) {
-    const p = project(point, many, 400, 600);
-    assert.ok(p.x > 0 && p.x < 400 && p.y > 0 && p.y < 600);
+    const region = zoomRegion(INITIAL_REGION, factor);
+    const projected = points.map(point => ({id: point.id, ...project(point, region, 400, 600), score: point.score}));
+    const markers = layoutMarkers(projected, 400, 600, 'balanced', stocking, 1);
+    assert.equal(markers.length, points.length);
+    for (const marker of markers) {
+      assert.ok(marker.width >= 14 && marker.height >= 14);
+      assert.ok(marker.anchorX >= 7 && marker.anchorY >= 7);
+      assert.ok(marker.anchorX <= marker.width - 7 && marker.anchorY <= marker.height - 7);
+    }
   }
 });
 
@@ -115,7 +66,11 @@ test('initial phone viewport includes catalog pins in Explore and Stocking', () 
   const stocking = stockingResults(spots, filters, DEFAULT_STOCKING, '2026-12-23', WEIGHTS, drive);
   for (const [results, isStocking] of [[explore, false], [stocking, true]] as const) {
     assert.ok(results.length > 0);
-    assert.equal(markerAppearances(results, INITIAL_REGION, 393, 600, isStocking).length, results.length);
+    const points = results.map(spot => ({id: spot.id, ...project(spot, INITIAL_REGION, 393, 600), score: overall(spot, WEIGHTS)}));
+    assert.ok(points.some(point => pointInViewport(point, 393, 600)));
+    const markers = layoutMarkers(points, 393, 600, 'balanced', isStocking, 1);
+    assert.equal(markers.length, results.length);
+    assert.ok(markers.some((marker, index) => pointInViewport(points[index], 393, 600) && marker.badge));
   }
 });
 
@@ -151,52 +106,4 @@ test('local gesture rebases when fingers change and clamps invalid or extreme in
   assert.ok(Math.abs(far.region.latitude) <= 85 && Math.abs(far.region.longitude) <= 180);
   const wide = mapGesture(added, added.region, [{id: 1, x: 164.999, y: 120}, {id: 2, x: 165.001, y: 120}], 400, 600)!;
   assert.ok(wide.region.latitudeDelta <= 30 && wide.region.longitudeDelta <= 60);
-});
-
-test('grid markerAppearances matches all-pairs reference on all catalog spots', () => {
-  const spots = (JSON.parse(readFileSync(new URL('../data/spots.json', import.meta.url), 'utf8')) as Spot[]).map(publicSpot);
-  assert.ok(spots.length > 500);
-  const reference = (points: typeof spots, region: typeof INITIAL_REGION, width: number, height: number, stocking: boolean) => {
-    const positions = points.map((point) => project(point, region, width, height));
-    const dxBadge = stocking ? 150 : 74;
-    const dyBadge = 50;
-    const dxName = 160;
-    const dyName = 110;
-    const nameGeometry = markerGeometry('name', stocking);
-    const halfNameW = nameGeometry.width / 2;
-    const nameBottomOff = nameGeometry.height - nameGeometry.anchorY;
-    const intersects = (nl: number, nt: number, nr: number, nb: number, l: number, t: number, r: number, b: number) =>
-      nr + 8 > l && nl - 8 < r && nb + 8 > t && nt - 8 < b;
-    return positions.map((p, index) => {
-      if (p.y < 41 || p.x < 37 || p.x > width - 37) return 'dot';
-      for (let other = 0; other < positions.length; other++) {
-        if (other === index) continue;
-        const q = positions[other];
-        if (Math.abs(p.x - q.x) < dxBadge && Math.abs(p.y - q.y) < dyBadge) return 'dot';
-      }
-      const nl = p.x - halfNameW, nr = p.x + halfNameW, nt = p.y, nb = p.y + nameBottomOff;
-      const blocked = nl < 0 || nr > width || nb > height ||
-        intersects(nl, nt, nr, nb, width - 66, height - 186, width, height) ||
-        (stocking
-          ? intersects(nl, nt, nr, nb, width - 200, 12, width, 120)
-          : intersects(nl, nt, nr, nb, 18, height - 84, 165, height - 34));
-      if (blocked) return 'badge';
-      for (let other = 0; other < positions.length; other++) {
-        if (other === index) continue;
-        const q = positions[other];
-        if (Math.abs(p.x - q.x) < dxName && Math.abs(p.y - q.y) < dyName) return 'badge';
-      }
-      return 'name';
-    });
-  };
-  for (const factor of [0.02, 0.1, 0.5, 1, 2, 5]) {
-    const region = zoomRegion(INITIAL_REGION, factor);
-    for (const stocking of [false, true]) {
-      assert.deepEqual(
-        markerAppearances(spots, region, 393, 600, stocking),
-        reference(spots, region, 393, 600, stocking),
-        `factor=${factor} stocking=${stocking}`,
-      );
-    }
-  }
 });

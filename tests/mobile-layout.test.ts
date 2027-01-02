@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {detailTabLayout, responsiveLayout} from '../mobile/src/responsive-layout.ts';
+import {detailTabLayout, previewHeight, previewMaxHeight, responsiveLayout} from '../mobile/src/responsive-layout.ts';
 import {menuLayout} from '../mobile/src/menu-layout.ts';
 
 const layout = (width: number, fontScale = 1, height = 900, insetLeft = 0, insetRight = 0) =>
@@ -29,11 +29,11 @@ test('menu covers narrow screens and keeps a 380 point panel on wider screens', 
   assert.equal(menuLayout(layout(440, 1, 400, 20, 20).availableWidth, 'map', false).panelWidth, '100%');
 });
 
-test('menu offers sorting for lists and map style only on an online map', () => {
+test('menu offers sorting for lists and map style in both views when online', () => {
   for (const offline of [false, true]) {
     const list = menuLayout(390, 'list', offline);
     assert.equal(list.showSort, true);
-    assert.equal(list.showMapStyle, false);
+    assert.equal(list.showMapStyle, !offline);
   }
   assert.equal(menuLayout(390, 'map', false).showSort, false);
   assert.equal(menuLayout(390, 'map', false).showMapStyle, true);
@@ -57,4 +57,25 @@ test('layout decisions follow fold, split, text size, and inset transitions', ()
   const steps = [layout(360), layout(840), layout(840, 1.3), layout(600, 1.3), layout(840, 1.3, 900, 60, 60), layout(360)];
   assert.deepEqual(steps.map((step) => step.columns), [false, true, true, false, false, false]);
   assert.deepEqual(steps.map((step) => step.filterColumns), [false, true, true, false, true, false]);
+});
+
+test('preview leaves room for the map and caps its height', () => {
+  assert.equal(previewMaxHeight(0), 0);
+  assert.equal(previewMaxHeight(160), 80);
+  assert.equal(previewMaxHeight(200), 100);
+  assert.equal(previewMaxHeight(300), 120);
+  assert.equal(previewMaxHeight(430), 250);
+  assert.equal(previewMaxHeight(900), 250);
+});
+
+test('preview uses measured content up to the available cap', () => {
+  assert.equal(previewHeight(500, null), 250);
+  assert.equal(previewHeight(500, 0), 250);
+  assert.equal(previewHeight(500, 180), 180);
+  assert.equal(previewHeight(500, 300), 250);
+  assert.equal(previewHeight(200, 180), 100);
+});
+
+test('map bottom inset matches the measured preview panel height', () => {
+  assert.equal(previewHeight(730, 167.5), 167.5);
 });

@@ -11,7 +11,6 @@ import {
   VISIT_STATES,
   WATER_SPEEDS,
   WATER_TYPES,
-  clearedFilters,
   filterSpots,
 } from '@bank-and-bend/core/model';
 import type {
@@ -23,7 +22,7 @@ import type {
   Spot,
 } from '@bank-and-bend/core/model';
 import {Choices, Range, Select} from './FilterControls';
-import {availableFilters, setScoreMinimum} from './filter-draft';
+import {availableFilters, clearRefiningFilters, setScoreMinimum} from './filter-draft';
 import {styles as s} from './filter-styles';
 
 const options = (values: string[], labels: Record<string, string> = {}) =>
@@ -43,6 +42,7 @@ type Props = {
   countFor?: (filters: FilterValues) => number;
   onApply: (filters: FilterValues) => void;
   onClose: () => void;
+  onClearOther?: () => void;
   nowMs?: number;
 };
 
@@ -58,9 +58,11 @@ export function Filters({
   onApply,
   onClose,
   countFor,
+  onClearOther,
   nowMs,
 }: Props) {
   const {filterColumns: wide} = useResponsiveLayout();
+  const [sliderDragging, setSliderDragging] = useState(false);
   const [draft, setDraft] = useState<FilterValues>(() => ({
     ...filters,
     minScores: {...filters.minScores},
@@ -155,13 +157,14 @@ export function Filters({
     <View style={s.group}>
       {hasLocation ? (
         <Range
-          label="Maximum drive minutes"
+          label="Maximum drive"
           value={draft.drive}
           min={15}
           max={MAX_DRIVE_MINUTES}
           step={5}
           display={`Up to ${draft.drive} min`}
           onChange={(drive) => change({drive})}
+          onDragChange={setSliderDragging}
         />
       ) : (
         <>
@@ -220,7 +223,10 @@ export function Filters({
             style={{flexShrink: 1}}
             contentContainerStyle={s.content}
             keyboardShouldPersistTaps="handled"
+            scrollEnabled={!sliderDragging}
           >
+            {driveControl}
+            <View style={s.divider} />
             <Text style={s.heading}>Minimum scores</Text>
             <Range
               label="Overall fit"
@@ -230,6 +236,7 @@ export function Filters({
               step={0.1}
               display={draft.minOverall === 1 ? 'Any' : draft.minOverall.toFixed(1) + '+'}
               onChange={(minOverall) => change({minOverall})}
+              onDragChange={setSliderDragging}
             />
             <View style={wide ? s.scoreGrid : undefined}>
               {Object.entries(SCORE_LABELS).map(([key, label]) => {
@@ -245,6 +252,7 @@ export function Filters({
                       step={1}
                       display={value === 1 ? 'Any' : value + '+'}
                       onChange={(v) => setDraft((current) => setScoreMinimum(current, k, v))}
+                      onDragChange={setSliderDragging}
                     />
                   </View>
                 );
@@ -261,7 +269,7 @@ export function Filters({
               </View>
               <Text style={s.muted}>Include spots with unknown scores</Text>
             </Pressable>
-            <View style={s.divider} />
+            {!wide && <View style={s.divider} />}
             {wide ? (
               <View style={s.columns}>
                 <View style={s.column}>
@@ -269,7 +277,6 @@ export function Filters({
                   {availability}
                   {payment}
                   {walk}
-                  {driveControl}
                   {visit}
                   {rating}
                   {favorites}
@@ -291,7 +298,6 @@ export function Filters({
                 {speed}
                 {payment}
                 {walk}
-                {driveControl}
                 {visit}
                 {rating}
                 {favorites}
@@ -305,7 +311,7 @@ export function Filters({
             <Pressable
               style={s.button}
               accessibilityRole="button"
-              onPress={() => setDraft(clearedFilters())}
+              onPress={() => { setDraft(clearRefiningFilters); onClearOther?.(); }}
             >
               <Text style={s.text}>Clear filters</Text>
             </Pressable>

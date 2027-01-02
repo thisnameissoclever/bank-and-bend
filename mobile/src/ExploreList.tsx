@@ -1,6 +1,5 @@
-import {useResponsiveLayout} from './use-responsive-layout';
-import React, {memo, useCallback, useMemo} from 'react';
-import {FlatList, Text, View} from 'react-native';
+import React, {memo, useCallback} from 'react';
+import {FlatList, Text} from 'react-native';
 import type {Spot, ScoreWeights} from '@bank-and-bend/core/model';
 import {ExploreCard} from './ExploreCard';
 import {s} from './explore-styles';
@@ -8,45 +7,31 @@ import {s} from './explore-styles';
 export const ExploreList = memo(function ExploreList({
   spots,
   weights,
+  nowMs,
+  day,
   onSpot,
   travelLabel,
-  day,
+  onShowMap,
+  highlightedId,
 }: {
   spots: Spot[];
   weights: ScoreWeights;
+  nowMs?: number;
+  day?: string;
   onSpot: (spot: Spot) => void;
   travelLabel?: (spot: Spot) => string;
-  day?: string;
+  onShowMap: (spot: Spot) => void;
+  highlightedId: string | null;
 }) {
-  const {columns: wide} = useResponsiveLayout();
-  const rows = useMemo(() => {
-    const out: Spot[][] = [];
-    const step = wide ? 2 : 1;
-    for (let i = 0; i < spots.length; i += step) out.push(spots.slice(i, i + step));
-    return out;
-  }, [spots, wide]);
-  const keyExtractor = useCallback((row: Spot[]) => row.map((x) => x.id).join(':'), []);
-  const renderItem = useCallback(
-    ({item}: {item: Spot[]}) => (
-      <View style={s.row}>
-        {item.map((spot) => (
-          <ExploreCard
-            key={spot.id}
-            spot={spot}
-            weights={weights}
-            onSpot={onSpot}
-            travelLabel={travelLabel?.(spot)}
-            day={day}
-          />
-        ))}
-        {wide && item.length === 1 && <View style={{flex: 1}} />}
-      </View>
-    ),
-    [weights, onSpot, travelLabel, day, wide],
-  );
+  const keyExtractor = useCallback((spot: Spot) => spot.id, []);
+  const renderItem = useCallback(({item}: {item: Spot}) => (
+    <ExploreCard spot={item} weights={weights} nowMs={nowMs} day={day} onSpot={onSpot}
+      onShowMap={onShowMap} highlighted={item.id === highlightedId}
+      travelLabel={travelLabel?.(item)} />
+  ), [weights, nowMs, day, onSpot, onShowMap, highlightedId, travelLabel]);
   return (
     <FlatList
-      data={rows}
+      data={spots}
       keyExtractor={keyExtractor}
       contentContainerStyle={s.list}
       renderItem={renderItem}

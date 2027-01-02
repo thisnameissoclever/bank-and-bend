@@ -8,6 +8,37 @@ verified_at: 705a357
 
 # Lessons learned
 
+## Follow one spot through the whole trip
+
+The list and map used the same filters, but closing details cleared the only reference to the selected spot. A map with no visible pins also gave no way to distinguish offscreen results from an empty search. Keep selection separate from whether details are open. Open a result below the fold, return, and locate it on the map. Test a pan away from all results and a filter that excludes every spot separately.
+
+An underlined spot name made only the title look tappable. Check that taps on the score, walk time, padding, and chevron all open the same spot. A centered reset prompt covered the map. Keep the empty state below the map and verify that a drag ending over **Clear filters** leaves the choices intact. A deliberate tap should keep the search text.
+
+## Check for leftover map pins after closing details
+
+On Android, filtering two spots down to zero cleared the map until someone opened and closed spot details. After that, the same filter left two red Google Maps pins behind. React Native can add or remove a native parent when its accessibility settings change, and the map restores markers on reattachment.
+
+Keep the map’s native parents mounted when hiding controls from screen readers behind a panel. On an Android device, search for Wallace Pond, open a result, return, and set Overall fit above both scores. Check that no markers remain. Clear filters and verify both labeled pins return without red duplicates. Repeat after opening the menu and Settings.
+
+## Read each alert switch without its heading
+
+The Settings mockup put “Stocked” under “Favorite spots.” Neither label said what the switch turned off. Name the alert in the switch label and identify the trigger in the same row. Scroll the heading out of view and check that each row still distinguishes alerts about favorites from alerts about nearby spots. Turn on each nearby alert and check that its distance and any minimum score appear beside it.
+
+Measure heading spacing from the card border to the visible letters. The font added space above “Map score spacing” even with equal padding. Compare the visible top gap with the side and bottom gaps at the default text size and one step larger.
+
+The notification permission card kept its space after the device granted access and its only button disappeared. Check the screen before and after granting permission. Remove the whole row and its gap after success. Recheck permission when the app resumes so people can restore access if they turned it off.
+
+## Test a slider with a drag and a tap
+
+On an Android tablet, dragging the Overall fit thumb left the value at “Any.” Tapping at the same endpoint changed it to 6.1. Tests that supply a position directly skip the touch events that distinguish these gestures. Drag in both directions, lift the finger, and check the value and match count. Scroll vertically from the same track and check that the value stays put.
+
+## Check the whole map marker
+
+Two nearby spots could hide each other's scores because the map reserved space around each dot before trying to place a number. Try the available positions first. Check the whole tap target, including transparent space between a score and its name, so a tap on a neighboring dot opens the right spot. Run `node --experimental-strip-types --test tests/marker-layout.test.ts` and check the same pair in each [spacing setting](adr/0034-mobile-map-score-spacing.md). With all scoring weights at zero, check that a lone Stocking spot still shows its flag next to the question mark.
+
+On Android, automatic text fitting shrank some numbers and stocking ages inside normal-sized markers. Use explicit sizes and check the longest stocking age at the default text size and one step larger on a device. When a delivery window crosses the 45-day cutoff, the compact label can read “44d-1mo” because the older date rounds down to a whole month. Use elapsed days for both ends of that range on the mobile map.
+
+Google Maps can report the position of a nearby marker when someone taps a score beside its dot. Use the tap position to identify the visible score. At a crowded zoom, tap the number and the dot separately. Both must open the same spot, and returning to the map must preserve the view.
 ## Update a shared audit guide at its source
 
 Editing the generated Claude copy of the spot audit made Agent Kit Sync treat it as independently maintained. It stopped tracking both files in that skill. Check the [copy list](../.agents/agent-kit-sync-copies.json) before editing a skill. Change the source, then verify after sync that both files still appear in the list and match their sources. Check relative links from both directories because the overdue audit lives only under `.agents/skills`.

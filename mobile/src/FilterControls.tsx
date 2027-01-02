@@ -1,6 +1,7 @@
-import React, {useRef, useState} from 'react';
+import React, {useState} from 'react';
 import {Pressable, Text, View} from 'react-native';
-import {gestureIntent, rangeValue} from './filter-draft';
+import {rangeValue} from './filter-draft';
+import {useSliderGesture} from './use-slider-gesture';
 import {styles as s} from './filter-styles';
 
 type Option = {value: string; label: string};
@@ -52,6 +53,7 @@ export function Range({
   step,
   onChange,
   display,
+  onDragChange,
 }: {
   label: string;
   value: number;
@@ -60,27 +62,27 @@ export function Range({
   step: number;
   onChange: (v: number) => void;
   display: string;
+  onDragChange?: (dragging: boolean) => void;
 }) {
   const [width, setWidth] = useState(1);
   const [preview, setPreview] = useState<number | null>(null);
-  const gesture = useRef<{x: number; y: number; state: 'pending' | 'drag' | 'canceled'}>({
-    x: 0,
-    y: 0,
-    state: 'canceled',
-  });
-  const dragX = useRef(0);
   const shown = preview ?? value;
   const shownDisplay =
     preview === null
       ? display
-      : label === 'Maximum drive minutes'
+      : label === 'Maximum drive'
         ? `Up to ${shown} min`
         : shown === min
           ? 'Any'
           : `${step === 0.1 ? shown.toFixed(1) : shown}+`;
   const pct = Math.max(0, Math.min(1, (shown - min) / (max - min)));
   const update = (x: number) => onChange(rangeValue(x, width, min, max, step));
-  const intent = (x: number, y: number) => gestureIntent(x - gesture.current.x, y - gesture.current.y);
+  const gesture = useSliderGesture({
+    onPreview: (x) => setPreview(rangeValue(x, width, min, max, step)),
+    onCommit: update,
+    onDragChange,
+    onClear: () => setPreview(null),
+  });
   return (
     <View>
       <View style={s.rangeHeader}>
@@ -107,54 +109,7 @@ export function Range({
             );
           }
         }}
-        onTouchStart={(e) => {
-          gesture.current = {x: e.nativeEvent.pageX, y: e.nativeEvent.pageY, state: 'pending'};
-        }}
-        onTouchMove={(e) => {
-          if (
-            gesture.current.state === 'pending' &&
-            intent(e.nativeEvent.pageX, e.nativeEvent.pageY) === 'vertical'
-          ) {
-            gesture.current.state = 'canceled';
-          }
-        }}
-        onTouchEnd={(e) => {
-          if (
-            gesture.current.state === 'pending' &&
-            intent(e.nativeEvent.pageX, e.nativeEvent.pageY) === 'tap'
-          ) {
-            update(e.nativeEvent.locationX);
-          }
-          if (gesture.current.state === 'pending') gesture.current.state = 'canceled';
-        }}
-        onTouchCancel={() => {
-          gesture.current.state = 'canceled';
-          setPreview(null);
-        }}
-        onMoveShouldSetResponder={(e) =>
-          gesture.current.state === 'pending' &&
-          intent(e.nativeEvent.pageX, e.nativeEvent.pageY) === 'horizontal'
-        }
-        onResponderGrant={(e) => {
-          gesture.current.state = 'drag';
-          dragX.current = e.nativeEvent.locationX;
-          setPreview(rangeValue(dragX.current, width, min, max, step));
-        }}
-        onResponderMove={(e) => {
-          if (gesture.current.state === 'drag') {
-            dragX.current = e.nativeEvent.locationX;
-            setPreview(rangeValue(dragX.current, width, min, max, step));
-          }
-        }}
-        onResponderRelease={() => {
-          if (gesture.current.state === 'drag') update(dragX.current);
-          gesture.current.state = 'canceled';
-          setPreview(null);
-        }}
-        onResponderTerminate={() => {
-          gesture.current.state = 'canceled';
-          setPreview(null);
-        }}
+        {...gesture}
       >
         <View style={s.track} pointerEvents="none">
           <View style={[s.fill, {width: `${pct * 100}%`}]} />

@@ -5,6 +5,7 @@ import {SafeAreaView} from 'react-native-safe-area-context';
 import {STOCKING_DAYS, type StockingOptions, type StockingSize} from '@bank-and-bend/core/stocking-view';
 import {Choices, Select} from './FilterControls';
 import {s} from './stocking-styles';
+import {clearStockingFilters} from './filter-draft';
 
 type Props = {
   options: StockingOptions;
@@ -13,9 +14,10 @@ type Props = {
   onApply: (draft: StockingOptions) => void;
   onSpotFilters: (draft: StockingOptions) => void;
   onClose: () => void;
+  onClearOther: () => void;
 };
 
-export function StockingFilters({options, species, countFor, onApply, onSpotFilters, onClose}: Props) {
+export function StockingFilters({options, species, countFor, onApply, onSpotFilters, onClose, onClearOther}: Props) {
   const {filterColumns: wide} = useResponsiveLayout();
   const [draft, setDraft] = useState<StockingOptions>(() => ({
     ...options, sizes: [...options.sizes], species: [...options.species],
@@ -62,7 +64,7 @@ export function StockingFilters({options, species, countFor, onApply, onSpotFilt
           </ScrollView>
           <View style={s.filterFooter}>
             <Text style={s.count}>{count} {count === 1 ? 'match' : 'matches'}</Text>
-            <Pressable style={s.button} accessibilityRole="button" onPress={() => change({days: 0, sizes: [], species: []})}>
+            <Pressable style={s.button} accessibilityRole="button" onPress={() => { setDraft(clearStockingFilters); onClearOther(); }}>
               <Text style={s.buttonText}>Clear filters</Text>
             </Pressable>
             <Pressable style={[s.button, s.apply]} accessibilityRole="button" onPress={() => onApply(draft)}>

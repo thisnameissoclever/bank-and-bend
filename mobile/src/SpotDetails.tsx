@@ -42,6 +42,7 @@ export function SpotDetails({
   weights,
   offline,
   onClose,
+  onShowMap,
   travelLabel,
   startAtStocking = false,
   backLabel = 'Explore',
@@ -55,11 +56,14 @@ export function SpotDetails({
   weights: ScoreWeights;
   offline: boolean;
   onClose: () => void;
+  onShowMap: () => void;
   travelLabel?: string;
   startAtStocking?: boolean;
   backLabel?: 'Explore' | 'Stocking';
   favoriteController?: MobileFavoriteController;
 }) {
+  const [pastTitle, setPastTitle] = useState(false);
+  const titleBottom = useRef(60);
   const [page, setPage] = useState<SpotPage>('overview');
   const [activeTab, setActiveTab] = useState<'Overview' | 'Stocking' | 'Scores' | 'Comments' | 'Sources'>(startAtStocking ? 'Stocking' : 'Overview');
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
@@ -123,15 +127,17 @@ export function SpotDetails({
     fishing = navigationFor(spot, 'fishing', currentMs);
   return (
     <View style={d.screen}>
-      <ScrollView ref={scroll} contentContainerStyle={d.content} stickyHeaderIndices={[1]} keyboardShouldPersistTaps="handled">
+      <View style={d.stickyTop}>
+        <Pressable accessibilityRole="button" onPress={onClose}><Text style={d.link}>‹ {backLabel}</Text></Pressable>
+        {pastTitle && <Text style={d.stickyName} numberOfLines={1}>{spot.name}</Text>}
+        <Pressable accessibilityRole="button" onPress={onShowMap}><Text style={d.link}>Show on map</Text></Pressable>
+      </View>
+      <ScrollView ref={scroll} contentContainerStyle={d.content} stickyHeaderIndices={[1]} keyboardShouldPersistTaps="handled"
+        onScroll={(event) => setPastTitle(event.nativeEvent.contentOffset.y > titleBottom.current)} scrollEventThrottle={16}>
         <View>
-          <View style={d.top}>
-            <Pressable accessibilityRole="button" onPress={onClose}>
-              <Text style={d.link}>‹ {backLabel}</Text>
-            </Pressable>
-            {offline && <Text style={d.muted}>Offline</Text>}
-          </View>
-          <View style={[d.row, wide && {alignSelf: 'flex-start', maxWidth: 640}]}>
+          {offline && <Text style={d.muted}>Offline</Text>}
+          <View style={[d.row, wide && {alignSelf: 'flex-start', maxWidth: 640}]}
+            onLayout={(event) => { titleBottom.current = event.nativeEvent.layout.y + event.nativeEvent.layout.height; }}>
             <View style={wide ? {flexShrink: 1} : {flex: 1}}>
               <Text style={d.title}>{spot.name}</Text>
               <Text style={d.muted}>
@@ -210,7 +216,7 @@ export function SpotDetails({
                 }
               >
                 <Icon name="map" color="#d9edc3" />
-                <Text style={[d.link, d.directionLabel]}>General area</Text>
+                <Text style={[d.link, d.directionLabel]}>Area map</Text>
               </Pressable>
             </View>
             {(!parking.href || !fishing.href) && (

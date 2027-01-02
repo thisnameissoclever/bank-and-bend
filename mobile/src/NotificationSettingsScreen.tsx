@@ -19,6 +19,8 @@ import Storage from 'expo-sqlite/kv-store';
 import Svg, {Path} from 'react-native-svg';
 import {getBackgroundRefreshMode, setBackgroundRefreshMode} from './background-refresh';
 import type {MobileAccountRuntime} from './mobile-account';
+import {MapScoreSpacing as MapScoreSpacingControl} from './MapScoreSpacing';
+import type {MapScoreSpacing} from './map-score-spacing';
 import {
   clearLastForegroundPosition,
   DEFAULT_NEARBY_NOTIFICATION_SETTINGS,
@@ -120,11 +122,15 @@ export type LeaveGuard = (proceed: () => void) => void;
 
 export function NotificationSettingsScreen({
   account,
+  scoreSpacing,
+  onScoreSpacingChange,
   backLabel = 'Account & settings',
   onClose,
   leaveGuardRef,
 }: {
   account: MobileAccountRuntime;
+  scoreSpacing: MapScoreSpacing;
+  onScoreSpacingChange: (value: MapScoreSpacing) => Promise<void>;
   backLabel?: string;
   onClose: () => void;
   leaveGuardRef?: React.MutableRefObject<LeaveGuard | null>;
@@ -134,6 +140,8 @@ export function NotificationSettingsScreen({
     <NotificationSettingsInner
       key={userId ?? 'guest'}
       account={account}
+      scoreSpacing={scoreSpacing}
+      onScoreSpacingChange={onScoreSpacingChange}
       userId={userId}
       backLabel={backLabel}
       onClose={onClose}
@@ -144,17 +152,32 @@ export function NotificationSettingsScreen({
 
 function NotificationSettingsInner({
   account,
+  scoreSpacing,
+  onScoreSpacingChange,
   userId,
   backLabel,
   onClose,
   leaveGuardRef,
 }: {
   account: MobileAccountRuntime;
+  scoreSpacing: MapScoreSpacing;
+  onScoreSpacingChange: (value: MapScoreSpacing) => Promise<void>;
   userId: string | null;
   backLabel: string;
   onClose: () => void;
   leaveGuardRef?: React.MutableRefObject<LeaveGuard | null>;
 }) {
+  const [savedSpacing, setSavedSpacing] = useState(scoreSpacing);
+  const [draftSpacing, setDraftSpacing] = useState(scoreSpacing);
+  const [spacingSaving, setSpacingSaving] = useState(false);
+  const [spacingError, setSpacingError] = useState('');
+  const spacingEditedRef = useRef(false);
+
+  useEffect(() => {
+    setSavedSpacing(scoreSpacing);
+    if (!spacingEditedRef.current) setDraftSpacing(scoreSpacing);
+  }, [scoreSpacing]);
+
   const [permission, setPermission] = useState<'checking' | 'granted' | 'denied' | 'settings'>('checking');
   const [permissionError, setPermissionError] = useState('');
   const [hasPosition, setHasPosition] = useState<boolean | null>(null);
@@ -182,12 +205,13 @@ function NotificationSettingsInner({
 
   const [promptOpen, setPromptOpen] = useState(false);
   const [promptSaving, setPromptSaving] = useState(false);
+  const [savingAll, setSavingAll] = useState(false);
   const pendingLeaveRef = useRef<(() => void) | null>(null);
-  // Spans all three saves; the per-group flags drop between one save and the next.
+  // Spans all four saves; the per-group flags drop between one save and the next.
   const savingAllRef = useRef(false);
   const scrollRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const innerYRef = useRef(0);
-  const cardYRef = useRef<Record<SettingsCard, number>>({favorites: 0, nearby: 0, refresh: 0});
+  const cardYRef = useRef<Record<SettingsCard, number>>({spacing: 0, refresh: 0, favorites: 0, nearby: 0});
 
   const permissionRef = useRef<'checking' | 'granted' | 'denied' | 'settings'>('checking');
   const refreshEpochRef = useRef(0);
@@ -208,6 +232,7 @@ function NotificationSettingsInner({
       const previous = permissionRef.current;
       if (perm.granted) {
         setPermission('granted');
+        setPermissionError('');
         if (previous !== 'granted') {
           void syncDeviceExpoPushToken(account);
         }
@@ -407,7 +432,7 @@ function NotificationSettingsInner({
     field: 'enabled' | 'stocked' | 'prospects' | 'reopened' | 'advisory',
     nextValue: boolean,
   ) => {
-    if (favLoading || favSaving || refreshSaving || nearbySaving) return;
+    if (favLoading || favSaving || refreshSaving || nearbySaving || spacingSaving) return;
     if (nextValue) {
       const outcome = permission === 'granted' ? 'granted' : await handleEnableNotifications();
       if (outcome !== 'granted') return;
@@ -420,7 +445,7 @@ function NotificationSettingsInner({
     field: 'stocked' | 'newSpot' | 'goodSpot',
     nextValue: boolean,
   ) => {
-    if (nearbyLoading || nearbySaving || favSaving || refreshSaving || locating) return;
+    if (nearbyLoading || nearbySaving || favSaving || refreshSaving || spacingSaving || locating) return;
     setNearbyError('');
     if (nextValue) {
       const notifOutcome = permission === 'granted' ? 'granted' : await handleEnableNotifications();
@@ -532,30 +557,58 @@ function NotificationSettingsInner({
     }
   };
 
+  const handleSaveSpacing = async (): Promise<boolean> => {
+    if (draftSpacing === savedSpacing) return true;
+    setSpacingSaving(true);
+    setSpacingError('');
+    try {
+      await onScoreSpacingChange(draftSpacing);
+      spacingEditedRef.current = false;
+      setSavedSpacing(draftSpacing);
+      return true;
+    } catch {
+      setSpacingError('Could not save map score spacing. Please try again.');
+      return false;
+    } finally {
+      setSpacingSaving(false);
+    }
+  };
+
+  const spacingDirty = draftSpacing !== savedSpacing;
   const favDirty = !!userId && !favoriteNotificationSettingsEqual(draftFav, savedFav);
   const nearbyDirty = !nearbySettingsEqual(draftNearby, savedNearby);
   const refreshDirty = draftRefreshMode !== savedRefreshMode;
-  const anyDirty = favDirty || nearbyDirty || refreshDirty;
-  const anySaving = favSaving || nearbySaving || refreshSaving;
+  const anyDirty = spacingDirty || favDirty || nearbyDirty || refreshDirty;
+  const anySaving = savingAll || spacingSaving || favSaving || nearbySaving || refreshSaving;
   const anyNearbyDraftOn = draftNearby.stocked || draftNearby.newSpot || draftNearby.goodSpot;
 
   const saveDirty = async (): Promise<SettingsCard | null> => {
     savingAllRef.current = true;
+    setSavingAll(true);
     try {
       const results: SaveResults = {};
+      if (spacingDirty) results.spacing = await handleSaveSpacing();
+      if (refreshDirty) results.refresh = await handleSaveRefresh();
       if (favDirty) results.favorites = await handleSaveFavorites();
       if (nearbyDirty) results.nearby = await handleSaveNearby();
-      if (refreshDirty) results.refresh = await handleSaveRefresh();
       return firstFailedCard(results);
     } finally {
       savingAllRef.current = false;
+      setSavingAll(false);
     }
   };
 
+  const scrollToFailure = (failed: SettingsCard) => {
+    setTimeout(() => {
+      scrollRef.current?.scrollTo({y: innerYRef.current + cardYRef.current[failed], animated: true});
+    }, 100);
+  };
+
   const handleSaveAll = async () => {
-    if (!anyDirty || anySaving || locating) return;
-    // At the bottom the toast would land on the Save changes button that raised it.
-    if ((await saveDirty()) === null) showToast('Saved!', 'backBar');
+    if (!anyDirty || anySaving || locating || savingAllRef.current) return;
+    const failed = await saveDirty();
+    if (failed) scrollToFailure(failed);
+    else showToast('Saved!', 'backBar');
   };
 
   const requestLeave: LeaveGuard = (proceed) => {
@@ -608,6 +661,9 @@ function NotificationSettingsInner({
     favEditedRef.current = false;
     nearbyEditedRef.current = false;
     refreshEditedRef.current = false;
+    spacingEditedRef.current = false;
+    setDraftSpacing(savedSpacing);
+    setSpacingError('');
     setDraftFav(savedFav);
     setDraftNearby(savedNearby);
     setDraftRefreshMode(savedRefreshMode);
@@ -622,10 +678,7 @@ function NotificationSettingsInner({
     closePrompt();
     setPromptSaving(false);
     if (failed) {
-      // A reverted draft can move the card, so wait for the new layout.
-      setTimeout(() => {
-        scrollRef.current?.scrollTo({y: innerYRef.current + cardYRef.current[failed], animated: true});
-      }, 100);
+      scrollToFailure(failed);
       return;
     }
     showToast('Saved!');
@@ -637,56 +690,91 @@ function NotificationSettingsInner({
       <View style={styles.header}>
         <Pressable
           accessibilityRole="button"
+          accessibilityLabel={backLabel}
           onPress={() => guardLeave(onClose)}
           style={({pressed}) => [styles.back, pressed && styles.pressed]}
         >
           <BackArrow />
-          <Text style={styles.backText}>{backLabel}</Text>
+        </Pressable>
+        <Text accessibilityRole="header" style={styles.title}>Settings</Text>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityState={{disabled: !anyDirty || anySaving || locating}}
+          disabled={!anyDirty || anySaving || locating}
+          onPress={() => { void handleSaveAll(); }}
+          style={({pressed}) => [styles.headerSave, pressed && styles.pressed]}
+        >
+          <Text style={[styles.headerSaveText, anyDirty && !anySaving && !locating && styles.headerSaveActive]}>
+            {anySaving ? 'Saving…' : 'Save changes'}
+          </Text>
         </Pressable>
       </View>
 
       <ScrollView ref={scrollRef} contentContainerStyle={styles.scroll}>
         <View style={styles.inner} onLayout={(event) => { innerYRef.current = event.nativeEvent.layout.y; }}>
-          <Text accessibilityRole="header" style={styles.title}>Notifications &amp; refresh</Text>
-
-          <View style={styles.card}>
-            <View style={styles.permissionRow}>
-              <View style={styles.rowText}>
-                <Text style={styles.cardTitle}>Device notifications</Text>
-                <Text style={[styles.rowDesc, permission === 'settings' && styles.warningText]}>
-                  {permission === 'granted'
-                    ? 'Allowed on this device'
-                    : permission === 'settings'
-                      ? 'Blocked in device settings'
-                      : permission === 'checking'
-                        ? 'Checking permission'
-                        : 'Turned off on this device'}
-                </Text>
-              </View>
-              {permission !== 'granted' && permission !== 'checking' && (
-                <Pressable
-                  accessibilityRole="button"
-                  onPress={() => { void handleEnableNotifications(); }}
-                  style={({pressed}) => [styles.btnSecondary, pressed && styles.pressed]}
-                >
-                  <Text style={styles.btnSecondaryText}>
-                    {permission === 'settings' ? 'Open Settings' : 'Enable'}
-                  </Text>
-                </Pressable>
-              )}
-            </View>
-            {permissionError ? <Text style={styles.error}>{permissionError}</Text> : null}
+          <View style={[styles.card, styles.spacingCard]} onLayout={(event) => { cardYRef.current.spacing = event.nativeEvent.layout.y; }}>
+            <MapScoreSpacingControl
+              value={draftSpacing}
+              disabled={anySaving || locating}
+              onChange={(value) => { spacingEditedRef.current = value !== savedSpacing; setSpacingError(''); setDraftSpacing(value); }}
+            />
+            {spacingError ? <Text style={styles.error}>{spacingError}</Text> : null}
           </View>
+
+          <View style={styles.card} onLayout={(event) => { cardYRef.current.refresh = event.nativeEvent.layout.y; }}>
+            <View style={styles.rowText}>
+              <Text style={styles.sectionTitle}>Background refresh</Text>
+              <Text style={styles.rowDesc}>Minimum time between checks for new spot data and nearby alerts.</Text>
+            </View>
+            <View style={styles.chipRowWrap}>
+              {REFRESH_CHOICES.map((choice) => {
+                const selected = draftRefreshMode === choice.value;
+                return (
+                  <Pressable
+                    key={String(choice.value)}
+                    accessibilityRole="radio"
+                    accessibilityState={{checked: selected, disabled: anySaving}}
+                    disabled={anySaving}
+                    onPress={() => {
+                      refreshEditedRef.current = true;
+                      setRefreshError('');
+                      setDraftRefreshMode(choice.value);
+                    }}
+                    style={[styles.chip, selected && styles.chipSelected]}
+                  >
+                    <Text style={[styles.chipText, selected && styles.chipTextSelected]}>{choice.label}</Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+            {refreshError ? <Text style={styles.error}>{refreshError}</Text> : null}
+          </View>
+
+
+          {permission === 'denied' && (
+            <Pressable accessibilityRole="button" onPress={() => { void handleEnableNotifications(); }} style={({pressed}) => [styles.permissionButton, pressed && styles.pressed]}>
+              <Text style={styles.permissionButtonText}>Enable notifications on this device</Text>
+            </Pressable>
+          )}
+          {permission === 'settings' && (
+            <View style={styles.permissionRow}>
+              <Text style={styles.permissionBlocked}>Notifications are off on this device</Text>
+              <Pressable accessibilityRole="button" onPress={() => { void Linking.openSettings().catch(() => setPermissionError('Could not open device settings.')); }} style={({pressed}) => [styles.permissionButton, pressed && styles.pressed]}>
+                <Text style={styles.permissionButtonText}>Open settings</Text>
+              </Pressable>
+            </View>
+          )}
+          {permissionError ? <Text style={styles.error}>{permissionError}</Text> : null}
 
           {userId ? (
             <View style={styles.card} onLayout={(event) => { cardYRef.current.favorites = event.nativeEvent.layout.y; }}>
               <View style={styles.toggleRow}>
                 <View style={styles.rowText}>
-                  <Text style={styles.sectionTitle}>Favorite spots</Text>
-                  <Text style={styles.rowDesc}>Applies to your account across devices</Text>
+                  <Text style={styles.sectionTitle}>Favorite spot notifications</Text>
+                  <Text style={styles.rowDesc}>Applies across devices on your account</Text>
                 </View>
                 <ToggleSwitch
-                  label="Favorite notifications"
+                  label="Favorite spot notifications"
                   value={draftFav.enabled}
                   disabled={favLoading || anySaving}
                   onValueChange={(value) => { void toggleFavoriteField('enabled', value); }}
@@ -697,11 +785,11 @@ function NotificationSettingsInner({
                 <View style={styles.indent}>
                   <View style={styles.toggleRow}>
                     <View style={styles.rowText}>
-                      <Text style={styles.rowLabel}>Stocked</Text>
-                      <Text style={styles.rowDesc}>Confirmed fish deliveries</Text>
+                      <Text style={styles.rowLabel}>Stocking alerts</Text>
+                      <Text style={styles.rowDesc}>Confirmed fish deliveries at a favorite spot</Text>
                     </View>
                     <ToggleSwitch
-                      label="Stocked"
+                      label="Favorite spot stocking alerts"
                       value={draftFav.stocked}
                       disabled={favLoading || anySaving}
                       onValueChange={(value) => { void toggleFavoriteField('stocked', value); }}
@@ -711,11 +799,11 @@ function NotificationSettingsInner({
                   <View style={styles.subGroup}>
                     <View style={styles.toggleRow}>
                       <View style={styles.rowText}>
-                        <Text style={styles.rowLabel}>Current-season prospects</Text>
-                        <Text style={styles.rowDesc}>Score reaches minimum</Text>
+                        <Text style={styles.rowLabel}>Seasonal score alerts</Text>
+                        <Text style={styles.rowDesc}>A favorite spot’s current-season prospects reach your minimum score</Text>
                       </View>
                       <ToggleSwitch
-                        label="Current-season prospects"
+                        label="Favorite spot seasonal score alerts"
                         value={draftFav.prospects}
                         disabled={favLoading || anySaving}
                         onValueChange={(value) => { void toggleFavoriteField('prospects', value); }}
@@ -733,7 +821,7 @@ function NotificationSettingsInner({
                                 key={value}
                                 accessibilityRole="radio"
                                 accessibilityState={{checked: selected, disabled}}
-                                accessibilityLabel={`Minimum score ${value} out of 10`}
+                                accessibilityLabel={`Favorite spot seasonal score minimum ${value} out of 10`}
                                 disabled={disabled}
                                 onPress={() => {
                                   favEditedRef.current = true;
@@ -754,11 +842,11 @@ function NotificationSettingsInner({
 
                   <View style={styles.toggleRow}>
                     <View style={styles.rowText}>
-                      <Text style={styles.rowLabel}>Reopens</Text>
-                      <Text style={styles.rowDesc}>Spot changes from closed to open</Text>
+                      <Text style={styles.rowLabel}>Reopening alerts</Text>
+                      <Text style={styles.rowDesc}>A favorite spot reopens</Text>
                     </View>
                     <ToggleSwitch
-                      label="Reopens"
+                      label="Favorite spot reopening alerts"
                       value={draftFav.reopened}
                       disabled={favLoading || anySaving}
                       onValueChange={(value) => { void toggleFavoriteField('reopened', value); }}
@@ -767,11 +855,11 @@ function NotificationSettingsInner({
 
                   <View style={styles.toggleRow}>
                     <View style={styles.rowText}>
-                      <Text style={styles.rowLabel}>Water-quality advisory</Text>
-                      <Text style={styles.rowDesc}>New caution or health advisory</Text>
+                      <Text style={styles.rowLabel}>Water quality alerts</Text>
+                      <Text style={styles.rowDesc}>A new caution or health advisory affects a favorite spot</Text>
                     </View>
                     <ToggleSwitch
-                      label="Water-quality advisory"
+                      label="Favorite spot water quality alerts"
                       value={draftFav.advisory}
                       disabled={favLoading || anySaving}
                       onValueChange={(value) => { void toggleFavoriteField('advisory', value); }}
@@ -784,8 +872,8 @@ function NotificationSettingsInner({
             </View>
           ) : (
             <View style={styles.card}>
-              <Text style={styles.sectionTitle}>Favorite spots</Text>
-              <Text style={styles.rowDesc}>Sign in to receive updates when a favorite spot changes.</Text>
+              <Text style={styles.sectionTitle}>Favorite spot notifications</Text>
+              <Text style={styles.rowDesc}>Sign in to get alerts about your favorite spots.</Text>
               <Pressable
                 accessibilityRole="button"
                 onPress={() => guardLeave(() => { void account.accountSession.present('login'); })}
@@ -799,7 +887,7 @@ function NotificationSettingsInner({
           <View style={styles.card} onLayout={(event) => { cardYRef.current.nearby = event.nativeEvent.layout.y; }}>
             <View style={styles.rowText}>
               <Text style={styles.sectionTitle}>Nearby notifications</Text>
-              <Text style={styles.rowDesc}>Checked on this device using your last location seen while open.</Text>
+              <Text style={styles.rowDesc}>Based on your last location while the app was open.</Text>
               {anyNearbyDraftOn && (hasPosition === false || locating) && (
                 <View style={styles.locationRow}>
                   <Text style={styles.rowDesc}>
@@ -826,11 +914,11 @@ function NotificationSettingsInner({
             <View style={styles.subGroup}>
               <View style={styles.toggleRow}>
                 <View style={styles.rowText}>
-                  <Text style={styles.rowLabel}>Stocking nearby</Text>
-                  <Text style={styles.rowDesc}>Confirmed fish deliveries</Text>
+                  <Text style={styles.rowLabel}>Nearby stocking alerts</Text>
+                  <Text style={styles.rowDesc}>Confirmed fish deliveries near you</Text>
                 </View>
                 <ToggleSwitch
-                  label="Stocking nearby"
+                  label="Nearby stocking alerts"
                   value={draftNearby.stocked}
                   disabled={nearbyLoading || anySaving || locating}
                   onValueChange={(value) => { void toggleNearbyField('stocked', value); }}
@@ -838,7 +926,7 @@ function NotificationSettingsInner({
               </View>
               {draftNearby.stocked && (
                 <View style={styles.inlineSetting}>
-                  <Text style={styles.inlineLabel}>Stocking distance</Text>
+                  <Text style={styles.inlineLabel}>Stocking alert distance</Text>
                   <View style={styles.chipRow}>
                     {STOCKING_DISTANCE_OPTIONS.map((miles) => {
                       const selected = draftNearby.stockedMiles === miles;
@@ -848,7 +936,7 @@ function NotificationSettingsInner({
                           key={miles}
                           accessibilityRole="radio"
                           accessibilityState={{checked: selected, disabled}}
-                          accessibilityLabel={`Stocking distance ${miles} miles`}
+                          accessibilityLabel={`Nearby stocking alert distance ${miles} miles`}
                           disabled={disabled}
                           onPress={() => {
                             nearbyEditedRef.current = true;
@@ -870,11 +958,11 @@ function NotificationSettingsInner({
             <View style={styles.subGroup}>
               <View style={styles.toggleRow}>
                 <View style={styles.rowText}>
-                  <Text style={styles.rowLabel}>New spot nearby</Text>
-                  <Text style={styles.rowDesc}>Newly added fishing access</Text>
+                  <Text style={styles.rowLabel}>New spot alerts</Text>
+                  <Text style={styles.rowDesc}>A fishing spot near you is added to the map</Text>
                 </View>
                 <ToggleSwitch
-                  label="New spot nearby"
+                  label="Nearby new spot alerts"
                   value={draftNearby.newSpot}
                   disabled={nearbyLoading || anySaving || locating}
                   onValueChange={(value) => { void toggleNearbyField('newSpot', value); }}
@@ -882,7 +970,7 @@ function NotificationSettingsInner({
               </View>
               {draftNearby.newSpot && (
                 <View style={styles.inlineSetting}>
-                  <Text style={styles.inlineLabel}>New spot distance</Text>
+                  <Text style={styles.inlineLabel}>New spot alert distance</Text>
                   <View style={styles.chipRow}>
                     {NEW_SPOT_DISTANCE_OPTIONS.map((miles) => {
                       const selected = draftNearby.newSpotMiles === miles;
@@ -892,7 +980,7 @@ function NotificationSettingsInner({
                           key={miles}
                           accessibilityRole="radio"
                           accessibilityState={{checked: selected, disabled}}
-                          accessibilityLabel={`New spot distance ${miles} miles`}
+                          accessibilityLabel={`Nearby new spot alert distance ${miles} miles`}
                           disabled={disabled}
                           onPress={() => {
                             nearbyEditedRef.current = true;
@@ -914,11 +1002,11 @@ function NotificationSettingsInner({
             <View style={styles.subGroup}>
               <View style={styles.toggleRow}>
                 <View style={styles.rowText}>
-                  <Text style={styles.rowLabel}>Good spot nearby</Text>
-                  <Text style={styles.rowDesc}>Overall fit reaches minimum</Text>
+                  <Text style={styles.rowLabel}>Overall fit alerts</Text>
+                  <Text style={styles.rowDesc}>A nearby spot reaches your minimum overall fit score</Text>
                 </View>
                 <ToggleSwitch
-                  label="Good spot nearby"
+                  label="Nearby overall fit alerts"
                   value={draftNearby.goodSpot}
                   disabled={nearbyLoading || anySaving || locating}
                   onValueChange={(value) => { void toggleNearbyField('goodSpot', value); }}
@@ -927,7 +1015,7 @@ function NotificationSettingsInner({
               {draftNearby.goodSpot && (
                 <View style={styles.subGroup}>
                   <View style={styles.inlineSetting}>
-                    <Text style={styles.inlineLabel}>Good spot distance</Text>
+                    <Text style={styles.inlineLabel}>Overall fit alert distance</Text>
                     <View style={styles.chipRow}>
                       {GOOD_SPOT_DISTANCE_OPTIONS.map((miles) => {
                         const selected = draftNearby.goodSpotMiles === miles;
@@ -937,7 +1025,7 @@ function NotificationSettingsInner({
                             key={miles}
                             accessibilityRole="radio"
                             accessibilityState={{checked: selected, disabled}}
-                            accessibilityLabel={`Good spot distance ${miles} miles`}
+                            accessibilityLabel={`Nearby overall fit alert distance ${miles} miles`}
                             disabled={disabled}
                             onPress={() => {
                               nearbyEditedRef.current = true;
@@ -952,7 +1040,7 @@ function NotificationSettingsInner({
                     </View>
                   </View>
                   <View style={styles.inlineSetting}>
-                    <Text style={styles.inlineLabel}>Minimum score</Text>
+                    <Text style={styles.inlineLabel}>Minimum overall fit score</Text>
                     <View style={styles.chipRow}>
                       {THRESHOLD_OPTIONS.map((value) => {
                         const selected = draftNearby.goodSpotThreshold === value;
@@ -962,7 +1050,7 @@ function NotificationSettingsInner({
                             key={value}
                             accessibilityRole="radio"
                             accessibilityState={{checked: selected, disabled}}
-                            accessibilityLabel={`Good spot minimum score ${value} out of 10`}
+                            accessibilityLabel={`Nearby overall fit minimum score ${value} out of 10`}
                             disabled={disabled}
                             onPress={() => {
                               nearbyEditedRef.current = true;
@@ -985,55 +1073,8 @@ function NotificationSettingsInner({
             {nearbyError ? <Text style={styles.error}>{nearbyError}</Text> : null}
           </View>
 
-          <View style={styles.card} onLayout={(event) => { cardYRef.current.refresh = event.nativeEvent.layout.y; }}>
-            <View style={styles.rowText}>
-              <Text style={styles.sectionTitle}>Background refresh</Text>
-              <Text style={styles.rowDesc}>Minimum interval for offline data and nearby checks</Text>
-            </View>
-            <View style={styles.chipRowWrap}>
-              {REFRESH_CHOICES.map((choice) => {
-                const selected = draftRefreshMode === choice.value;
-                return (
-                  <Pressable
-                    key={String(choice.value)}
-                    accessibilityRole="radio"
-                    accessibilityState={{checked: selected, disabled: anySaving}}
-                    disabled={anySaving}
-                    onPress={() => {
-                      refreshEditedRef.current = true;
-                      setRefreshError('');
-                      setDraftRefreshMode(choice.value);
-                    }}
-                    style={[styles.chip, selected && styles.chipSelected]}
-                  >
-                    <Text style={[styles.chipText, selected && styles.chipTextSelected]}>{choice.label}</Text>
-                  </Pressable>
-                );
-              })}
-            </View>
-            {refreshError ? <Text style={styles.error}>{refreshError}</Text> : null}
-          </View>
 
-          <Pressable
-            accessibilityRole="button"
-            disabled={!anyDirty || anySaving || locating}
-            onPress={() => { void handleSaveAll(); }}
-            style={({pressed}) => [
-              styles.btnPrimary,
-              (!anyDirty || anySaving || locating) && styles.btnPrimaryDisabled,
-              pressed && anyDirty && !anySaving && !locating && styles.pressed,
-            ]}
-          >
-            <Text
-              style={[
-                styles.btnPrimaryText,
-                (!anyDirty || anySaving || locating) && styles.btnPrimaryDisabledText,
-                anySaving && styles.btnSavingText,
-              ]}
-            >
-              {anySaving ? 'Saving…' : 'Save changes'}
-            </Text>
-          </Pressable>
+
         </View>
       </ScrollView>
 
@@ -1089,11 +1130,18 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: '#244035',
   },
-  back: {minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 6, paddingRight: 8},
+  back: {width: 44, minHeight: 44, justifyContent: 'center'},
+  headerSave: {minHeight: 44, justifyContent: 'center', paddingLeft: 8},
+  headerSaveText: {color: '#a7bbae', fontSize: 14, fontWeight: '600'},
+  headerSaveActive: {color: '#e7efb7'},
   backText: {color: '#e7efb7', fontSize: 14, fontWeight: '600'},
   scroll: {padding: 16, paddingBottom: 48, alignItems: 'center'},
   inner: {width: '100%', maxWidth: 480, gap: 14},
-  title: {fontSize: 24, lineHeight: 29, fontWeight: '700', color: '#e7efb7'},
+  title: {flex: 1, fontSize: 20, lineHeight: 25, fontWeight: '700', color: '#eef5f0'},
+  spacingCard: {paddingTop: 8, paddingHorizontal: 16, paddingBottom: 14},
+  permissionButton: {minHeight: 44, paddingHorizontal: 12, borderRadius: 9, borderWidth: 1, borderColor: '#2e4a3d', backgroundColor: '#192c24', justifyContent: 'center', alignItems: 'center'},
+  permissionButtonText: {color: '#e7efb7', fontSize: 13, fontWeight: '600'},
+  permissionBlocked: {flex: 1, color: '#f4d4a0', fontSize: 14, fontWeight: '700'},
   card: {
     backgroundColor: '#121e19',
     borderWidth: 1,
