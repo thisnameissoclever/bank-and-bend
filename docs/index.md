@@ -67,6 +67,7 @@ Read these before designing or changing the apps, comments, accounts, notificati
 - [[0031-private-paid-fisheries]](adr/0031-private-paid-fisheries.md) defines how Explore lists private paid fisheries and which waters get public stocking reviews.
 - [[0032-water-advisory-end-dates]](adr/0032-water-advisory-end-dates.md) defines when water hazards warn on spot cards and how the display date expires.
 - [[0033-website-display-density]](adr/0033-website-display-density.md) defines the website setting for interface spacing and map points.
+- [[0037-interface-spacing-review]](adr/0037-interface-spacing-review.md) defines the rendered checks for alignment, visual balance, and wasted space.
 
 ## History
 

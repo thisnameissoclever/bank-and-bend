@@ -566,3 +566,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 
 - [The advisory decision](adr/0032-water-advisory-end-dates.md) keeps meal limits in spot details and gives water advisory warnings an end date when the evidence supports one. The research procedure covers published and estimated dates.
 - [The website density decision](adr/0033-website-display-density.md) uses one setting for interface spacing and marker grouping on the Explore and Stocking maps.
+
+## 2027-01-01: interface spacing review
+
+- Added [rendered spacing checks](adr/0037-interface-spacing-review.md) for the coordinator and both interface reviewers, including measurements from the last visible action to the card edge.
