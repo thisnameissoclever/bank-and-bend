@@ -27,6 +27,7 @@ import {ScoreDetails} from './ScoreDetails';
 import {SpotComments} from './SpotComments';
 import {createSpotSectionScroller, type SectionKey, type SpotPage} from './spot-detail-scroll';
 import {d} from './detail-styles';
+import {useDisplayDensity} from './DisplayDensity';
 import {Icon} from './ExploreIcons';
 import {useResponsiveLayout} from './use-responsive-layout';
 import {MobileFavorite} from './MobileFavorite';
@@ -62,6 +63,7 @@ export function SpotDetails({
   backLabel?: 'Explore' | 'Stocking';
   favoriteController?: MobileFavoriteController;
 }) {
+  const density = useDisplayDensity();
   const [pastTitle, setPastTitle] = useState(false);
   const titleBottom = useRef(60);
   const [page, setPage] = useState<SpotPage>('overview');
@@ -78,8 +80,8 @@ export function SpotDetails({
       : null,
     fit = fitAssessment(spot, weights);
   const fitCapKey = fit.raw !== null && fit.raw > fit.cap ? `${fit.cap}:${fit.limitingFactor ?? ''}` : 'uncapped';
-  const overviewSig = `${spot.id}\0${day}\0${wide}\0${fontScale}`;
-  const scoresSig = `${spot.id}\0${wide}\0${fontScale}\0${fitCapKey}`;
+  const overviewSig = `${spot.id}\0${day}\0${wide}\0${fontScale}\0${density.sectionGap}`;
+  const scoresSig = `${spot.id}\0${wide}\0${fontScale}\0${density.listInset}\0${fitCapKey}`;
   const activeSig = page === 'overview' ? overviewSig : page === 'scores' ? scoresSig : spot.id;
   // Never key the tabs or body wrapper on catalog, date, or weight object references.
   // Returning from the photo picker or camera emits AppState "active", which refreshes those
@@ -127,12 +129,12 @@ export function SpotDetails({
     fishing = navigationFor(spot, 'fishing', currentMs);
   return (
     <View style={d.screen}>
-      <View style={d.stickyTop}>
+      <View style={[d.stickyTop, {paddingHorizontal: density.listInset}]}>
         <Pressable accessibilityRole="button" onPress={onClose}><Text style={d.link}>‹ {backLabel}</Text></Pressable>
         {pastTitle && <Text style={d.stickyName} numberOfLines={1}>{spot.name}</Text>}
         <Pressable accessibilityRole="button" onPress={onShowMap}><Text style={d.link}>Show on map</Text></Pressable>
       </View>
-      <ScrollView ref={scroll} contentContainerStyle={d.content} stickyHeaderIndices={[1]} keyboardShouldPersistTaps="handled"
+      <ScrollView ref={scroll} contentContainerStyle={[d.content, {paddingHorizontal: density.listInset, paddingTop: density.sectionGap}]} stickyHeaderIndices={[1]} keyboardShouldPersistTaps="handled"
         onScroll={(event) => setPastTitle(event.nativeEvent.contentOffset.y > titleBottom.current)} scrollEventThrottle={16}>
         <View>
           {offline && <Text style={d.muted}>Offline</Text>}
@@ -153,7 +155,7 @@ export function SpotDetails({
               <Text style={d.small}>Overall fit</Text>
             </View>
           </View>
-          <Text style={[d.muted, {marginTop: 10}]}>
+          <Text style={[d.muted, {marginTop: density.topGap}]}>
             {availability.active ? '● Open access' : '● Unavailable'}
             {travelLabel ? `  ·  ${travelLabel}` : ''}
             {spot.walk.minutes
@@ -167,7 +169,7 @@ export function SpotDetails({
             </Text>
           )}
           {timedSummary && <Text style={d.text}>{timedSummary}</Text>}
-          <View style={d.wrap}>
+          <View style={[d.wrap, {marginVertical: density.lineGap}]}>
             <Pressable
               style={[d.button, d.actionRow]}
               accessibilityRole="button"
@@ -183,7 +185,7 @@ export function SpotDetails({
             {favoriteController?.spotId === spot.id && <MobileFavorite controller={favoriteController} name={spot.name} />}
           </View>
           <Text style={d.small}>Map & directions</Text>
-          <View style={d.directions}>
+          <View style={[d.directions, {marginVertical: density.lineGap}]}>
             <View style={d.directionRow}>
               {(
                 [

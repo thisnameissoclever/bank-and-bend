@@ -13,9 +13,10 @@ import {
   type Source,
   type Spot,
 } from '@bank-and-bend/core/model';
-import {MONTH_LABELS, MONTH_SHORT_LABELS} from '@bank-and-bend/core/seasonality';
+import {advisoryEndLabel, MONTH_LABELS, MONTH_SHORT_LABELS} from '@bank-and-bend/core/seasonality';
 import {ASSUMED_MARKER, LAST_CATCHABLE_LABEL, NONE_ANNOUNCED_TEXT, NONE_CONFIRMED_TEXT, NO_SCHEDULE_TEXT, stockingSourceLinks, stockingWrapText, type StockingDisplayDelivery, type StockingDisplayPlan} from '@bank-and-bend/core/stocking-display';
 import {d, scoreColor} from './detail-styles';
+import {useDisplayDensity} from './DisplayDensity';
 import {
   accessPresentation,
   externalSourceUrl,
@@ -111,13 +112,17 @@ export function SpotOverview({
   onSection: (section: 'stocking' | 'sources', y: number | null) => void;
 }) {
   const [accessExpanded, setAccessExpanded] = useState(false);
+  const density = useDisplayDensity();
+  const sectionStyle = [d.section, {marginTop: density.sectionGap}];
+  const paragraphStyle = [d.paragraph, {marginBottom: density.bodyGap}];
   const scores = scoresFor(spot),
     wide = useResponsiveLayout().columns;
   const keys = Object.keys(SCORE_LABELS) as ScoreKey[],
     groups = wide ? [keys.slice(0, 4), keys.slice(4)] : [keys];
   const availability = availabilityFor(spot, nowMs ?? day),
-    season = seasonPresentation(spot),
+    season = seasonPresentation(spot, day),
     water = spot.waterQuality;
+  const waterEndLabel = water ? advisoryEndLabel(water, day) : null;
   const accessData = accessPresentation(spot),
     license = fishingLicenseText(spot);
   const stockingDisplay = stockingPresentation(spot, allSpots, day);
@@ -179,11 +184,11 @@ export function SpotOverview({
     if (sourcesY !== null) onSection('sources', bodyY + sourcesY);
   }, [bodyY, stockingY, sourcesY, onSection]);
   const access = (
-    <View style={d.section}>
-      <Text style={d.paragraph}>{spot.description}</Text>
+    <View style={sectionStyle}>
+      <Text style={paragraphStyle}>{spot.description}</Text>
       <Text style={d.heading}>Bank access</Text>
       {accessData.directions.map((x, i) => (
-        <Text key={i} style={d.paragraph}>
+        <Text key={i} style={paragraphStyle}>
           {x}
         </Text>
       ))}
@@ -192,68 +197,69 @@ export function SpotOverview({
           <Text style={d.text}>
             {pin.letter}: {pin.label}
           </Text>
-          {!!pin.notes && <Text style={d.paragraph}>{pin.notes}</Text>}
+          {!!pin.notes && <Text style={paragraphStyle}>{pin.notes}</Text>}
           {pin.approximate && <Text style={d.muted}>Approximate</Text>}
         </View>
       ))}
       {spot.paidFishing && (
-        <Text style={d.paragraph}>
+        <Text style={paragraphStyle}>
           {spot.paidFishing.summary} · Checked {spot.paidFishing.checkedAt}
         </Text>
       )}
-      <Text style={d.paragraph}>{availability.reason}</Text>
+      <Text style={paragraphStyle}>{availability.reason}</Text>
       {!!availability.checkedAt && <Text style={d.muted}>Access checked {availability.checkedAt}</Text>}
       {spot.currentStatus.summary && spot.currentStatus.summary !== availability.reason && (
-        <Text style={d.paragraph}>{spot.currentStatus.summary}</Text>
+        <Text style={paragraphStyle}>{spot.currentStatus.summary}</Text>
       )}
       {spot.scheduledClosures?.map((c, i) => (
-        <Text key={i} style={d.paragraph}>
+        <Text key={i} style={paragraphStyle}>
           {c.from} to {c.through}: {c.reason} · Checked {c.checkedAt}
         </Text>
       ))}
       {[...(spot.availability?.closureSchedules ?? []), ...(spot.recurringClosures ?? [])].map((c, i) => (
-        <Text key={`recurring-${i}`} style={d.paragraph}>
+        <Text key={`recurring-${i}`} style={paragraphStyle}>
           {formatRecurringClosureWindow(c)}: {c.reason} · Checked {c.checkedAt}
         </Text>
       ))}
       <Disclosure label="Access evidence and route limits" expanded={accessExpanded} onExpandedChange={setAccessExpanded} onToggle={() => remeasure(['stocking', 'sources'])}>
         {spot.accessAudit && (
           <>
-            <Text style={d.paragraph}>{spot.accessAudit.summary}</Text>
+            <Text style={paragraphStyle}>{spot.accessAudit.summary}</Text>
             {spot.accessAudit.findings.map((x, i) => (
-              <Text key={i} style={d.paragraph}>
+              <Text key={i} style={paragraphStyle}>
                 {sourceEvidence(x)}
               </Text>
             ))}
             <Text style={d.muted}>Checked {spot.accessAudit.checkedAt}</Text>
           </>
         )}
-        <Text style={d.paragraph}>
+        <Text style={paragraphStyle}>
           {spot.visualVerification.method} {spot.visualVerification.notes}
         </Text>
-        {spot.pinGaps?.parking && <Text style={d.paragraph}>Parking: {spot.pinGaps.parking}</Text>}
-        {spot.pinGaps?.fishing && <Text style={d.paragraph}>Fishing bank: {spot.pinGaps.fishing}</Text>}
+        {spot.pinGaps?.parking && <Text style={paragraphStyle}>Parking: {spot.pinGaps.parking}</Text>}
+        {spot.pinGaps?.fishing && <Text style={paragraphStyle}>Fishing bank: {spot.pinGaps.fishing}</Text>}
       </Disclosure>
     </View>
   );
   const privacy = (
-    <View style={d.section}>
+    <View style={sectionStyle}>
       <Text style={d.heading}>Privacy & space</Text>
-      <Text style={d.paragraph}>{spot.scoreReasons.seclusion}</Text>
-      <Text style={d.paragraph}>{spot.privacyReview?.physicalSpaceReason}</Text>
+      <Text style={paragraphStyle}>{spot.scoreReasons.seclusion}</Text>
+      <Text style={paragraphStyle}>{spot.privacyReview?.physicalSpaceReason}</Text>
       {spot.privacyReview?.limitations.map((x, i) => (
-        <Text key={i} style={d.paragraph}>
+        <Text key={i} style={paragraphStyle}>
           {x}
         </Text>
       ))}
     </View>
   );
   const quality = water && (
-    <View style={d.section}>
+    <View style={sectionStyle}>
       <Text style={d.heading}>Water quality</Text>
-      <Text style={d.text}>{waterQualityLabel(water)}</Text>
-      <Text style={d.paragraph}>{water.summary}</Text>
-      {!!water.limitation && <Text style={d.paragraph}>{water.limitation}</Text>}
+      <Text style={d.text}>{waterQualityLabel(water, day)}</Text>
+      {!!waterEndLabel && <Text style={[d.muted, {marginBottom: 9}]}>{waterEndLabel}</Text>}
+      <Text style={paragraphStyle}>{water.summary}</Text>
+      {!!water.limitation && <Text style={paragraphStyle}>{water.limitation}</Text>}
       <Text style={d.muted}>
         Checked {water.checkedAt}
         {isStale(water.checkedAt) ? ' · This check is more than 14 days old' : ''}
@@ -270,7 +276,7 @@ export function SpotOverview({
     </View>
   );
   const fish = (
-    <View style={d.section}>
+    <View style={sectionStyle}>
       <Text style={d.heading}>Fish & timing</Text>
       {[
         spot.species.join(', '),
@@ -281,17 +287,17 @@ export function SpotOverview({
       ]
         .filter(Boolean)
         .map((x, i) => (
-          <Text key={i} style={d.paragraph}>
+          <Text key={i} style={paragraphStyle}>
             {x}
           </Text>
         ))}
-      {!!license && <Text style={d.paragraph}>{license}</Text>}
+      {!!license && <Text style={paragraphStyle}>{license}</Text>}
       <Text style={d.heading}>Current-season prospects: {season.assessment.score ?? '?'}/10</Text>
       <Text style={d.muted}>
         {labels[season.assessment.basis]}
         {season.assessment.asOf ? ` · For ${season.assessment.asOf}` : ''}
       </Text>
-      <Text style={d.paragraph}>{season.assessment.reason}</Text>
+      <Text style={paragraphStyle}>{season.assessment.reason}</Text>
       {season.assessment.basis === 'recent' && (
         <Text style={d.muted}>
           Applies {season.assessment.from} through {season.assessment.through}
@@ -319,7 +325,7 @@ export function SpotOverview({
       {season.months.map((value, index) => (
         <Text
           key={MONTH_LABELS[index]}
-          style={d.paragraph}
+          style={paragraphStyle}
           accessibilityLabel={`${MONTH_LABELS[index]}: ${value === null ? 'unknown' : value + ' out of 10'}${index === season.currentMonth ? ', current month' : ''}`}
         >
           {MONTH_SHORT_LABELS[index]}: {value ?? '?'}
@@ -329,7 +335,7 @@ export function SpotOverview({
       {season.profile ? (
         <>
           {season.assessment.basis !== 'calendar' && (
-            <Text style={d.paragraph}>{season.profile.rationale}</Text>
+            <Text style={paragraphStyle}>{season.profile.rationale}</Text>
           )}
           <Text style={d.muted}>Monthly profile reviewed {season.profile.reviewedAt}</Text>
           {spot.sources
@@ -344,31 +350,31 @@ export function SpotOverview({
     </View>
   );
   const stocking = (
-    <View ref={stockingRef} style={[d.section, wide && d.scoreReadingColumn]} onLayout={(e) => setStockingY(e.nativeEvent.layout.y)}>
+    <View ref={stockingRef} style={[sectionStyle, wide && d.scoreReadingColumn]} onLayout={(e) => setStockingY(e.nativeEvent.layout.y)}>
       <Text style={d.heading}>Stocking</Text>
       {spot.stocking && stockingDisplay ? (
         <>
-          {stockingDisplay.heading && <Text style={d.paragraph}>{stockingDisplay.heading}</Text>}
+          {stockingDisplay.heading && <Text style={paragraphStyle}>{stockingDisplay.heading}</Text>}
           {stockingDisplay.cards && <>
             {stockingDisplay.lastCatchable !== null && <View>
               <Text style={d.link}>{LAST_CATCHABLE_LABEL}</Text>
               {stockingDisplay.lastCatchable === 'none-confirmed'
-                ? <Text style={d.paragraph}>{NONE_CONFIRMED_TEXT}</Text>
+                ? <Text style={paragraphStyle}>{NONE_CONFIRMED_TEXT}</Text>
                 : <StockingWindow window={stockingDisplay.lastCatchable} />}
             </View>}
-            {stockingDisplay.youngLine && <Text style={d.paragraph}>{stockingWrapText(stockingDisplay.youngLine)}</Text>}
+            {stockingDisplay.youngLine && <Text style={paragraphStyle}>{stockingWrapText(stockingDisplay.youngLine)}</Text>}
             {stockingDisplay.planned !== null && <View>
               <Text style={d.link}>Next planned</Text>
               {typeof stockingDisplay.planned === 'string'
-                ? <Text style={d.paragraph}>{stockingDisplay.planned === 'none-announced' ? NONE_ANNOUNCED_TEXT : NO_SCHEDULE_TEXT}</Text>
+                ? <Text style={paragraphStyle}>{stockingDisplay.planned === 'none-announced' ? NONE_ANNOUNCED_TEXT : NO_SCHEDULE_TEXT}</Text>
                 : <StockingWindow window={stockingDisplay.planned} />}
             </View>}
             <StockingWindows title="Later plans" windows={stockingDisplay.laterPlans} onToggle={() => remeasure(['sources'])} />
             <StockingWindows title={stockingDisplay.otherLabel} windows={stockingDisplay.otherDeliveries} onToggle={() => remeasure(['sources'])} />
             {stockingDisplay.planned && typeof stockingDisplay.planned === 'object' &&
-              stockingPlanningNotes(spot, day).map((note) => <Text key={note} style={d.paragraph}>{note}</Text>)}
+              stockingPlanningNotes(spot, day).map((note) => <Text key={note} style={paragraphStyle}>{note}</Text>)}
           </>}
-          {!!spot.stocking.limitation && <Text style={d.paragraph}>{spot.stocking.limitation}</Text>}
+          {!!spot.stocking.limitation && <Text style={paragraphStyle}>{spot.stocking.limitation}</Text>}
           <Text style={d.muted}>Checked {spot.stocking.checkedAt}</Text>
           <Disclosure label="Stocking sources" onToggle={() => remeasure(['sources'])}>
             {stockingSourceLinks(spot.stocking, spot.sources).map((source) => {
@@ -383,17 +389,17 @@ export function SpotOverview({
     </View>
   );
   const unknowns = spot.unknowns.length > 0 && (
-    <View style={d.section}>
+    <View style={sectionStyle}>
       <Text style={d.heading}>What we don&apos;t know</Text>
       {spot.unknowns.map((x, i) => (
-        <Text key={i} style={d.paragraph}>
+        <Text key={i} style={paragraphStyle}>
           {sourceEvidence(x)}
         </Text>
       ))}
     </View>
   );
   const sources = (
-    <View ref={sourcesRef} style={[d.section, wide && d.scoreReadingColumn]} onLayout={(e) => setSourcesY(e.nativeEvent.layout.y)}>
+    <View ref={sourcesRef} style={[sectionStyle, wide && d.scoreReadingColumn]} onLayout={(e) => setSourcesY(e.nativeEvent.layout.y)}>
       <Text style={d.heading}>Sources</Text>
       {spot.sources.map((source) => (
         <SourceLink key={source.id} source={source} />
@@ -402,9 +408,9 @@ export function SpotOverview({
   );
   return (
     <View>
-      <View style={d.section}>
+      <View style={sectionStyle}>
         <Text style={d.heading}>Scores</Text>
-        <View style={{flexDirection: wide ? 'row' : 'column', gap: 14}}>
+        <View style={{flexDirection: wide ? 'row' : 'column', gap: density.itemGap}}>
           {groups.map((group, index) => (
             <View key={index} style={wide ? {flex: 1} : undefined}>
               <View style={[d.scoreHeader, {paddingHorizontal: 11}]}>

@@ -24,6 +24,7 @@ import type {
 import {Choices, Range, Select} from './FilterControls';
 import {availableFilters, clearRefiningFilters, setScoreMinimum} from './filter-draft';
 import {styles as s} from './filter-styles';
+import {useDisplayDensity} from './DisplayDensity';
 
 const options = (values: string[], labels: Record<string, string> = {}) =>
   values.map((value) => ({
@@ -62,6 +63,7 @@ export function Filters({
   nowMs,
 }: Props) {
   const {filterColumns: wide} = useResponsiveLayout();
+  const density = useDisplayDensity();
   const [sliderDragging, setSliderDragging] = useState(false);
   const [draft, setDraft] = useState<FilterValues>(() => ({
     ...filters,
@@ -154,7 +156,7 @@ export function Filters({
     />
   );
   const driveControl = (
-    <View style={s.group}>
+    <View style={[s.group, {marginTop: density.itemGap}]}>
       {hasLocation ? (
         <Range
           label="Maximum drive"
@@ -208,7 +210,7 @@ export function Filters({
     <Modal visible transparent animationType="slide" onRequestClose={onClose}>
       <SafeAreaView style={s.backdrop}>
         <View style={[s.panel, wide && {maxWidth: 660}]}>
-          <View style={s.header}>
+          <View style={[s.header, {paddingHorizontal: density.listInset}]}>
             <Text style={s.title}>Filters</Text>
             <Pressable
               style={s.close}
@@ -221,12 +223,12 @@ export function Filters({
           </View>
           <ScrollView
             style={{flexShrink: 1}}
-            contentContainerStyle={s.content}
+            contentContainerStyle={[s.content, {paddingHorizontal: density.listInset}]}
             keyboardShouldPersistTaps="handled"
             scrollEnabled={!sliderDragging}
           >
             {driveControl}
-            <View style={s.divider} />
+            <View style={[s.divider, {marginVertical: density.itemGap}]} />
             <Text style={s.heading}>Minimum scores</Text>
             <Range
               label="Overall fit"
@@ -269,7 +271,7 @@ export function Filters({
               </View>
               <Text style={s.muted}>Include spots with unknown scores</Text>
             </Pressable>
-            {!wide && <View style={s.divider} />}
+            {!wide && <View style={[s.divider, {marginVertical: density.itemGap}]} />}
             {wide ? (
               <View style={s.columns}>
                 <View style={s.column}>

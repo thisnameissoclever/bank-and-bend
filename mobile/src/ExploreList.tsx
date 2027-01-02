@@ -2,6 +2,7 @@ import React, {memo, useCallback} from 'react';
 import {FlatList, Text} from 'react-native';
 import type {Spot, ScoreWeights} from '@bank-and-bend/core/model';
 import {ExploreCard} from './ExploreCard';
+import {useDisplayDensity} from './DisplayDensity';
 import {s} from './explore-styles';
 
 export const ExploreList = memo(function ExploreList({
@@ -23,6 +24,7 @@ export const ExploreList = memo(function ExploreList({
   onShowMap: (spot: Spot) => void;
   highlightedId: string | null;
 }) {
+  const density = useDisplayDensity();
   const keyExtractor = useCallback((spot: Spot) => spot.id, []);
   const renderItem = useCallback(({item}: {item: Spot}) => (
     <ExploreCard spot={item} weights={weights} nowMs={nowMs} day={day} onSpot={onSpot}
@@ -33,7 +35,7 @@ export const ExploreList = memo(function ExploreList({
     <FlatList
       data={spots}
       keyExtractor={keyExtractor}
-      contentContainerStyle={s.list}
+      contentContainerStyle={[s.list, {paddingHorizontal: density.listInset}]}
       renderItem={renderItem}
       ListEmptyComponent={<Text style={s.empty}>No spots found.</Text>}
     />

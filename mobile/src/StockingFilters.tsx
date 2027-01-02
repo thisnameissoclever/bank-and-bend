@@ -6,6 +6,7 @@ import {STOCKING_DAYS, type StockingOptions, type StockingSize} from '@bank-and-
 import {Choices, Select} from './FilterControls';
 import {s} from './stocking-styles';
 import {clearStockingFilters} from './filter-draft';
+import {useDisplayDensity} from './DisplayDensity';
 
 type Props = {
   options: StockingOptions;
@@ -19,6 +20,7 @@ type Props = {
 
 export function StockingFilters({options, species, countFor, onApply, onSpotFilters, onClose, onClearOther}: Props) {
   const {filterColumns: wide} = useResponsiveLayout();
+  const density = useDisplayDensity();
   const [draft, setDraft] = useState<StockingOptions>(() => ({
     ...options, sizes: [...options.sizes], species: [...options.species],
   }));
@@ -45,20 +47,20 @@ export function StockingFilters({options, species, countFor, onApply, onSpotFilt
     <Modal visible transparent animationType="slide" onRequestClose={onClose}>
       <SafeAreaView style={[s.backdrop, wide && s.backdropWide]} edges={['bottom']}>
         <View style={[s.panel, wide && s.panelWide]}>
-          <View style={s.header}>
+          <View style={[s.header, {paddingHorizontal: density.listInset}]}>
             <Text style={s.title}>Stocking filters</Text>
             <Pressable style={s.close} accessibilityRole="button" accessibilityLabel="Close stocking filters" onPress={onClose}>
               <Text style={s.closeText}>×</Text>
             </Pressable>
           </View>
-          <ScrollView style={{flexShrink: 1}} contentContainerStyle={s.content} keyboardShouldPersistTaps="handled">
+          <ScrollView style={{flexShrink: 1}} contentContainerStyle={[s.content, {paddingHorizontal: density.listInset}]} keyboardShouldPersistTaps="handled">
             {wide ? (
               <View style={s.columns}>
                 <View style={s.column}>{recency}{size}</View>
                 <View style={s.column}>{speciesChoices}</View>
               </View>
             ) : <>{recency}{size}{speciesChoices}</>}
-            <Pressable style={s.spotFilters} accessibilityRole="button" onPress={() => onSpotFilters(draft)}>
+            <Pressable style={[s.spotFilters, {marginTop: density.sectionGap}]} accessibilityRole="button" onPress={() => onSpotFilters(draft)}>
               <Text style={s.spotFiltersText}>☷  Spot filters</Text><Text style={s.closeText}>›</Text>
             </Pressable>
           </ScrollView>

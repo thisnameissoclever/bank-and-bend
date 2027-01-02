@@ -3,7 +3,7 @@ title: Choose how many scores to show on the mobile map
 type: reference
 status: accepted
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2027-01-01
 sources:
   - code: mobile/App.tsx
   - code: mobile/src/MapScoreSpacing.tsx
@@ -18,7 +18,7 @@ verified_at: b390533
 
 On December 27, 2026, the owner asked for more scores on crowded maps. Two nearby spots could each hide the other's score even when both numbers would fit.
 
-**Map score spacing** appears in [Settings](0035-mobile-settings-and-drive-filter.md). It works without an account and offline. The app remembers one choice on the device for both Explore and Stocking. A device with no saved choice starts on **Balanced**.
+The app uses [Display density](0038-native-display-density.md) to place score labels on the Explore and Stocking maps.
 
 | Setting | How the map places scores |
 | --- | --- |

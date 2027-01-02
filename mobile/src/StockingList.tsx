@@ -3,6 +3,7 @@ import {FlatList, Text} from 'react-native';
 import type {Spot, ScoreWeights} from '@bank-and-bend/core/model';
 import type {StockingOptions} from '@bank-and-bend/core/stocking-view';
 import {StockingCard} from './StockingCard';
+import {useDisplayDensity} from './DisplayDensity';
 import {s} from './stocking-styles';
 
 type Props = {
@@ -19,6 +20,7 @@ type Props = {
 };
 
 export const StockingList = memo(function StockingList({spots, weights, day, nowMs, options, onSpot, onHistory, travelLabel, onShowMap, highlightedId}: Props) {
+  const density = useDisplayDensity();
   const keyExtractor = useCallback((spot: Spot) => spot.id, []);
   const renderItem = useCallback(({item}: {item: Spot}) => (
     <StockingCard spot={item} weights={weights} day={day} nowMs={nowMs} options={options}
@@ -29,7 +31,7 @@ export const StockingList = memo(function StockingList({spots, weights, day, now
     <FlatList
       data={spots}
       keyExtractor={keyExtractor}
-      contentContainerStyle={s.list}
+      contentContainerStyle={[s.list, {paddingHorizontal: density.listInset}]}
       renderItem={renderItem}
       ListEmptyComponent={<Text style={s.empty}>No spots found.</Text>}
     />

@@ -13,6 +13,7 @@ import {ExploreMap} from './src/ExploreMap';
 import {useResponsiveLayout} from './src/use-responsive-layout';
 import {previewHeight} from './src/responsive-layout';
 import {normalizeMapScoreSpacing, type MapScoreSpacing} from './src/map-score-spacing';
+import {DisplayDensityProvider} from './src/DisplayDensity';
 import {exploreResults, initialExploreState, mapPreviewResults, retainedHighlight} from './src/explore-model';
 import {openCatalog} from './src/open-catalog';
 import {createOfflineTracker, netInfoConnection} from './src/offline-tracker';
@@ -447,6 +448,7 @@ function Explore({account}: {account: MobileAccountRuntime}) {
   const showSettings = settingsOpen && !!favorites.userId && !notificationsOpen;
   const showNotifications = notificationsOpen;
   return (
+    <DisplayDensityProvider value={scoreSpacing}>
     <View style={{flex: 1, backgroundColor: '#0c1b16'}}>
       {/* Keep native map parents attached when accessibility visibility changes. */}
       <View collapsable={false} style={{flex: 1}} accessibilityElementsHidden={!!selected || showSettings || showNotifications} importantForAccessibility={selected || showSettings || showNotifications ? 'no-hide-descendants' : 'auto'}>
@@ -604,6 +606,7 @@ function Explore({account}: {account: MobileAccountRuntime}) {
         />
       )}
     </View>
+    </DisplayDensityProvider>
   );
 }
 export default function App() {

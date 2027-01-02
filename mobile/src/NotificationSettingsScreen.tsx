@@ -21,6 +21,7 @@ import {getBackgroundRefreshMode, setBackgroundRefreshMode} from './background-r
 import type {MobileAccountRuntime} from './mobile-account';
 import {MapScoreSpacing as MapScoreSpacingControl} from './MapScoreSpacing';
 import type {MapScoreSpacing} from './map-score-spacing';
+import {densityMetrics} from './display-density';
 import {
   clearLastForegroundPosition,
   DEFAULT_NEARBY_NOTIFICATION_SETTINGS,
@@ -567,7 +568,7 @@ function NotificationSettingsInner({
       setSavedSpacing(draftSpacing);
       return true;
     } catch {
-      setSpacingError('Could not save map score spacing. Please try again.');
+      setSpacingError('Could not save display density. Please try again.');
       return false;
     } finally {
       setSpacingSaving(false);
@@ -685,6 +686,9 @@ function NotificationSettingsInner({
     proceed?.();
   };
 
+  const density = densityMetrics[draftSpacing];
+  const cardDensity = {padding: density.cardPadding, gap: density.bodyGap};
+
   return (
     <View style={styles.screen}>
       <View style={styles.header}>
@@ -711,8 +715,8 @@ function NotificationSettingsInner({
       </View>
 
       <ScrollView ref={scrollRef} contentContainerStyle={styles.scroll}>
-        <View style={styles.inner} onLayout={(event) => { innerYRef.current = event.nativeEvent.layout.y; }}>
-          <View style={[styles.card, styles.spacingCard]} onLayout={(event) => { cardYRef.current.spacing = event.nativeEvent.layout.y; }}>
+        <View style={[styles.inner, {gap: density.sectionGap}]} onLayout={(event) => { innerYRef.current = event.nativeEvent.layout.y; }}>
+          <View style={[styles.card, cardDensity, {paddingTop: density.settingsTop, paddingHorizontal: density.settingsSide, paddingBottom: density.settingsBottom}]} onLayout={(event) => { cardYRef.current.spacing = event.nativeEvent.layout.y; }}>
             <MapScoreSpacingControl
               value={draftSpacing}
               disabled={anySaving || locating}
@@ -721,7 +725,7 @@ function NotificationSettingsInner({
             {spacingError ? <Text style={styles.error}>{spacingError}</Text> : null}
           </View>
 
-          <View style={styles.card} onLayout={(event) => { cardYRef.current.refresh = event.nativeEvent.layout.y; }}>
+          <View style={[styles.card, cardDensity]} onLayout={(event) => { cardYRef.current.refresh = event.nativeEvent.layout.y; }}>
             <View style={styles.rowText}>
               <Text style={styles.sectionTitle}>Background refresh</Text>
               <Text style={styles.rowDesc}>Minimum time between checks for new spot data and nearby alerts.</Text>
@@ -767,7 +771,7 @@ function NotificationSettingsInner({
           {permissionError ? <Text style={styles.error}>{permissionError}</Text> : null}
 
           {userId ? (
-            <View style={styles.card} onLayout={(event) => { cardYRef.current.favorites = event.nativeEvent.layout.y; }}>
+            <View style={[styles.card, cardDensity]} onLayout={(event) => { cardYRef.current.favorites = event.nativeEvent.layout.y; }}>
               <View style={styles.toggleRow}>
                 <View style={styles.rowText}>
                   <Text style={styles.sectionTitle}>Favorite spot notifications</Text>
@@ -782,7 +786,7 @@ function NotificationSettingsInner({
               </View>
 
               {draftFav.enabled && (
-                <View style={styles.indent}>
+                <View style={[styles.indent, {gap: density.itemGap}]}>
                   <View style={styles.toggleRow}>
                     <View style={styles.rowText}>
                       <Text style={styles.rowLabel}>Stocking alerts</Text>
@@ -796,7 +800,7 @@ function NotificationSettingsInner({
                     />
                   </View>
 
-                  <View style={styles.subGroup}>
+                  <View style={[styles.subGroup, {gap: density.bodyGap}]}>
                     <View style={styles.toggleRow}>
                       <View style={styles.rowText}>
                         <Text style={styles.rowLabel}>Seasonal score alerts</Text>
@@ -871,7 +875,7 @@ function NotificationSettingsInner({
               {favError ? <Text style={styles.error}>{favError}</Text> : null}
             </View>
           ) : (
-            <View style={styles.card}>
+            <View style={[styles.card, cardDensity]}>
               <Text style={styles.sectionTitle}>Favorite spot notifications</Text>
               <Text style={styles.rowDesc}>Sign in to get alerts about your favorite spots.</Text>
               <Pressable
@@ -884,7 +888,7 @@ function NotificationSettingsInner({
             </View>
           )}
 
-          <View style={styles.card} onLayout={(event) => { cardYRef.current.nearby = event.nativeEvent.layout.y; }}>
+          <View style={[styles.card, cardDensity]} onLayout={(event) => { cardYRef.current.nearby = event.nativeEvent.layout.y; }}>
             <View style={styles.rowText}>
               <Text style={styles.sectionTitle}>Nearby notifications</Text>
               <Text style={styles.rowDesc}>Based on your last location while the app was open.</Text>
@@ -911,7 +915,7 @@ function NotificationSettingsInner({
               )}
             </View>
 
-            <View style={styles.subGroup}>
+            <View style={[styles.subGroup, {gap: density.bodyGap}]}>
               <View style={styles.toggleRow}>
                 <View style={styles.rowText}>
                   <Text style={styles.rowLabel}>Nearby stocking alerts</Text>
@@ -955,7 +959,7 @@ function NotificationSettingsInner({
 
             <View style={styles.divider} />
 
-            <View style={styles.subGroup}>
+            <View style={[styles.subGroup, {gap: density.bodyGap}]}>
               <View style={styles.toggleRow}>
                 <View style={styles.rowText}>
                   <Text style={styles.rowLabel}>New spot alerts</Text>
@@ -999,7 +1003,7 @@ function NotificationSettingsInner({
 
             <View style={styles.divider} />
 
-            <View style={styles.subGroup}>
+            <View style={[styles.subGroup, {gap: density.bodyGap}]}>
               <View style={styles.toggleRow}>
                 <View style={styles.rowText}>
                   <Text style={styles.rowLabel}>Overall fit alerts</Text>
@@ -1013,7 +1017,7 @@ function NotificationSettingsInner({
                 />
               </View>
               {draftNearby.goodSpot && (
-                <View style={styles.subGroup}>
+                <View style={[styles.subGroup, {gap: density.bodyGap}]}>
                   <View style={styles.inlineSetting}>
                     <Text style={styles.inlineLabel}>Overall fit alert distance</Text>
                     <View style={styles.chipRow}>
@@ -1138,7 +1142,6 @@ const styles = StyleSheet.create({
   scroll: {padding: 16, paddingBottom: 48, alignItems: 'center'},
   inner: {width: '100%', maxWidth: 480, gap: 14},
   title: {flex: 1, fontSize: 20, lineHeight: 25, fontWeight: '700', color: '#eef5f0'},
-  spacingCard: {paddingTop: 8, paddingHorizontal: 16, paddingBottom: 14},
   permissionButton: {minHeight: 44, paddingHorizontal: 12, borderRadius: 9, borderWidth: 1, borderColor: '#2e4a3d', backgroundColor: '#192c24', justifyContent: 'center', alignItems: 'center'},
   permissionButtonText: {color: '#e7efb7', fontSize: 13, fontWeight: '600'},
   permissionBlocked: {flex: 1, color: '#f4d4a0', fontSize: 14, fontWeight: '700'},
