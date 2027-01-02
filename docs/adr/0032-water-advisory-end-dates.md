@@ -10,6 +10,7 @@ sources:
   - code: lib/notification-snapshot.ts
   - code: app/WaterQualityDetails.tsx
   - code: mobile/src/SpotOverview.tsx
+  - code: mobile/src/spot-presentation.ts
 verified_at: 3fb95dc
 ---
 

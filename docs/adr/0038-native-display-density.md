@@ -9,9 +9,22 @@ sources:
   - code: mobile/src/DisplayDensity.tsx
   - code: mobile/src/display-density.ts
   - code: mobile/src/MapScoreSpacing.tsx
+  - code: mobile/src/map-score-spacing.ts
+  - code: mobile/src/ExploreMap.tsx
   - code: mobile/src/NotificationSettingsScreen.tsx
+  - code: mobile/src/menu-styles.ts
+  - code: mobile/src/ExploreList.tsx
   - code: mobile/src/ExploreCard.tsx
+  - code: mobile/src/explore-styles.ts
+  - code: mobile/src/StockingList.tsx
   - code: mobile/src/StockingCard.tsx
+  - code: mobile/src/stocking-styles.ts
+  - code: mobile/src/FilterControls.tsx
+  - code: mobile/src/Filters.tsx
+  - code: mobile/src/StockingFilters.tsx
+  - code: mobile/src/SpotPreview.tsx
+  - code: mobile/src/SpotDetails.tsx
+  - code: mobile/src/SpotOverview.tsx
 verified_at: 0357479
 ---
 
