@@ -209,6 +209,12 @@ The December 31 runs treated access to Oregon Fishing Club member pages and date
 
 The website density draft added an unrequested label inside the existing 40-pixel score circles. The label drew attention away from the numeric score, and the owner rejected it in review. When changing spacing, preserve the existing interface content. Compare current before-and-after screenshots and check that each score stays as easy to read as it was before the change.
 
+## Measure the gap below the last action
+
+The Explore and Stocking mockup centered **Show on map** in a 44-pixel row, then added the card’s bottom padding. In Balanced Explore at default text size, the visible action had 14 pixels above it and 28 below. The automated check compared dividers on sibling elements and missed the card’s own bottom edge. The reviewers missed it too.
+
+Follow the [spacing review](adr/0037-interface-spacing-review.md). Measure from the divider to the visible label and icon, then from there to the card’s inner edge. Removing the redundant padding left 14 pixels above and below the action and preserved the full tap target. Recheck both gaps after rendering each density.
+
 ## Write an owner decision down in the session that hears it
 
 The owner had ruled out OpenStreetMap-based maps in an earlier session, and nothing recorded it: AGENTS.md, the docs, the commit messages, and agent memory were all silent. On 2026-12-22 a design interview offered such a map as an option, and the owner had to repeat the decision. AGENTS.md now requires a decision record in the session that hears the decision. Before offering options in a design question, read docs/adr and search the docs for the subject.
